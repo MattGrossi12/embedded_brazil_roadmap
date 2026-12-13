@@ -1,0 +1,2 @@
+# Dependências do pipeline de geodados (tools/build_geo.py)
+shapely==2.1.2
