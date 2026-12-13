@@ -147,6 +147,31 @@ def load_municipios() -> dict[tuple[str, str], dict]:
     return index
 
 
+def count_by_municipio(csv_path: Path, munis: dict[tuple[str, str], str]) -> Counter:
+    """Empresas por código de município, com o mesmo casamento de cidade do
+    main(). `munis` mapeia (UF, nome normalizado) -> código IBGE. Usado pelo
+    build_geo.py para reagrupar o mapa conforme a distribuição de empresas."""
+    text = csv_path.read_bytes().decode("utf-8-sig")
+    reader = csv.DictReader(io.StringIO(text, newline=""))
+    header = reader.fieldnames or []
+    get = lambda row, key: clean(row.get(COL[key], "")) if COL[key] in header else ""  # noqa: E731
+    counts, seen = Counter(), set()
+    for row in reader:
+        cid = get(row, "id")
+        if not cid or not get(row, "name") or cid in seen:
+            continue
+        seen.add(cid)
+        uf = get(row, "uf").upper()
+        if uf in NO_UF:
+            continue
+        for cand in city_candidates(get(row, "city"), get(row, "cities")):
+            code = munis.get((uf, norm(cand)))
+            if code:
+                counts[code] += 1
+                break
+    return counts
+
+
 def main(argv: list[str]) -> int:
     args = [a for a in argv if not a.startswith("--")]
     strict = "--strict" in argv

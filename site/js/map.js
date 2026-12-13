@@ -447,7 +447,11 @@ export class BrazilMap {
       p.style.setProperty('--fill', shade(base, UNIT_SHADES[u.ci % UNIT_SHADES.length]));
       this.setInteractive(p, true);
       this.unitPaths.set(u.id, p);
-      svgEl('path', { d: u.path, class: 'border border-unit' }, this.gUnitBorders);
+    }
+    // Divisas em duas passadas (contorno escuro e linha clara por cima), para
+    // que fiquem visíveis mesmo entre vizinhos de tom parecido.
+    for (const cls of ['border border-unit-casing', 'border border-unit']) {
+      for (const u of doc.units) svgEl('path', { d: u.path, class: cls }, this.gUnitBorders);
     }
   }
 
@@ -729,23 +733,47 @@ export class BrazilMap {
     }
     if (!this.unitDoc) return;
     const count = (u) => this.opts.unitCount(this.unitDoc.uf, u.id);
+    // Ordem de prioridade: unidade aberta, capital, com empresas, população.
+    // A capital sempre aparece, mesmo cercada por agrupamentos maiores.
     const units = [...this.unitDoc.units].sort((a, b) => {
       if (a.id === this.view.unit) return -1;
       if (b.id === this.view.unit) return 1;
-      return (count(b) > 0) - (count(a) > 0) || b.pop - a.pop;
+      return (!!b.capital - !!a.capital) || (count(b) > 0) - (count(a) > 0) || b.pop - a.pop;
     });
     for (const u of units) {
       const n = count(u);
       const texts = u.type === 'city' ? [u.core] : [unitName(u), u.core];
-      this.placeLabel(placed, u.label, texts, 11.5 * px, `lbl-unit lbl-${u.type}`, u.id === this.view.unit, n);
+      const cls = `lbl-unit lbl-${u.type}${u.capital ? ' lbl-capital' : ''}`;
+      const inside = this.unitPaths?.get(u.id);
+      this.placeLabel(placed, u.label, texts, 11.5 * px, cls, u.id === this.view.unit || !!u.capital, n, inside);
     }
   }
 
   /**
    * Posiciona um rótulo evitando sobreposição. Tenta cada texto em ordem
-   * (do mais longo ao mais curto) e descarta o rótulo se nenhum couber.
+   * (do mais longo ao mais curto) no ponto do rótulo e, se `inside` (o path
+   * da unidade) for dado, em pontos vizinhos que ainda caiam dentro dela.
+   * Descarta o rótulo se nada couber (a menos que `force`).
    */
-  placeLabel(placed, [x, y], texts, size, cls, force, count = 0) {
+  placeLabel(placed, [x, y], texts, size, cls, force, count = 0, inside = null) {
+    const spots = [[0, 0]];
+    if (inside) {
+      for (const d of [2, 3.4, 5]) {
+        for (const [ax, ay] of [[0, -1], [0, 1], [-1, 0], [1, 0], [-0.7, -0.7], [0.7, -0.7], [-0.7, 0.7], [0.7, 0.7]]) {
+          const dx = ax * d * size * 1.6;
+          const dy = ay * d * size;
+          if (isInside(inside, x + dx, y + dy)) spots.push([dx, dy]);
+        }
+      }
+    }
+    for (const [dx, dy] of spots) {
+      const last = force && dx === 0 && dy === 0 && spots.length === 1;
+      if (this.tryLabel(placed, x + dx, y + dy, texts, size, cls, last, count)) return;
+    }
+    if (force) this.tryLabel(placed, x, y, texts, size, cls, true, count);
+  }
+
+  tryLabel(placed, x, y, texts, size, cls, force, count) {
     const g = svgEl('g', { class: `lbl ${cls}` }, this.gLabels);
     let ty = y;
     if (count > 0) {
@@ -764,10 +792,19 @@ export class BrazilMap {
       const free = !placed.some((o) => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1]);
       if (free || (force && i === texts.length - 1)) {
         placed.push(box);
-        return;
+        return true;
       }
     }
     g.remove();
+    return false;
+  }
+}
+
+function isInside(path, x, y) {
+  try {
+    return path.isPointInFill(new DOMPoint(x, y));
+  } catch {
+    return true; // navegador sem isPointInFill: aceita o ponto
   }
 }
 

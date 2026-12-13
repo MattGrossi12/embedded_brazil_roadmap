@@ -16,7 +16,9 @@ Uso:
     tools/.venv/Scripts/python tools/build_geo.py      (Windows)
     tools/.venv/bin/python tools/build_geo.py          (Linux/macOS)
 
-Regras de agrupamento: ver docs/etapas/02-pipeline-geodados.md
+Regras de agrupamento: ver docs/etapas/02-pipeline-de-geodados.md (base) e
+docs/etapas/14-capitais-ilhas-e-reagrupamento.md (capitais, baías e
+reagrupamento por empresas). Lê o database.csv para contar empresas.
 """
 from __future__ import annotations
 
@@ -25,6 +27,7 @@ import math
 import sys
 import time
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -49,12 +52,53 @@ API_POPULACAO = "https://apisidra.ibge.gov.br/values/t/4709/n6/all/v/93/p/2022"
 
 REGION_ORDER = ["N", "NE", "CO", "SE", "S"]
 
+# Capitais: sempre ficam como cidade própria no mapa, mesmo abaixo de
+# THRESHOLD, e nunca são absorvidas por um agrupamento.
+CAPITALS = {
+    "1100205": "Porto Velho", "1200401": "Rio Branco", "1302603": "Manaus",
+    "1400100": "Boa Vista", "1501402": "Belém", "1600303": "Macapá",
+    "1721000": "Palmas", "2111300": "São Luís", "2211001": "Teresina",
+    "2304400": "Fortaleza", "2408102": "Natal", "2507507": "João Pessoa",
+    "2611606": "Recife", "2704302": "Maceió", "2800308": "Aracaju",
+    "2927408": "Salvador", "3106200": "Belo Horizonte", "3205309": "Vitória",
+    "3304557": "Rio de Janeiro", "3550308": "São Paulo", "4106902": "Curitiba",
+    "4205407": "Florianópolis", "4314902": "Porto Alegre", "5002704": "Campo Grande",
+    "5103403": "Cuiabá", "5208707": "Goiânia", "5300108": "Brasília",
+}
+
+# Reagrupamento por empresas: um agrupamento com menos de FEW_COMPANIES
+# empresas que faz divisa com outro de mais de MANY_COMPANIES é desfeito e
+# seus municípios vão para os vizinhos fortes.
+FEW_COMPANIES = 2
+MANY_COMPANIES = 4
+# Alcance máximo: o agrupamento só é desfeito se todos os seus municípios
+# ficarem a até esta distância (em linha reta) do núcleo que os recebe.
+# Evita que um polo "engula" regiões distantes, como o interior inteiro.
+MAX_REACH_KM = 180
+
+# A malha do IBGE atribui a água de baías aos municípios (Florianópolis fica
+# "colada" no continente). Nessas baías, a água é recortada com a linha de
+# costa do Natural Earth 1:10m. Cada entrada é um ponto dentro da água.
+NE_LAND_URL = ("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/"
+               "master/geojson/ne_10m_land.geojson")
+NE_LAND_CACHE = ROOT / "tools" / ".cache" / "naturalearth" / "ne_10m_land.geojson"
+BAYS = {
+    "SC": [("Baías Norte e Sul (Florianópolis)", -48.57, -27.56),
+           ("Baía da Babitonga", -48.68, -26.28)],
+    "ES": [("Baía de Vitória", -40.33, -20.27)],
+    "MA": [("Estreito dos Mosquitos e Baía de São Marcos (São Luís)", -44.22, -2.72)],
+    "BA": [("Baía de Todos os Santos", -38.67, -12.85)],
+    "SP": [("Estuário de Santos", -46.36, -23.94)],
+    "PR": [("Baía de Paranaguá", -48.43, -25.44)],
+}
+MIN_BAY_KM2 = 20
+
 
 # --------------------------------------------------------------------------- #
 # Download com cache
 # --------------------------------------------------------------------------- #
-def fetch_json(url: str, cache_name: str):
-    path = CACHE / cache_name
+def fetch_json(url: str, cache_name: str, path: Path | None = None):
+    path = path or CACHE / cache_name
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -71,6 +115,36 @@ def fetch_json(url: str, cache_name: str):
             last_err = err
             time.sleep(2 * (attempt + 1))
     raise RuntimeError(f"Falha ao baixar {url}: {last_err}")
+
+
+def bay_water(sigla: str, geoms: list, land) -> object | None:
+    """Água das baías de BAYS dentro do território do estado (lon/lat)."""
+    bays = BAYS.get(sigla)
+    if not bays:
+        return None
+    from shapely.geometry import Point
+    water = unary_union(geoms).difference(land)
+    picked = []
+    for name, lon, lat in bays:
+        pt = Point(lon, lat)
+        cands = [w for w in polygons_of(water) if w.distance(pt) < 0.03]
+        if not cands:
+            raise RuntimeError(f"Baía não encontrada: {name} ({sigla})")
+        w = min(cands, key=lambda w: w.distance(pt))
+        km2 = w.area * 111.32 ** 2 * math.cos(math.radians(lat))
+        if km2 < MIN_BAY_KM2:
+            raise RuntimeError(f"Baía pequena demais: {name} ({km2:.0f} km²)")
+        print(f"   recorte {sigla}: {name}, {km2:.0f} km²")
+        picked.append(w)
+    return unary_union(picked)
+
+
+def load_land(bounds):
+    fc = fetch_json(NE_LAND_URL, "", path=NE_LAND_CACHE)
+    from shapely.geometry import box
+    area = box(*bounds)
+    return unary_union([shape(f["geometry"]).intersection(area) for f in fc["features"]
+                        if shape(f["geometry"]).intersects(area)])
 
 
 # --------------------------------------------------------------------------- #
@@ -152,6 +226,7 @@ class Unit:
     def __init__(self, munis: list[dict], standalone: bool):
         self.munis = munis
         self.standalone = standalone
+        self.anchor = None  # núcleo fixo (código) depois de receber municípios
         self._geom = None
 
     @property
@@ -160,7 +235,13 @@ class Unit:
 
     @property
     def core(self) -> dict:
+        if self.anchor:
+            return next(m for m in self.munis if m["code"] == self.anchor)
         return max(self.munis, key=lambda m: m["pop"])
+
+    @property
+    def capital(self) -> bool:
+        return self.standalone and self.core["code"] in CAPITALS
 
     @property
     def geom(self):
@@ -175,13 +256,17 @@ class Unit:
 
 
 def build_units(munis: list[dict]) -> list[Unit]:
-    """Cidades >= THRESHOLD ficam isoladas; as demais partem das regiões
-    geográficas imediatas do IBGE e são fundidas até que todo agrupamento
-    some ao menos THRESHOLD habitantes."""
-    cities = [Unit([m], True) for m in munis if m["pop"] >= THRESHOLD]
+    """Cidades >= THRESHOLD e capitais ficam isoladas; as demais partem das
+    regiões geográficas imediatas do IBGE e são fundidas até que todo
+    agrupamento some ao menos THRESHOLD habitantes (ou até sobrarem só
+    capitais por perto, caso de estados pouco populosos como AC e RR)."""
+    alone = lambda m: m["pop"] >= THRESHOLD or m["code"] in CAPITALS  # noqa: E731
+    cities = [Unit([m], True) for m in munis if alone(m)]
+    capitals = [u for u in cities if u.capital]
+    cities = [u for u in cities if not u.capital]
     by_imediata: dict[int, list[dict]] = {}
     for m in munis:
-        if m["pop"] < THRESHOLD:
+        if not alone(m):
             by_imediata.setdefault(m["imediata"], []).append(m)
     groups = [Unit(ms, False) for ms in by_imediata.values()]
 
@@ -215,7 +300,97 @@ def build_units(munis: list[dict]) -> list[Unit]:
     split_groups = []
     for g in groups:
         split_groups.extend(split_large(g))
-    return cities + split_groups
+    return capitals + cities + split_groups
+
+
+def shares_border(a, b) -> bool:
+    """Divisa de verdade (linha), não só um ponto em comum."""
+    return a.intersects(b) and a.intersection(b).length > 0
+
+
+def rebalance(units: list[Unit], counts: dict[str, int], log: list[str]) -> list[Unit]:
+    """Desfaz agrupamentos com poucas empresas ao lado de vizinhos fortes.
+
+    Um agrupamento com menos de FEW_COMPANIES empresas que faz divisa com
+    algum vizinho de mais de MANY_COMPANIES é dividido entre esses vizinhos
+    fortes (capitais ficam de fora: elas sempre são só a cidade). Cada
+    município vai para o vizinho cujo núcleo está mais perto por um caminho
+    de municípios contíguos, então todo agrupamento continua contínuo.
+
+    É uma passada só, com as vizinhanças originais: quem recebe municípios
+    não passa a "alcançar" os vizinhos do agrupamento desfeito (senão um
+    polo litorâneo engoliria o interior inteiro em cadeia). Quem recebe
+    mantém o nome do seu núcleo, onde estão as empresas."""
+    import heapq
+
+    def n_companies(u: Unit) -> int:
+        return sum(counts.get(m["code"], 0) for m in u.munis)
+
+    weak = []
+    for g in units:
+        if g.standalone or n_companies(g) >= FEW_COMPANIES:
+            continue
+        strong = [h for h in units if h is not g and not h.capital
+                  and n_companies(h) > MANY_COMPANIES and shares_border(g.geom, h.geom)]
+        if strong:
+            weak.append((n_companies(g), g.pop, g, strong))
+    for _, _, g, strong in sorted(weak, key=lambda w: (w[0], w[1])):
+
+        # Dijkstra a partir do núcleo de cada vizinho forte, andando só pelos
+        # municípios do próprio vizinho e do agrupamento desfeito.
+        owner = {m["code"]: i for i, h in enumerate(strong) for m in h.munis}
+        loose = {m["code"]: m for m in g.munis}
+        nodes = {**{m["code"]: m for h in strong for m in h.munis}, **loose}
+        pts = {c: m["geom"].representative_point() for c, m in nodes.items()}
+        tree = shapely.STRtree([m["geom"] for m in nodes.values()])
+        codes = list(nodes)
+        adj = {c: [codes[j] for j in tree.query(nodes[c]["geom"])
+                   if codes[j] != c and shares_border(nodes[c]["geom"], nodes[codes[j]]["geom"])]
+               for c in nodes}
+        heap = [(0.0, h.core["code"], i) for i, h in enumerate(strong)]
+        dest: dict[str, int] = {}
+        seen: set[tuple[str, int]] = set()
+        while heap:
+            d, c, i = heapq.heappop(heap)
+            if (c, i) in seen:
+                continue
+            seen.add((c, i))
+            if c in loose:
+                if c in dest:
+                    continue
+                dest[c] = i
+            for nb in adj[c]:
+                if (nb in loose and nb not in dest) or owner.get(nb) == i:
+                    heapq.heappush(heap, (d + pts[c].distance(pts[nb]), nb, i))
+        for c, m in loose.items():
+            if c not in dest:  # sem caminho contíguo (ilha): vai para o mais próximo
+                dest[c] = min(range(len(strong)), key=lambda k: strong[k].geom.distance(m["geom"]))
+        reach = max(km(strong[dest[c]].core["ll"], m["ll"]) for c, m in loose.items())
+        got = Counter(dest.values())
+        split = ", ".join(f"{strong[i].core['name']} +{n}" for i, n in got.most_common())
+        what = (f"{g.core['name']} ({len(g.munis)} municípios, {n_companies(g)} empresa(s)) "
+                f"-> {split}; alcance {reach:.0f} km")
+        if reach > MAX_REACH_KM:
+            log.append(f"mantido  {what}")
+            continue
+        for h in strong:
+            h.anchor = h.anchor or h.core["code"]
+        for c, m in loose.items():
+            strong[dest[c]].munis.append(m)
+        for i in got:
+            strong[i].standalone = False
+            strong[i]._geom = None
+        units.remove(g)
+        log.append(f"desfeito {what}")
+    return units
+
+
+def km(a, b) -> float:
+    """Distância em linha reta entre dois pontos (lon, lat), em km."""
+    lon1, lat1, lon2, lat2 = map(math.radians, (*a, *b))
+    h = (math.sin((lat2 - lat1) / 2) ** 2
+         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)
+    return 6371 * 2 * math.asin(math.sqrt(h))
 
 
 def split_large(unit: Unit) -> list[Unit]:
@@ -290,8 +465,23 @@ def main() -> int:
                             for f in fc["features"]]
 
     all_bounds = np.array([g.bounds for lst in raw_geoms.values() for _, g in lst])
-    proj = Projection(all_bounds[:, 0].min(), all_bounds[:, 1].min(),
-                      all_bounds[:, 2].max(), all_bounds[:, 3].max())
+    lon_min, lat_min = all_bounds[:, 0].min(), all_bounds[:, 1].min()
+    lon_max, lat_max = all_bounds[:, 2].max(), all_bounds[:, 3].max()
+    proj = Projection(lon_min, lat_min, lon_max, lat_max)
+
+    print("   linha de costa do Natural Earth 1:10m para recortar baías…")
+    land = load_land((lon_min - 1, lat_min - 1, lon_max + 1, lat_max + 1))
+    water = {s: bay_water(s, [g for _, g in raw_geoms[s]], land) for s in BAYS}
+
+    print("   empresas por município (database.csv)…")
+    import build_companies as bc
+    by_name = {(m["uf"], bc.norm(m["name"])): c for c, m in muni_meta.items()}
+    counts = bc.count_by_municipio(bc.DEFAULT_CSV, by_name) if bc.DEFAULT_CSV.exists() else Counter()
+    print(f"   {sum(counts.values())} empresas ligadas a {len(counts)} municípios")
+    for code, name in CAPITALS.items():
+        if muni_meta.get(code, {}).get("name") != name:
+            raise RuntimeError(f"Capital com código errado: {code} {name}")
+    rebalance_log: list[str] = []
 
     print("3/4 Agrupamentos por estado…")
     (OUT / "uf").mkdir(parents=True, exist_ok=True)
@@ -301,9 +491,23 @@ def main() -> int:
         munis = []
         for code, g in raw_geoms[sigla]:
             info = dict(muni_meta[code])
+            g = shapely.make_valid(g)
+            if water.get(sigla) is not None:
+                cut = g.difference(water[sigla])
+                # Ilhas pequenas que o Natural Earth não tem (ex.: Madre de
+                # Deus) sumiriam: nesses casos o município fica como no IBGE.
+                if cut.area >= 0.15 * g.area:
+                    g = cut
+                else:
+                    print(f"   recorte ignorado em {info['name']} ({sigla}): ilha fora da costa do Natural Earth")
+            rp = g.representative_point()
+            info["ll"] = (rp.x, rp.y)
             info["geom"] = shapely.make_valid(shapely.transform(g, proj))
             munis.append(info)
         units = build_units(munis)
+        log: list[str] = []
+        units = rebalance(units, counts, log)
+        rebalance_log += [f"   {sigla}: {line}" for line in log]
         colors = color_units(units)
         state_geom = unary_union([u.geom for u in units])
         state_geoms[sigla] = state_geom
@@ -324,6 +528,8 @@ def main() -> int:
                 "munis": sorted(([m["code"], m["name"]] for m in u.munis),
                                 key=lambda x: x[1]),
             })
+            if u.capital:
+                out_units[-1]["capital"] = True
         out_units.sort(key=lambda x: x["core"])
         doc = {"uf": sigla, "name": ufs[sigla]["name"], "threshold": THRESHOLD,
                "units": out_units}
@@ -332,6 +538,9 @@ def main() -> int:
         n_city = sum(1 for x in out_units if x["type"] == "city")
         summary.append(f"   {sigla}: {n_city} cidades + {len(out_units) - n_city} agrupamentos")
     print("\n".join(summary))
+    n_done = sum(1 for line in rebalance_log if "desfeito" in line)
+    print(f"   reagrupamento por empresas: {n_done} agrupamento(s) desfeito(s)")
+    print("\n".join(rebalance_log))
 
     print("4/4 Estados e regiões (nível país)…")
     states = []

@@ -22,7 +22,7 @@ Estados e regiões **não** usam a malha estadual do IBGE. São obtidos dissolve
 
 ## Algoritmo de agrupamento (por estado)
 
-1. **Cidades isoladas:** todo município com **≥ 500.000** habitantes vira uma unidade própria (ex.: Campinas, Guarulhos, Uberlândia).
+1. **Cidades isoladas:** todo município com **≥ 500.000** habitantes vira uma unidade própria (ex.: Campinas, Guarulhos, Uberlândia). Desde a etapa 14, as **capitais** também, qualquer que seja a população.
 2. **Sementes:** os demais municípios começam agrupados pela **região geográfica imediata** do IBGE, que já representa a área de influência de uma cidade-polo.
 3. **Fusão:** enquanto existir grupo com menos de 500 mil habitantes, o menor deles é fundido com um vizinho, escolhido nesta ordem:
    - vizinho que encosta nele **e** está na mesma região intermediária do IBGE;
@@ -34,7 +34,9 @@ Estados e regiões **não** usam a malha estadual do IBGE. São obtidos dissolve
 5. **Nome:** "Região de" + maior município do grupo.
 6. **Cores:** coloração gulosa do grafo de vizinhança (4 tons), para que agrupamentos vizinhos não fiquem com a mesma cor.
 
-**Exceção:** estados com população total pequena viram um único agrupamento. Exemplos: Roraima (636 mil, "Região de Boa Vista") e Amapá.
+**Exceção:** estados com população total pequena viram um único agrupamento. Exemplos: Roraima (636 mil, "Região de Boa Vista") e Amapá. Desde a etapa 14, a capital fica separada e o restante do estado forma um agrupamento, mesmo abaixo de 500 mil.
+
+**Etapa 14:** depois destes passos, agrupamentos com poucas empresas ao lado de vizinhos fortes são redistribuídos, e baías são recortadas da malha. Ver [14-capitais-ilhas-e-reagrupamento.md](14-capitais-ilhas-e-reagrupamento.md).
 
 ## Resultado
 
