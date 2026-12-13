@@ -73,9 +73,14 @@ AREA_KEYS = {
     "Desenvolvimento (firmware/hardware)": "desenvolvimento",
     "Fabricação/EMS": "fabricacao_ems",
     "ICT/Instituto de P&D": "ict",
-    "Design house de CI": "design_house",
+    # "Design house de CI" é exibida como desenvolvimento eletrônico amplo: o foco
+    # do levantamento são sistemas embarcados, não projeto de circuitos integrados.
+    "Design house de CI": "eletronica_ampla",
+    "Desenvolvimento eletrônico amplo": "eletronica_ampla",
     "Candidata (embarcados / adjacente)": "candidata",
 }
+# Nome exibido no lugar do texto do CSV (fallback do site quando falta tradução).
+AREA_DISPLAY = {"eletronica_ampla": "Desenvolvimento eletrônico amplo"}
 CLASS_KEYS = {
     "Empresas que produzem suas soluções para comercializar livremente": "comercial",
     "Fabricante de produtos que utilizam suas próprias soluções": "fabricante",
@@ -196,7 +201,7 @@ def main(argv: list[str]) -> int:
         area_keys = []
         for label in filter(None, (clean(x) for x in get(row, "area").split(";"))):
             key = AREA_KEYS.get(label, slug(label))
-            areas.setdefault(key, label)
+            areas.setdefault(key, AREA_DISPLAY.get(key, label))
             if key not in area_keys:
                 area_keys.append(key)
 

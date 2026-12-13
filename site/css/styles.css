@@ -1183,6 +1183,13 @@ svg[data-level='country'] .signature {
   margin: 2px 0;
 }
 
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
 /* ------------------------------------------------------------------ */
 /* Responsivo                                                          */
 /* ------------------------------------------------------------------ */
