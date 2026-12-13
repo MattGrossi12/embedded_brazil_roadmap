@@ -11,4 +11,4 @@ Cada etapa do desenvolvimento do site tem um README próprio, com objetivo, deci
 | 05 | [Integração com o `database.csv`](05-integracao-database.md) | concluída |
 | 06 | [Revisão de código (Alibaba Open Code Review)](06-revisao-ocr.md) | concluída |
 | 07 | [Testes e conferência (agente Codex, GPT Luna 5.6)](07-testes-codex.md) | concluída |
-| 08 | Publicação no GitHub Pages | aguardando autorização |
+| 08 | [Publicação no GitHub Pages](08-publicacao.md) | concluída |
