@@ -43,7 +43,7 @@ O "Sistemas embarcados · FPGA · Hardware" usa o laranja de destaque (`--accent
 
 ## "Sobre o projeto" acima do mapa
 
-A seção saiu do fim da página e passou a ficar entre a abertura e o mapa, centralizada como a abertura. O menu do topo seguiu a nova ordem: Sobre · Mapa · Buscar empresas.
+A seção saiu do fim da página e passou a ficar entre a abertura e o mapa, centralizada como a abertura. O menu do topo seguiu a nova ordem: Sobre · Mapa · Buscar empresas. A linha de fontes ("Fontes: malhas territoriais e Censo 2022 do IBGE…") foi removida da seção, nos três idiomas.
 
 ## Verificação
 
