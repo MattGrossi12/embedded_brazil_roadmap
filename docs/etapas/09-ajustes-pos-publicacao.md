@@ -28,9 +28,27 @@ O rodapé ganhou uma linha com o LinkedIn do autor e o perfil do GitHub, que exi
 
 Os textos dos links são fixos nos três idiomas: "LinkedIn" e "Github profile".
 
+## Fundo cinza escuro
+
+O fundo da página passou para cinza escuro (`--bg: #2b2d31`). Os cartões continuam brancos: mapa, painel lateral, filtros e resultados.
+
+O texto que fica direto sobre o fundo ganhou cores claras próprias (`--on-bg`, `--on-bg-muted`, `--on-bg-line`):
+
+- título e subtítulo;
+- títulos de seção;
+- contagem de resultados e aviso de "nenhuma empresa";
+- rodapé, que ficou num tom um pouco mais escuro (`#232528`).
+
+O "Sistemas embarcados · FPGA · Hardware" usa o laranja de destaque (`--accent`), que tem contraste melhor no escuro.
+
+## "Sobre o projeto" acima do mapa
+
+A seção saiu do fim da página e passou a ficar entre a abertura e o mapa, centralizada como a abertura. O menu do topo seguiu a nova ordem: Sobre · Mapa · Buscar empresas.
+
 ## Verificação
 
 - Filtro de área mostra o novo rótulo nos três idiomas e retorna as 17 empresas.
 - Nenhuma ocorrência de "Design house de CI" no `companies.json`.
 - Rodapé conferido nos três idiomas.
+- Página conferida em captura de tela no Chrome: topo, busca e rodapé no fundo escuro.
 - 13 testes passando.

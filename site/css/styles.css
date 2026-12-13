@@ -6,7 +6,10 @@
   --ink: #1d2b53;
   --ink-2: #34426b;
   --muted: #5b6687;
-  --bg: #f3f5fa;
+  --bg: #2b2d31;            /* fundo da página: cinza escuro */
+  --on-bg: #eceef3;         /* texto direto sobre o fundo */
+  --on-bg-muted: #b4b9c5;
+  --on-bg-line: #474a52;
   --card: #ffffff;
   --line: #dde3ee;
   --accent: #ff7a3d;
@@ -191,7 +194,7 @@ select {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-ink);
+  color: var(--accent);
 }
 
 .script-title {
@@ -200,15 +203,15 @@ select {
   font-weight: 700;
   font-size: clamp(2.6rem, 7vw, 4.8rem);
   line-height: 1.1;
-  color: var(--ink);
-  text-shadow: 2px 3px 0 rgba(29, 43, 83, 0.12);
+  color: #fff;
+  text-shadow: 2px 3px 0 rgba(0, 0, 0, 0.35);
 }
 
 .lead {
   margin: 0 auto;
   max-width: 680px;
   font-size: 1.06rem;
-  color: var(--ink-2);
+  color: var(--on-bg-muted);
 }
 
 .draft-banner {
@@ -856,17 +859,34 @@ svg[data-level='country'] .signature {
 /* ------------------------------------------------------------------ */
 /* Busca                                                               */
 /* ------------------------------------------------------------------ */
-.search-section,
-.about {
+.search-section {
   max-width: 1380px;
   margin: 0 auto;
   padding: 24px clamp(12px, 2.5vw, 28px) 40px;
+}
+
+/* "Sobre o projeto" fica entre a abertura e o mapa, centralizado como a abertura */
+.about {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 4px 20px 30px;
+  text-align: center;
 }
 
 .search-section h2,
 .about h2 {
   margin: 0 0 4px;
   font-size: 1.6rem;
+  color: var(--on-bg);
+}
+
+.search-section > .muted,
+.about .muted {
+  color: var(--on-bg-muted);
+}
+
+.about p {
+  color: #d5d9e2;
 }
 
 .filters {
@@ -908,7 +928,7 @@ svg[data-level='country'] .signature {
 .result-count {
   margin: 6px 2px 10px;
   font-weight: 600;
-  color: var(--ink-2);
+  color: var(--on-bg-muted);
 }
 
 .results-grid {
@@ -922,6 +942,8 @@ svg[data-level='country'] .signature {
 
 .results-grid > .empty {
   grid-column: 1 / -1;
+  border-color: var(--on-bg-line);
+  color: var(--on-bg-muted);
 }
 
 .result-card {
@@ -1168,15 +1190,22 @@ svg[data-level='country'] .signature {
 /* ------------------------------------------------------------------ */
 .about p {
   max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .footer {
   padding: 26px 20px 34px;
-  border-top: 1px solid var(--line);
-  background: #fff;
+  border-top: 1px solid var(--on-bg-line);
+  background: #232528;
   text-align: center;
   font-size: 0.9rem;
-  color: var(--muted);
+  color: var(--on-bg-muted);
+}
+
+.footer strong,
+.footer a {
+  color: var(--on-bg);
 }
 
 .footer p {
