@@ -35,12 +35,19 @@ OUT_FILE = bg.OUT / "america-do-sul.json"
 # Guiana Francesa faz parte da França no Natural Earth: recorta só a parte sul-americana.
 FRENCH_GUIANA_BOX = box(-55.0, 1.5, -51.0, 6.5)
 FRENCH_GUIANA_NAMES = {"pt": "Guiana Francesa", "en": "French Guiana", "es": "Guayana Francesa",
-                       "fr": "Guyane", "nl": "Frans-Guyana", "gn": "Gujána Hyãsia"}
+                       "fr": "Guyane", "nl": "Frans-Guyana", "gn": "Gujána Hyãsia",
+                       "qu": "Fransis Guyana"}
 # O Natural Earth não traz nomes em guarani.
 GUARANI_NAMES = {
     "ARG": "Argentina", "BOL": "Mborívia", "CHL": "Chile", "COL": "Kolómbia",
     "ECU": "Ekuador", "GUY": "Gujána", "PRY": "Paraguái", "PER": "Perũ",
     "SUR": "Surinam", "URY": "Uruguái", "VEN": "Venesuéla",
+}
+# Nem em quéchua (grafia da Wikipédia em runasimi).
+QUECHUA_NAMES = {
+    "ARG": "Arhintina", "BOL": "Bulibiya", "CHL": "Chili", "COL": "Kulumbya",
+    "ECU": "Ikwadur", "GUY": "Guyana", "PRY": "Paraguay", "PER": "Piruw",
+    "SUR": "Surinam", "URY": "Uruguay", "VEN": "Winisuyla",
 }
 # Só o continente: corta ilhas distantes (Galápagos, Ilha de Páscoa, Juan Fernández),
 # que esticariam o limite do zoom para o meio do Pacífico.
@@ -92,6 +99,7 @@ def main() -> int:
             names = {lang: p.get(f"NAME_{lang.upper()}") or p["NAME"]
                      for lang in ("pt", "en", "es", "fr", "nl")}
             names["gn"] = GUARANI_NAMES.get(iso, names["es"])
+            names["qu"] = QUECHUA_NAMES.get(iso, names["es"])
             picked.append((iso, names, shape(f["geometry"]).intersection(CONTINENT_BOX)))
     if ne_brazil is None:
         raise RuntimeError("Brasil não encontrado no Natural Earth")

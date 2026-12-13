@@ -1,18 +1,21 @@
 // Internacionalização: português (padrão), inglês, espanhol, francês,
-// neerlandês e guarani.
+// neerlandês, guarani e quéchua.
 // Textos estáticos usam data-i18n="chave" (textContent) e
 // data-i18n-attr="atributo:chave;atributo2:chave2".
 
 const STORAGE_KEY = 'ebr.lang';
-export const LANGS = ['pt', 'en', 'es', 'fr', 'nl', 'gn'];
+export const LANGS = ['pt', 'en', 'es', 'fr', 'nl', 'gn', 'qu'];
 // Locale de <html lang>.
-const LOCALES = { pt: 'pt-BR', en: 'en-US', es: 'es-MX', fr: 'fr-GF', nl: 'nl-SR', gn: 'gn' };
+const LOCALES = { pt: 'pt-BR', en: 'en-US', es: 'es-AR', fr: 'fr-GF', nl: 'nl-SR', gn: 'gn', qu: 'qu-PE' };
 // Locale do Intl (plural, números, datas): os navegadores não têm dados de
-// guarani, então os números seguem o padrão do Paraguai.
-const INTL_LOCALES = { ...LOCALES, gn: 'es-PY' };
+// guarani nem de quéchua, então os números seguem o padrão do Paraguai e do Peru.
+const INTL_LOCALES = { ...LOCALES, gn: 'es-PY', qu: 'es-PE' };
 // Meses em guarani, para a data do rodapé.
 const GN_MONTHS = ['jasyteĩ', 'jasykõi', 'jasyapy', 'jasyrundy', 'jasypo', 'jasypoteĩ',
   'jasypokõi', 'jasypoapy', 'jasyporundy', 'jasypa', 'jasypateĩ', 'jasypakõi'];
+// Meses em quéchua (nomes do calendário andino), para a data do rodapé.
+const QU_MONTHS = ['qhulla puquy', 'hatun puquy', 'pawqar waray', 'ayriwa', 'aymuray', 'inti raymi',
+  'anta situwa', 'qhapaq situwa', 'uma raymi', 'kantaray', 'ayamarqa', 'qhapaq raymi'];
 
 const DICT = {
   pt: {
@@ -27,6 +30,7 @@ const DICT = {
     'lang.fr': 'Français (Francês)',
     'lang.nl': 'Nederlands (Neerlandês)',
     'lang.gn': "Avañe'ẽ (Guarani)",
+    'lang.qu': 'Runasimi (Quéchua)',
     'hero.kicker': 'Sistemas embarcados · FPGA · Hardware',
     'hero.lead': 'Um mapa interativo das empresas e centros de pesquisa que desenvolvem sistemas embarcados no Brasil. Navegue por região, estado e cidade, ou busque direto pelo nome.',
     'draft.banner': 'Rascunho do front-end: as empresas exibidas são fictícias e servem apenas para visualizar o layout.',
@@ -144,6 +148,7 @@ const DICT = {
     'lang.fr': 'Français (French)',
     'lang.nl': 'Nederlands (Dutch)',
     'lang.gn': "Avañe'ẽ (Guarani)",
+    'lang.qu': 'Runasimi (Quechua)',
     'hero.kicker': 'Embedded systems · FPGA · Hardware',
     'hero.lead': 'An interactive map of the companies and research centers developing embedded systems in Brazil. Browse by region, state and city, or search by name.',
     'draft.banner': 'Front-end draft: the companies shown are fictitious and only illustrate the layout.',
@@ -261,6 +266,7 @@ const DICT = {
     'lang.fr': 'Français (Francés)',
     'lang.nl': 'Nederlands (Neerlandés)',
     'lang.gn': "Avañe'ẽ (Guaraní)",
+    'lang.qu': 'Runasimi (Quechua)',
     'hero.kicker': 'Sistemas embebidos · FPGA · Hardware',
     'hero.lead': 'Un mapa interactivo de las empresas y centros de investigación que desarrollan sistemas embebidos en Brasil. Navega por región, estado y ciudad, o busca directamente por nombre.',
     'draft.banner': 'Borrador del front-end: las empresas mostradas son ficticias y solo ilustran el diseño.',
@@ -378,6 +384,7 @@ const DICT = {
     'lang.fr': 'Français',
     'lang.nl': 'Nederlands (Néerlandais)',
     'lang.gn': "Avañe'ẽ (Guarani)",
+    'lang.qu': 'Runasimi (Quechua)',
     'hero.kicker': 'Systèmes embarqués · FPGA · Matériel',
     'hero.lead': 'Une carte interactive des entreprises et des centres de recherche qui développent des systèmes embarqués au Brésil. Parcourez-la par région, État et ville, ou recherchez directement par nom.',
     'draft.banner': 'Ébauche du front-end : les entreprises affichées sont fictives et servent seulement à illustrer la mise en page.',
@@ -495,6 +502,7 @@ const DICT = {
     'lang.fr': 'Français (Frans)',
     'lang.nl': 'Nederlands',
     'lang.gn': "Avañe'ẽ (Guaraní)",
+    'lang.qu': 'Runasimi (Quechua)',
     'hero.kicker': 'Embedded systemen · FPGA · Hardware',
     'hero.lead': 'Een interactieve kaart van de bedrijven en onderzoekscentra die embedded systemen ontwikkelen in Brazilië. Blader per regio, staat en stad, of zoek direct op naam.',
     'draft.banner': 'Concept van de front-end: de getoonde bedrijven zijn fictief en dienen alleen om de opmaak te tonen.',
@@ -613,6 +621,7 @@ const DICT = {
     'lang.fr': "Français (Hyãsiañe'ẽ)",
     'lang.nl': "Nederlands (Olandañe'ẽ)",
     'lang.gn': "Avañe'ẽ",
+    'lang.qu': "Runasimi (Kechuañe'ẽ)",
     'hero.kicker': 'Sistema embarcado · FPGA · Hardware',
     'hero.lead': "Peteĩ yvy ra'ãnga ojeporukuaáva umi empresa ha tenda jeporekarã ojapóva sistema embarcado Brasil-pe. Ehesa'ỹijo tetãpehẽ, tetãvore ha táva rupi, térã eheka hérape.",
     'draft.banner': "Tembiapo ñepyrũ: umi empresa ojehecháva ndaha'éi añetegua, oĩ ojehecha haĝua mba'éichapa ojekuaa kuatiarogue.",
@@ -718,6 +727,126 @@ const DICT = {
     'footer.repo': 'Código GitHub-pe',
     'signature': 'Ojapo: Matheus Grossi',
   },
+  // Quechua sureño (runasimi, grafia padrão de três vogais), com os
+  // empréstimos do espanhol de uso corrente (empresa, estado, FPGA…).
+  qu: {
+    'meta.title': 'Embedded Brazil Roadmap',
+    'nav.map': 'Mapa',
+    'nav.search': 'Empresakunata maskay',
+    'nav.about': 'Kaymanta',
+    'lang.group': 'Simi',
+    'lang.pt': 'Português (Purtugis simi)',
+    'lang.en': 'English (Inlis simi)',
+    'lang.es': 'Español (Kastilla simi)',
+    'lang.fr': 'Français (Fransis simi)',
+    'lang.nl': 'Nederlands (Ulanda simi)',
+    'lang.gn': "Avañe'ẽ (Warani simi)",
+    'lang.qu': 'Runasimi',
+    'hero.kicker': 'Embebido sistemakuna · FPGA · Hardware',
+    'hero.lead': 'Brasilpi embebido sistemakunata ruraq empresakunapa, yachay maskana wasikunapa kuyuchina mapan. Suyukunata, estadokunata, llaqtakunatapas puriy, utaq sutinwan chiqanta maskay.',
+    'draft.banner': 'Front-endpa ñawpaq qillqan: rikuchisqa empresakunaqa manam chiqaqchu, disiñuta rikuchinallapaqmi.',
+    'map.aria': 'Brasilpa kuyuchina mapan, suyukunawan, estadokunawan, llaqtakunawan',
+    'map.back': 'Kutiy',
+    'map.hint.country': "Huk suyuta ñit'iy estadonkunata rikunaykipaq",
+    'map.hint.region': "Huk estadota ñit'iy llaqtankunata rikunaykipaq",
+    'map.hint.state': "Huk llaqtata utaq suyuta ñit'iy empresakunata rikunaykipaq",
+    'map.hint.unit': "Huk empresapa sutinta ñit'iy astawan yachanaykipaq",
+    'map.hint.back': "Ratonpa pañanwan ñit'iy: huk patata kutiy",
+    'map.soon': 'Qayllamanña',
+    'map.hint.zoom': "Ratonpa muyunnin utaq iskay ruk'ana: zoom · Aysay kuyuchinaykipaq",
+    'map.fit': 'Chawpichay',
+    'map.fullscreen': "Hunt'a pantalla",
+    'map.fullscreen.exit': "Hunt'a pantallamanta lluqsiy",
+    'map.loading': 'Mapata apamushan…',
+    'map.error': 'Manam mapata apamuyta atikurqanchu. Paginata musuqmanta apamuy.',
+    'crumb.brazil': 'Brasil',
+    'crumb.aria': 'Mapapi puriy',
+    'region.N': 'Chinchay',
+    'region.NE': 'Chinchay Inti Lluqsimuy',
+    'region.CO': 'Chawpi Inti Haykuy',
+    'region.SE': 'Uray Inti Lluqsimuy',
+    'region.S': 'Uray',
+    'unit.group': '{name} suyu',
+    'count.companies.one': '{n} empresa',
+    'count.companies.other': '{n} empresa',
+    'count.states.one': '{n} estado',
+    'count.states.other': '{n} estado',
+    'count.munis.one': '{n} llaqta',
+    'count.munis.other': '{n} llaqta',
+    'panel.country.title': 'Brasil',
+    'panel.country.text': 'Mapaqa mamallaqtapa pichqa suyunkunapi rakisqa. Huk suyuta akllay mapapi utaq uraypi kaq listapi.',
+    'panel.regions': 'Suyukuna',
+    'panel.states': 'Estadokuna',
+    'panel.units': 'Llaqtakuna suyukunapas',
+    'panel.companies': 'Empresakuna',
+    'panel.population': 'Runakuna (Censo 2022)',
+    'panel.inhabitants': '{n} runa',
+    'panel.munis': 'Kaypi kaq llaqtakuna',
+    'panel.empty': 'Kaypiqa manaraqmi empresa qillqasqa kanchu.',
+    'panel.groupNote': 'Qayllapi kaq llaqtakunapa huñunakuynin, aswanqa 300 waranqa runayuq; empresayuq suyukunaqa rakisqam kanku 17.500 km² nisqata llallispa. Sutinqa chawpinpi aswan hatun llaqtamanta hamun.',
+    'panel.cityNote': 'Llaqta 300 waranqamanta aswan runayuq.',
+    'panel.showMunis': 'Llaqtakunata rikuy',
+    'search.title': 'Empresakunata maskay',
+    'search.text': 'Sutinwan, estadowan, llamkayninwan akllay.',
+    'search.name': 'Empresapa sutin',
+    'search.name.ph': 'Kayhina: sensor, Campinas…',
+    'search.state': 'Estado',
+    'search.state.all': 'Llapan estadokuna',
+    'search.area': 'Llamkaynin',
+    'search.area.all': 'Llapan llamkaykuna',
+    'search.clear': 'Akllasqakunata pichay',
+    'search.count.one': '{n} empresa tarisqa',
+    'search.count.other': '{n} empresa tarisqa',
+    'search.none': 'Manam ima empresapas kay akllasqakunaman tupanchu.',
+    'search.more': 'Astawan rikuy',
+    'company.legalName': 'Chiqap sutin (razón social)',
+    'company.cnpj': 'CNPJ (impuesto yupay)',
+    'company.location': 'Maypi kasqan',
+    'company.mapUnit': 'Mapapi suyun',
+    'company.area': 'Llamkaynin',
+    'company.segment': 'Segmento / yachaynin',
+    'company.unitType': 'Wasipa layan',
+    'company.fpga': 'FPGAwan llamkan',
+    'company.size': 'Hatun kaynin',
+    'company.description': 'Willakuy',
+    'company.links': 'Tinkikuna',
+    'company.site': 'Web paqina',
+    'company.viewOnMap': 'Mapapi rikuy',
+    'company.close': "Wichq'ay",
+    'company.classe': 'Rakiy',
+    'company.noLocation': 'Mana maypi kasqan willasqachu',
+    'panel.noUnit': 'Mana llaqtan riqsisqa empresakuna',
+    'panel.noLocation': '{n} qillqakuna mana estadoyuq maskaypillam rikukun.',
+    'search.state.none': 'Mana maypi kasqan riqsisqa',
+    'footer.updated': 'Willakuykuna musuqchasqa {date} · {n} qillqa',
+    'class.comercial': 'Rantinapaq solucionkunata ruraq empresa',
+    'class.fabricante': 'Kikin solucionninkunawan productokunata ruraq',
+    'class.pesquisa_publica': 'Estadopa yachay maskana wasin',
+    'class.pesquisa_privada': 'Sapaq yachay maskana wasi',
+    'class.pdi': 'I+D+i nisqawan tinkisqa wasi (mana qullqi tarinallapaqchu)',
+    'class.candidata': 'Akllanapaq / manaraq rakisqa',
+    'common.yes': 'Arí',
+    'common.no': 'Manam',
+    'common.na': 'Mana kanchu',
+    'area.produto_proprio': 'Kikin producto',
+    'area.desenvolvimento': 'Wiñachiy (firmware/hardware)',
+    'area.fabricacao_ems': 'Ruray / EMS',
+    'area.ict': 'Yachay maskana wasi (I+D)',
+    'area.eletronica_ampla': 'Electrónica hatun wiñachiy',
+    'area.candidata': 'Akllanapaq (embebido / qayllapi)',
+    'size.micro': "Ancha huch'uy",
+    'size.pequena': "Huch'uy",
+    'size.media': 'Chawpi',
+    'size.grande': 'Hatun',
+    'size.multinacional': 'Achka mamallaqtapi',
+    'size.desconhecido': 'Mana riqsisqa',
+    'about.title': 'Proyectomanta',
+    'about.p1': 'Embedded Brazil Roadmap nisqaqa huñun empresakunata, ruraqkunata, yachay maskana wasikunatapas, Brasilpi embebido sistemakunawan, firmwarewan, hardwarewan, FPGAwan llamkaqkunata, maypi kasqankuman hina churasqa.',
+    'about.p2': 'Mapa allin ñawinchakunanpaq, 300 waranqamanta pisi runayuq llaqtakunaqa qayllapi kaq llaqtakunawan huñusqa kanku, 300 waranqa runaman chayanankama. Sapa huñuqa chawpinpi aswan hatun llaqtapa sutinta apan.',
+    'footer.madeBy': 'Rurarqan',
+    'footer.repo': 'Código GitHubpi',
+    'signature': 'Rurarqan: Matheus Grossi',
+  },
 };
 
 let current = 'pt';
@@ -731,10 +860,11 @@ export function locale() {
   return INTL_LOCALES[current];
 }
 
-/** Data por extenso no idioma atual (em guarani, com os meses montados à mão). */
+/** Data por extenso no idioma atual (em guarani e quéchua, com os meses montados à mão). */
 export function fmtDate(date) {
-  if (current === 'gn') {
-    return `${String(date.getDate()).padStart(2, '0')} ${GN_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+  const months = { gn: GN_MONTHS, qu: QU_MONTHS }[current];
+  if (months) {
+    return `${String(date.getDate()).padStart(2, '0')} ${months[date.getMonth()]} ${date.getFullYear()}`;
   }
   return date.toLocaleDateString(locale(), { day: '2-digit', month: 'long', year: 'numeric' });
 }

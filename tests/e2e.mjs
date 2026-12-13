@@ -127,8 +127,8 @@ test('site navigates, searches, translates, and has no site failures', async () 
   assert.equal(await page.locator('html').getAttribute('lang'), 'en-US');
   assert.match(await page.locator('body').innerText(), /Map|Find companies/);
   await page.locator('[data-lang="es"]').click();
-  assert.equal(await page.locator('html').getAttribute('lang'), 'es-MX');
-  for (const [code, htmlLang, word] of [['fr', 'fr-GF', /Carte/], ['nl', 'nl-SR', /Kaart/], ['gn', 'gn', /Yvy ra'ãnga/]]) {
+  assert.equal(await page.locator('html').getAttribute('lang'), 'es-AR');
+  for (const [code, htmlLang, word] of [['fr', 'fr-GF', /Carte/], ['nl', 'nl-SR', /Kaart/], ['gn', 'gn', /Yvy ra'ãnga/], ['qu', 'qu-PE', /Kaymanta/]]) {
     await page.locator(`[data-lang="${code}"]`).evaluate((b) => b.click());
     assert.equal(await page.locator('html').getAttribute('lang'), htmlLang);
     assert.match(await page.locator('.mainnav').innerText(), word);
