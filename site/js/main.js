@@ -22,6 +22,7 @@ let navToken = 0;
 async function main() {
   initLang();
   setupLangTabs();
+  setupFullscreen();
   setupNavScroll();
   $('#year').textContent = String(new Date().getFullYear());
 
@@ -177,6 +178,43 @@ function onViewOnMap(c) {
 function unitLabel(c) {
   if (!c.unitCore) return null;
   return c.unitKind === 'city' ? c.unitCore : t('unit.group', { name: c.unitCore });
+}
+
+/**
+ * Tela cheia do mapa (cartão inteiro: navegação, mapa, painel e dica).
+ * Em tela cheia aparece o título "Embedded Brazil Roadmap" no alto. O botão
+ * fica escondido onde o navegador não permite tela cheia de elementos
+ * (ex.: Safari do iPhone).
+ */
+function setupFullscreen() {
+  const card = $('#map-card');
+  const btn = $('#map-fullscreen');
+  const enabled = document.fullscreenEnabled || document.webkitFullscreenEnabled;
+  if (!card || !btn || !enabled) return;
+  const current = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const sync = () => {
+    const on = current() === card;
+    card.classList.toggle('is-fullscreen', on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.dataset.i18nAttr = on
+      ? 'aria-label:map.fullscreen.exit;title:map.fullscreen.exit'
+      : 'aria-label:map.fullscreen;title:map.fullscreen';
+    const label = t(on ? 'map.fullscreen.exit' : 'map.fullscreen');
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+  };
+  btn.addEventListener('click', () => {
+    if (current()) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } else {
+      const req = card.requestFullscreen || card.webkitRequestFullscreen;
+      Promise.resolve(req.call(card)).catch((err) => console.warn('Tela cheia indisponível:', err));
+    }
+  });
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('webkitfullscreenchange', sync);
+  btn.hidden = false;
+  sync();
 }
 
 function setupLangTabs() {

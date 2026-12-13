@@ -133,6 +133,13 @@ test('site navigates, searches, translates, and has no site failures', async () 
     assert.equal(await page.locator('html').getAttribute('lang'), htmlLang);
     assert.match(await page.locator('.mainnav').innerText(), word);
   }
+  const fsButton = page.locator('#map-fullscreen');
+  await fsButton.click();
+  await page.waitForFunction(() => document.fullscreenElement?.id === 'map-card');
+  await page.locator('.map-fs-title').waitFor({ state: 'visible' });
+  await fsButton.click();
+  await page.waitForFunction(() => document.fullscreenElement === null);
+  await page.locator('.map-fs-title').waitFor({ state: 'hidden' });
   assert.equal(consoleErrors.length, 0, consoleErrors.join('\n'));
   assert.equal(failed.length, 0, failed.join('\n'));
 });

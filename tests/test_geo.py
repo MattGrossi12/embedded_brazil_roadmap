@@ -41,6 +41,14 @@ class GeoTests(unittest.TestCase):
                     seen[code] = u["id"]
         self.assertGreater(len(seen), 5500)
 
+    def test_regions_with_companies_fit_the_area_limit(self):
+        doc = json.loads((ROOT / "site/data/companies.json").read_text(encoding="utf-8"))
+        with_companies = {c["unit"] for c in doc["companies"] if c.get("unit")}
+        for uf, d in self.docs.items():
+            for u in d["units"]:
+                if u["id"] in with_companies and len(u["munis"]) > 1:
+                    self.assertLessEqual(u["km2"], 17_500, f"{uf} {u['core']}")
+
 
 if __name__ == "__main__":
     unittest.main()

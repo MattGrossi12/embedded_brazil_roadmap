@@ -301,6 +301,8 @@ select {
 }
 
 .map-stage {
+  /* altura do mapa; o botão de tela cheia se posiciona por ela no celular */
+  --map-h: clamp(420px, 74vh, 780px);
   position: relative;
   overflow: hidden;
   background: radial-gradient(circle at 50% 50%, #ffffff 0%, #f1f4fb 52%, #e4e9f4 100%);
@@ -334,7 +336,7 @@ select {
   position: relative;
   display: block;
   width: 100%;
-  height: clamp(420px, 74vh, 780px);
+  height: var(--map-h);
   /* um dedo rola a página; a pinça e o arraste com dois dedos ficam com o mapa */
   touch-action: pan-x pan-y;
   cursor: grab;
@@ -441,6 +443,85 @@ svg[data-level='unit'] .region {
 
 .unit.selected {
   filter: brightness(1.12) saturate(1.2);
+}
+
+/* tela cheia do mapa: botão no canto inferior direito e título no alto */
+.map-fs-btn {
+  position: absolute;
+  z-index: 5;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--surface-line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--on-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.map-fs-btn:hover,
+.map-fs-btn:focus-visible {
+  background: var(--surface-hover);
+}
+
+.map-fs-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map-fs-btn .fs-exit,
+.map-card.is-fullscreen .map-fs-btn .fs-enter {
+  display: none;
+}
+
+.map-card.is-fullscreen .map-fs-btn .fs-exit {
+  display: block;
+}
+
+.map-fs-title {
+  display: none;
+}
+
+.map-card.is-fullscreen {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  box-sizing: border-box;
+  background-color: var(--bg);
+  outline: 0;
+}
+
+.map-card.is-fullscreen .map-fs-title {
+  display: block;
+  flex: none;
+  margin: 2px 0 8px;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.map-card.is-fullscreen .map-inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.map-card.is-fullscreen .map-stage {
+  --map-h: 100%;
+  flex: 1;
+  min-height: 0;
 }
 
 /* aparência de placa de circuito impresso (trilhas geradas em js/pcb.js) */
@@ -742,7 +823,7 @@ svg[data-level='country'] .signature {
   top: 12px;
   right: 12px;
   width: 340px;
-  max-height: calc(100% - 24px);
+  max-height: calc(100% - 78px); /* deixa o canto inferior direito para o botão de tela cheia */
   overflow: auto;
   overscroll-behavior: contain;
   padding: 18px;
@@ -1396,6 +1477,16 @@ svg[data-level='country'] .signature {
     max-height: none;
     margin: 0 12px 12px;
   }
+
+  /* o painel desce para baixo do mapa: o botão fica no canto do mapa */
+  .map-fs-btn {
+    top: calc(var(--map-h) - 54px);
+    bottom: auto;
+  }
+
+  .map-card.is-fullscreen .map-stage {
+    overflow: auto;
+  }
 }
 
 /* Seis idiomas: abaixo de 1180px a aba mostra só as bandeiras (o nome
@@ -1433,9 +1524,8 @@ svg[data-level='country'] .signature {
     font-size: 0.95rem;
   }
 
-  #map {
-    height: 62vh;
-    min-height: 380px;
+  .map-stage {
+    --map-h: max(62vh, 380px);
   }
 
   .field {

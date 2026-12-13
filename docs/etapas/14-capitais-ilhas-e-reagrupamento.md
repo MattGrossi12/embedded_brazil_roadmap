@@ -118,6 +118,27 @@ Uma checagem sobre a malha do IBGE confirma que nenhum agrupamento ficou partido
 
 Campinas, ao receber Valinhos e Vinhedo, passou de cidade (`c3509502`) a agrupamento (`r3509502`). O e2e agora lê o id de Campinas dos dados em vez de fixá-lo.
 
+## 6. Limite de área: 17.500 km²
+
+Uma região com empresas pode ter no máximo **17.500 km²** (`MAX_AREA_KM2`). A Região de Chapecó, por exemplo, tem cerca de 15.500 km².
+
+- **Onde vale:** só em regiões com pelo menos 1 empresa.
+  - Aplicar no país todo levaria o mapa de 203 para cerca de 610 unidades, quase todas no Norte e no Centro-Oeste, com pouca gente e nenhuma empresa. As regiões vazias e enormes ficam como estão.
+  - Um município que sozinho passa do limite (64 no país, como Altamira, com 160 mil km²) também não tem como ser dividido.
+- **Como divide** (`limit_area()`): bisseção equilibrada e contínua.
+  - Uma parte cresce a partir do núcleo e a outra a partir do município mais distante dele.
+  - A cada passo, a parte de menor área anexa o município vizinho mais perto da sua semente.
+  - Repete até todas as partes caberem no limite.
+  - Partes com menos de 30% do limite são juntadas à vizinha menor quando a soma cabe. Sobraram só três pequenas: Luís Eduardo Magalhães (BA), Curuá e Tucumã (PA).
+  - A parte com o núcleo mantém o nome; a capital continua capital.
+- **Área:** é calculada para cada município em projeção equivalente (Lambert azimutal) e gravada em cada unidade (`km2`).
+- **Ordem no pipeline:** população (etapa 02) → reagrupamento por empresas → continuidade → limite de área. O limite é a última regra, então pode redividir um agrupamento que recebeu municípios.
+  - Exemplo: a Região de Londrina, que absorveu Apucarana e Cornélio Procópio, tinha 26.019 km². Agora são a Região de Londrina (14.790 km²) e a de Santo Antônio da Platina (11.230 km²).
+- **Resultado:** 56 regiões foram divididas e o mapa foi de 203 para 397 unidades.
+  - Muitas partes novas não têm empresas, porque são o interior de regiões grandes cuja empresa fica no núcleo. No RS, a Região de Santa Maria virou oito: Santa Maria, Alegrete, Uruguaiana, Sant'Ana do Livramento, São Gabriel, Santiago, Cachoeira do Sul e Rosário do Sul.
+- **Painel:** o texto dos agrupamentos ("somam pelo menos 500 mil habitantes") foi revisto nos seis idiomas. Agora diz "em geral" e cita o limite de área.
+- **Teste:** `tests/test_geo.py` confere que nenhuma região com empresas e mais de um município passa de 17.500 km².
+
 ## Verificação
 
 - `tests/test_geo.py` (novo) confere três coisas: cada estado tem exatamente uma unidade de capital, com a capital como núcleo, e cada município está em uma única unidade.

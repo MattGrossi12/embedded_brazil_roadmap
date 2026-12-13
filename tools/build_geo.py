@@ -75,6 +75,10 @@ MANY_COMPANIES = 4
 # ficarem a até esta distância (em linha reta) do núcleo que os recebe.
 # Evita que um polo "engula" regiões distantes, como o interior inteiro.
 MAX_REACH_KM = 180
+# Área máxima de uma região com empresas: acima disso ela é dividida em
+# partes contínuas. Regiões sem empresas (ex.: interior da Amazônia) e
+# municípios que sozinhos passam do limite ficam como estão.
+MAX_AREA_KM2 = 17_500
 
 # A malha do IBGE atribui a água de baías aos municípios (Florianópolis fica
 # "colada" no continente). Nessas baías, a água é recortada com a linha de
@@ -437,6 +441,120 @@ def fix_contiguity(units: list[Unit], log: list[str]) -> list[Unit]:
     return units
 
 
+def limit_area(units: list[Unit], counts: dict[str, int], log: list[str]) -> list[Unit]:
+    """Divide regiões com empresas maiores que MAX_AREA_KM2.
+
+    Bisseção equilibrada e contínua: uma parte cresce a partir do núcleo, a
+    outra a partir do município mais distante dele; a cada passo, a parte
+    de menor área anexa o município vizinho mais perto da sua semente. As
+    duas ficam contínuas e com áreas parecidas. Repete até todas as partes
+    caberem no limite (ou terem um município só)."""
+    def area(ms):
+        return sum(m["km2"] for m in ms)
+
+    def has_companies(u):
+        return any(counts.get(m["code"], 0) for m in u.munis)
+
+    out = []
+    for u in units:
+        if u.standalone or len(u.munis) < 2 or area(u.munis) <= MAX_AREA_KM2 or not has_companies(u):
+            out.append(u)
+            continue
+        parts = [u.munis]
+        done = []
+        while parts:
+            ms = parts.pop()
+            if len(ms) < 2 or area(ms) <= MAX_AREA_KM2:
+                done.append(ms)
+                continue
+            seed_a = next((m for m in ms if m["code"] == u.core["code"]), None) \
+                or max(ms, key=lambda m: m["pop"])
+            seed_b = max(ms, key=lambda m: km(seed_a["ll"], m["ll"]))
+            parts += bisect_balanced(ms, seed_a, seed_b)
+        done = merge_small_parts(done, area)
+        first = True
+        pieces = []
+        for ms in sorted(done, key=lambda ms: not any(m["code"] == u.core["code"] for m in ms)):
+            piece = Unit(ms, False)
+            if first:  # a parte com o núcleo mantém nome (e capital)
+                piece.anchor = u.core["code"]
+                first = False
+            pieces.append(piece)
+        out += pieces
+        log.append(f"área     {u.core['name']} ({area(u.munis):,.0f} km²) -> "
+                   + ", ".join(f"{p.core['name']} {area(p.munis):,.0f} km²" for p in pieces))
+    return out
+
+
+def merge_small_parts(parts: list[list[dict]], area) -> list[list[dict]]:
+    """Junta partes pequenas (< 30% do limite) à vizinha menor da mesma
+    região, se a soma couber no limite. A bisseção às vezes deixa sobras."""
+    parts = [list(p) for p in parts]
+    while True:
+        geoms = [unary_union([m["geom"] for m in p]) for p in parts]
+        best = None
+        for i, p in enumerate(parts):
+            if area(p) >= 0.3 * MAX_AREA_KM2:
+                continue
+            nbs = [j for j in range(len(parts)) if j != i and shares_border(geoms[i], geoms[j])
+                   and area(p) + area(parts[j]) <= MAX_AREA_KM2]
+            if nbs:
+                j = min(nbs, key=lambda j: area(parts[j]))
+                if best is None or area(p) < area(parts[best[0]]):
+                    best = (i, j)
+        if best is None:
+            return parts
+        i, j = best
+        parts[j] += parts[i]
+        del parts[i]
+
+
+def bisect_balanced(ms: list[dict], seed_a: dict, seed_b: dict) -> list[list[dict]]:
+    tree = shapely.STRtree([m["geom"] for m in ms])
+    adj = {i: [int(j) for j in tree.query(m["geom"])
+               if int(j) != i and shares_border(m["geom"], ms[int(j)]["geom"])]
+           for i, m in enumerate(ms)}
+    idx = {id(m): i for i, m in enumerate(ms)}
+    seeds = [idx[id(seed_a)], idx[id(seed_b)]]
+    owner = {seeds[0]: 0, seeds[1]: 1}
+    size = [ms[seeds[0]]["km2"], ms[seeds[1]]["km2"]]
+    while len(owner) < len(ms):
+        grown = False
+        for side in sorted((0, 1), key=lambda k: size[k]):
+            frontier = {j for i, o in owner.items() if o == side for j in adj[i] if j not in owner}
+            if not frontier:
+                continue
+            j = min(frontier, key=lambda j: km(ms[seeds[side]]["ll"], ms[j]["ll"]))
+            owner[j] = side
+            size[side] += ms[j]["km2"]
+            grown = True
+            break
+        if not grown:  # restos sem ligação (ilhas): vão para a parte mais perto
+            for j in range(len(ms)):
+                if j not in owner:
+                    owner[j] = min((0, 1), key=lambda k: km(ms[seeds[k]]["ll"], ms[j]["ll"]))
+    return [[ms[i] for i in range(len(ms)) if owner[i] == side] for side in (0, 1)]
+
+
+def area_km2(geom) -> float:
+    """Área em km² de uma geometria em lon/lat (Lambert azimutal equivalente)."""
+    if geom.is_empty:
+        return 0.0
+    lon0, lat0 = map(math.radians, geom.centroid.coords[0])
+    radius = 6371.0072  # raio autálico
+
+    def laea(c):
+        lon, lat = np.radians(c[:, 0]), np.radians(c[:, 1])
+        k = np.sqrt(2 / (1 + math.sin(lat0) * np.sin(lat)
+                         + math.cos(lat0) * np.cos(lat) * np.cos(lon - lon0)))
+        x = radius * k * np.cos(lat) * np.sin(lon - lon0)
+        y = radius * k * (math.cos(lat0) * np.sin(lat)
+                          - math.sin(lat0) * np.cos(lat) * np.cos(lon - lon0))
+        return np.column_stack([x, y])
+
+    return shapely.transform(geom, laea).area
+
+
 def components(munis: list[dict]) -> list[list[dict]]:
     """Componentes conexos de municípios (vizinhos = divisa em linha)."""
     tree = shapely.STRtree([m["geom"] for m in munis])
@@ -575,12 +693,14 @@ def main() -> int:
                     print(f"   recorte ignorado em {info['name']} ({sigla}): ilha fora da costa do Natural Earth")
             rp = g.representative_point()
             info["ll"] = (rp.x, rp.y)
+            info["km2"] = area_km2(g)
             info["geom"] = shapely.make_valid(shapely.transform(g, proj))
             munis.append(info)
         units = build_units(munis)
         log: list[str] = []
         units = rebalance(units, counts, log)
         units = fix_contiguity(units, log)
+        units = limit_area(units, counts, log)
         rebalance_log += [f"   {sigla}: {line}" for line in log]
         colors = color_units(units)
         state_geom = unary_union([u.geom for u in units])
@@ -595,6 +715,7 @@ def main() -> int:
                 "type": kind,
                 "core": core["name"],
                 "pop": u.pop,
+                "km2": round(sum(m["km2"] for m in u.munis)),
                 "ci": ci,
                 "label": label_point(core["geom"] if u.capital else u.geom),
                 "bbox": bbox_of(u.geom),

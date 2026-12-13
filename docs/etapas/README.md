@@ -17,4 +17,5 @@ Cada etapa do desenvolvimento do site tem um README próprio, com objetivo, deci
 | 11 | [Zoom livre e arraste no mapa](11-zoom-e-arraste.md) | concluída |
 | 12 | [Painel dentro do mapa e mapa mais largo](12-painel-dentro-do-mapa.md) | concluída |
 | 13 | [Francês, neerlandês e guarani](13-novos-idiomas.md) | concluída |
-| 14 | [Capitais, ilhas, divisas e reagrupamento por empresas](14-capitais-ilhas-e-reagrupamento.md) | concluída |
+| 14 | [Capitais, ilhas, divisas e reagrupamento por empresas e área](14-capitais-ilhas-e-reagrupamento.md) | concluída |
+| 15 | [Tela cheia no mapa](15-tela-cheia.md) | concluída |
