@@ -40,3 +40,7 @@ Capturas no Chrome em quatro tamanhos:
 - 390×844, Rio Grande do Sul, com o painel abaixo do mapa.
 
 Também conferidos zoom, arraste, pinça e "Centralizar" com o painel sobreposto. Os 13 testes passam.
+
+## Bandeira do espanhol
+
+Na aba de idiomas, a bandeira do México foi trocada pela do **Peru** no botão ES. O arquivo novo é `site/assets/flags/pe.svg`, com as faixas vermelha, branca e vermelha, sem o brasão. O `mx.svg` foi removido.
