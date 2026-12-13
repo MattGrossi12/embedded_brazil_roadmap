@@ -1,0 +1,352 @@
+﻿[
+    {
+        "ID":  "BR-EMB-3451",
+        "E":  "X3E Solutions",
+        "S":  "http://www.x3e.org",
+        "F":  "https://bhtec.org.br/empresa/x3e-solutions/",
+        "D":  "Engenharia de eletrônica de potência e sistemas elétricos, do projeto à implementação (associada BH-TEC)."
+    },
+    {
+        "ID":  "BR-EMB-3452",
+        "E":  "Anlix",
+        "S":  "https://anlix.io",
+        "F":  "https://anlix.io",
+        "D":  "Startup graduada na Incubadora COPPE com plataforma de gestão remota e diagnóstico de CPEs/roteadores (TR-069/TR-369) e software para equipamentos de rede de provedores."
+    },
+    {
+        "ID":  "BR-EMB-3453",
+        "E":  "Baker Hughes - Centro de Tecnologia Rio",
+        "S":  "https://www.bakerhughes.com",
+        "F":  "https://www.bakerhughes.com ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Centro de tecnologia no Parque Tecnológico da UFRJ com P\u0026D em sistemas submarinos, monitoramento e sensores para óleo e gás."
+    },
+    {
+        "ID":  "BR-EMB-3454",
+        "E":  "CASNAV - Centro de Análises de Sistemas Navais",
+        "S":  "https://www.marinha.mil.br/casnav/",
+        "F":  "https://www.marinha.mil.br/casnav/ ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "OM da Marinha que desenvolve software de sistemas de comando e controle e de combate embarcados em navios."
+    },
+    {
+        "ID":  "BR-EMB-3455",
+        "E":  "CESAR",
+        "S":  "https://www.cesar.org.br",
+        "F":  "https://www.cesar.org.br/onde-estamos ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Escritório de atendimento comercial do CESAR no Rio de Janeiro."
+    },
+    {
+        "ID":  "BR-EMB-3456",
+        "E":  "CETUC PUC-Rio",
+        "S":  "https://www.cetuc.puc-rio.br",
+        "F":  "https://www.cetuc.puc-rio.br ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Centro de P\u0026D da PUC-Rio que desenvolve sistemas de telecomunicações, sensores a fibra óptica e eletrônica para indústria e óleo e gás."
+    },
+    {
+        "ID":  "BR-EMB-3457",
+        "E":  "Condor Tecnologias Não Letais",
+        "S":  "https://www.condornaoletal.com.br/contact",
+        "F":  "https://www.gov.br/defesa/pt-br/arquivos/industria_de_defesa/legislacao/copy_of_credenciamentos_ed_eed.pdf ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Empresa Estratégica de Defesa que fabrica tecnologias não letais, incluindo dispositivos elétricos incapacitantes (armas de eletrochoque) com eletrônica própria."
+    },
+    {
+        "ID":  "BR-EMB-3458",
+        "E":  "Consub Defesa e Tecnologia",
+        "S":  "https://www.consub.com.br",
+        "F":  "https://www.gov.br/defesa/pt-br/arquivos/industria_de_defesa/legislacao/copy_of_credenciamentos_ed_eed.pdf ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Empresa Estratégica de Defesa que desenvolve sistemas de controle tático e de armas (família SICONTA), optrônicos, enlaces de dados e integração de sistemas de combate navais."
+    },
+    {
+        "ID":  "BR-EMB-3459",
+        "E":  "DotBot Robotics",
+        "S":  "https://www.dotbot-robotics.com",
+        "F":  "https://www.dotbot-robotics.com/",
+        "D":  "Startup da Incubadora COPPE que projeta e fabrica robôs terrestres, aéreos (tailsitter) e robôs de inspeção interna de dutos."
+    },
+    {
+        "ID":  "BR-EMB-3460",
+        "E":  "Emgepron",
+        "S":  "https://www.emgepron.mar.mil.br",
+        "F":  "https://www.gov.br/defesa/pt-br/arquivos/industria_de_defesa/legislacao/copy_of_credenciamentos_ed_eed.pdf ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Estatal vinculada à Marinha e Empresa Estratégica de Defesa que gerencia projetos navais e comercializa sistemas e produtos de defesa desenvolvidos com IPqM/CASNAV."
+    },
+    {
+        "ID":  "BR-EMB-3461",
+        "E":  "Eneltec",
+        "S":  "https://www.eneltec.com.br",
+        "F":  "https://www.eneltec.com.br/?lang=pt ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Projeta PCBs, dispositivos IoT white-label, telemetria (4G/Wi-Fi/LoRa) e presta serviços de programação de sistemas embarcados e prototipagem."
+    },
+    {
+        "ID":  "BR-EMB-3462",
+        "E":  "Firjan SENAI - Instituto SENAI de Inovação em Inspeção e Integridade",
+        "S":  "https://www.firjan.com.br/senai",
+        "F":  "https://www.firjan.com.br/data/files/75/35/34/0C/0CDF1810C3E5AB18A8A809C2/Apresenta__o%20P_G_14072022.pdf ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Instituto SENAI de Inovação que desenvolve tecnologias de inspeção, ensaios não destrutivos e sistemas robóticos/sensores para integridade de ativos."
+    },
+    {
+        "ID":  "BR-EMB-3463",
+        "E":  "Firjan SENAI - Instituto SENAI de Inovação em Sistemas Virtuais de Produção",
+        "S":  "https://www.firjan.com.br/senai",
+        "F":  "https://www.firjan.com.br/data/files/75/35/34/0C/0CDF1810C3E5AB18A8A809C2/Apresenta__o%20P_G_14072022.pdf ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Instituto SENAI de Inovação voltado a automação, simulação, IoT industrial e sistemas ciberfísicos para a indústria."
+    },
+    {
+        "ID":  "BR-EMB-3464",
+        "E":  "Gavea Sensors",
+        "S":  "",
+        "F":  "https://www.brazzil.com/?p=6343 ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Spin-off de pesquisa PUC-Rio/Petrobras que fabrica sensores a fibra óptica de pressão e temperatura para poços e monitoramento estrutural."
+    },
+    {
+        "ID":  "BR-EMB-3465",
+        "E":  "Go Scope",
+        "S":  "https://parque.ufrj.br/empresa/go-scope/",
+        "F":  "https://parque.ufrj.br/empresa/go-scope/ ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Healthtech residente no Parque Tecnológico da UFRJ que fabrica dispositivo médico próprio (câmera endoscópica portátil AT-GS1) integrado a plataforma digital."
+    },
+    {
+        "ID":  "BR-EMB-3466",
+        "E":  "Halliburton Technology Center Rio",
+        "S":  "https://www.halliburton.com",
+        "F":  "https://parque.ufrj.br/empresas/ ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Centro de tecnologia no Parque Tecnológico da UFRJ com P\u0026D global que inclui desenvolvimento/validação de firmware e hardware de ferramentas."
+    },
+    {
+        "ID":  "BR-EMB-3467",
+        "E":  "IEN/CNEN - Instituto de Engenharia Nuclear",
+        "S":  "https://www.gov.br/ien",
+        "F":  "https://www.gov.br/ien ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Instituto da CNEN na Ilha do Fundão com divisão de instrumentação e confiabilidade humana que desenvolve instrumentação nuclear e sistemas de controle digital."
+    },
+    {
+        "ID":  "BR-EMB-3468",
+        "E":  "IFF - Polo de Inovação Campos dos Goytacazes (Unidade EMBRAPII)",
+        "S":  "https://portal1.iff.edu.br",
+        "F":  "https://convergenciadigital.com.br/inovacao/startup-cria-rob-para-cuidar-de-galerias-fluviais ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Unidade EMBRAPII do Instituto Federal Fluminense que desenvolve projetos de automação, sistemas embarcados e monitoramento com empresas."
+    },
+    {
+        "ID":  "BR-EMB-3469",
+        "E":  "IME - Instituto Militar de Engenharia",
+        "S":  "https://www.ime.eb.mil.br",
+        "F":  "https://www.ime.eb.mil.br ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Escola de engenharia do Exército com pós-graduação e P\u0026D em engenharia elétrica/eletrônica, defesa e sistemas embarcados, em cooperação com o CTEx."
+    },
+    {
+        "ID":  "BR-EMB-3470",
+        "E":  "IPqM - Instituto de Pesquisas da Marinha",
+        "S":  "https://www.marinha.mil.br/ipqm/",
+        "F":  "https://www.marinha.mil.br/ipqm/ ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Instituto da Marinha na Ilha do Governador que desenvolve sonares, radares, sistemas de guerra eletrônica (MAGE) e sistemas de armas com eletrônica embarcada."
+    },
+    {
+        "ID":  "BR-EMB-3471",
+        "E":  "Laboratório de Sensores a Fibra Óptica (LSFO) - PUC-Rio",
+        "S":  "https://www.agi.puc-rio.br/?p=4059",
+        "F":  "https://www.agi.puc-rio.br/?p=4059 ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Laboratório da PUC-Rio que desenvolve sensores ópticos (FBG) de pressão/temperatura e sistemas de monitoramento de risers licenciados a spin-offs."
+    },
+    {
+        "ID":  "BR-EMB-3472",
+        "E":  "Ouro Negro",
+        "S":  "https://ouronova.com/home/",
+        "F":  "https://revistapesquisa.fapesp.br/solucoes-para-o-pre-sal/",
+        "D":  "Spin-off do Laboratório de Sensores a Fibra Óptica da PUC-Rio licenciada do sistema MODA de monitoramento de integridade de risers flexíveis."
+    },
+    {
+        "ID":  "BR-EMB-3473",
+        "E":  "Pipeway",
+        "S":  "https://www.pipeway.com",
+        "F":  "https://www.pipeway.com/ ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Spin-off do CETUC/PUC-Rio que desenvolve e opera PIGs instrumentados (geométrico, inercial, MFL, UT) com sensores e eletrônica embarcada para inspeção de dutos."
+    },
+    {
+        "ID":  "BR-EMB-3474",
+        "E":  "Roveq Sistemas Embarcados",
+        "S":  "https://www.linkedin.com/company/roveqsistemas",
+        "F":  "https://convergenciadigital.com.br/inovacao/startup-cria-rob-para-cuidar-de-galerias-fluviais ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Startup nascida no IFF que desenvolve robôs de inspeção de galerias/tubulações baseados em sistemas embarcados."
+    },
+    {
+        "ID":  "BR-EMB-3475",
+        "E":  "Santos Lab",
+        "S":  "https://santoslab.co/",
+        "F":  "https://defesaaereanaval.com.br/defesa/santos-lab-comemora-10-anos-de-parceria-com-a-marinha-do-brasil ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Fabricante dos VANTs Carcará para Marinha e Exército, com navegação autônoma e telemetria embarcadas."
+    },
+    {
+        "ID":  "BR-EMB-3476",
+        "E":  "SKM Eletro Eletrônica",
+        "S":  "https://skmtech.com.br/",
+        "F":  "https://www.altus.com.br/en/post/412/altus-e-skm-desenvolvem-tecnologia-para-modernizar-a-frota-naval-da-marinha-do-brasil ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Empresa de Defesa credenciada que desenvolve com a Altus sistemas de automação e controle para modernização de navios da Marinha e atende o offshore."
+    },
+    {
+        "ID":  "BR-EMB-3477",
+        "E":  "Stella Tecnologia",
+        "S":  "https://www.stellatecnologia.com",
+        "F":  "https://www.janes.com/osint-insights/defence-news/air/stella-tecnologia-expands-partnership-with-brazilian-air-force ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Desenvolve e produz VANTs militares (Atobá, Albatroz/Vortex) com aviônica e sistemas embarcados, produção na Barra da Tijuca."
+    },
+    {
+        "ID":  "BR-EMB-3478",
+        "E":  "Teledyne Óleo \u0026 Gás",
+        "S":  "https://www.teledyneoilandgas.com",
+        "F":  "https://tnpetroleo.com.br/noticia/teledyne-oleo-gas-inaugura-centro-de-montagem-e-testes-no-rio/ ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Centro de montagem e testes (câmara hiperbárica) de conectores ODI, sistemas de monitoramento e aquisição de dados submarinos da Teledyne."
+    },
+    {
+        "ID":  "BR-EMB-3479",
+        "E":  "Transcontrol",
+        "S":  "https://transcontrol.com.br",
+        "F":  "https://transcontrol.com.br ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Desenvolve e fabrica no Brasil sensores PDG, transmissores de pressão/temperatura submarinos, sistemas de aquisição de sinais, dataloggers e computadores de vazão."
+    },
+    {
+        "ID":  "BR-EMB-3480",
+        "E":  "3S Tecnologia",
+        "S":  "https://www.jobijoba.com.br/detail/97/5c3b58812cc35add4fa7c5e6af472508",
+        "F":  "https://www.jobijoba.com.br/detail/97/5c3b58812cc35add4fa7c5e6af472508 ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Empresa de Alphaville de rastreamento e telemetria de frotas com desenvolvimento de firmware embarcado (vagas)."
+    },
+    {
+        "ID":  "BR-EMB-3481",
+        "E":  "ABB Robótica Sorocaba",
+        "S":  "https://new.abb.com/br",
+        "F":  "https://new.abb.com/news/pt-br/detail/94215/abb-investe-em-nova-unidade-de-robotica-em-sorocaba-para-atender-a-crescente-demanda-no-brasil ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Unidade de montagem e teste de células robóticas, remanufatura de robôs e centro de treinamento da ABB."
+    },
+    {
+        "ID":  "BR-EMB-3482",
+        "E":  "Acer",
+        "S":  "https://www.acer.com/br-pt",
+        "F":  "https://canaltech.com.br/ctup/de-manaus-a-jundiai-como-nasce-um-notebook-da-acer-no-brasil/ ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Montagem de notebooks Acer para o mercado brasileiro em Jundiaí."
+    },
+    {
+        "ID":  "BR-EMB-3483",
+        "E":  "AeroRiver",
+        "S":  "https://www.aeroriver.com.br/",
+        "F":  "https://agenciabrasil.ebc.com.br/radioagencia-nacional/geral/audio/2025-10/barco-voador-pode-revolucionar-transporte-na-amazonia ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Estrutura de engenharia da AeroRiver em São José dos Campos."
+    },
+    {
+        "ID":  "BR-EMB-3484",
+        "E":  "AG Placas Eletrônicas",
+        "S":  "",
+        "F":  "https://revistapesquisa.fapesp.br/empresas-filhas-da-unicamp-ampliam-faturamento/",
+        "D":  "Empresa-filha da Unicamp ligada ao grupo AsGa, criada para fabricar placas/equipamentos para a AsGa e terceiros."
+    },
+    {
+        "ID":  "BR-EMB-3485",
+        "E":  "Alfa Instrumentos",
+        "S":  "https://www.alfainstrumentos.com.br",
+        "F":  "https://www.alfainstrumentos.com.br ; https://github.com/guia-de-sistemas-embarcados/lista-de-empresas ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Empresa 100% nacional com linha própria de indicadores/transmissores de pesagem, células de carga e sistemas de pesagem. // Evidência: Indício setorial | Etapa: Levantamento inicial"
+    },
+    {
+        "ID":  "BR-EMB-3486",
+        "E":  "Alfacomp Automação Industrial",
+        "S":  "https://www.alfacomp.net",
+        "F":  "https://www.alfacomp.net",
+        "D":  "Filial da Alfacomp em Campinas."
+    },
+    {
+        "ID":  "BR-EMB-3487",
+        "E":  "Alfatest",
+        "S":  "https://www.alfatest.com.br",
+        "F":  "https://www.alfatest.com.br ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Desenvolve scanners automotivos Kaptor e equipamentos de diagnóstico/limpeza de injetores."
+    },
+    {
+        "ID":  "BR-EMB-3488",
+        "E":  "Altave",
+        "S":  "https://www.altave.com.br",
+        "F":  "https://revistapesquisa.fapesp.br/baloes-para-acessar-a-internet/ ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Desenvolve aeróstatos cativos com sensores e telecom embarcados para vigilância e conectividade."
+    },
+    {
+        "ID":  "BR-EMB-3489",
+        "E":  "AMS Tech",
+        "S":  "https://amstechbrasil.com/",
+        "F":  "https://superaparque.com.br/empresas/ ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Empresa residente do Supera Parque que desenvolve software, hardware e soluções integradas."
+    },
+    {
+        "ID":  "BR-EMB-3490",
+        "E":  "AOC (TPV)",
+        "S":  "https://br.aoc.com",
+        "F":  "https://techinbrazil.com/largest-electronics-manufacturing-plants-in-brazil ; https://github.com/guia-de-sistemas-embarcados/lista-de-empresas ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Fabricação de monitores LCD/LED e computadores AOC em Jundiaí. // Evidência: Indício setorial | Etapa: Levantamento inicial"
+    },
+    {
+        "ID":  "BR-EMB-3491",
+        "E":  "Arossat",
+        "S":  "https://arossat.com.br",
+        "F":  "https://arossat.com.br/terceirizacao-montagem-placas-e-produtos-eletronicos/regiao/sao-paulo ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Terceirização de montagem SMD/PTH, protótipos, lotes piloto e testes funcionais (Interlagos), ISO 9001."
+    },
+    {
+        "ID":  "BR-EMB-3492",
+        "E":  "Atech",
+        "S":  "https://www.atech.com.br",
+        "F":  "https://www.atech.com.br ; https://www.atech.com.br/en/a-empresa ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Unidade da Atech (Embraer) que desenvolve sistemas críticos, C2 e software embarcado para defesa e aviação. // Desenvolve sistemas críticos e software embarcado para aeronaves e navios (E-99, CMS/IPMS naval) e controle de tráfego aéreo."
+    },
+    {
+        "ID":  "BR-EMB-3493",
+        "E":  "Avibras",
+        "S":  "https://www.avibras.com.br",
+        "F":  "https://www.avibras.com.br ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Sede da Avibras, desenvolvedora de sistemas de foguetes, mísseis e veículos de defesa."
+    },
+    {
+        "ID":  "BR-EMB-3494",
+        "E":  "Avionics Services",
+        "S":  "https://www.avionics.com.br",
+        "F":  "https://www.avionics.com.br ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Hangar com laboratório, bancada de testes e área de produção de aviônicos. // Empresa brasileira de aviônicos que desenvolve e fabrica produtos e kits aviônicos para aeronaves civis e militares."
+    },
+    {
+        "ID":  "BR-EMB-3495",
+        "E":  "BGE Médica",
+        "S":  "https://www.cietec.org.br/empresas/",
+        "F":  "https://www.cietec.org.br/empresas/",
+        "D":  "Startup incubada no CIETEC que projeta, fabrica e comercializa equipamentos médico-hospitalares."
+    },
+    {
+        "ID":  "BR-EMB-3496",
+        "E":  "brain4care",
+        "S":  "https://brain4care.com",
+        "F":  "https://brain4care.com ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Desenvolve sensor não invasivo de monitoramento da pressão/complacência intracraniana com eletrônica embarcada."
+    },
+    {
+        "ID":  "BR-EMB-3497",
+        "E":  "BSV Robotics",
+        "S":  "https://www.cietec.org.br/empresas/",
+        "F":  "https://www.cietec.org.br/empresas/",
+        "D":  "Automação e monitoramento integrado com robótica para grandes terrenos – incubada no CIETEC."
+    },
+    {
+        "ID":  "BR-EMB-3498",
+        "E":  "Cardios",
+        "S":  "https://www.cardios.com.br",
+        "F":  "https://www.cardios.com.br ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Desenvolve e fabrica gravadores Holter digitais, MAPA e eletrocardiógrafos."
+    },
+    {
+        "ID":  "BR-EMB-3499",
+        "E":  "Centro Universitário FEI",
+        "S":  "https://portal.fei.edu.br",
+        "F":  "https://portal.fei.edu.br/ ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Participa do INCT-Namitec (micro/nanoeletrônica), com agência de inovação AGFEI e projetos de robótica e veículos elétricos."
+    },
+    {
+        "ID":  "BR-EMB-3500",
+        "E":  "Centro Wernher von Braun",
+        "S":  "https://www.vonbraunlabs.com.br",
+        "F":  "https://www.vonbraunlabs.com.br ; Pesquisa orientada por subagente; fontes verificadas no recorte",
+        "D":  "Centro de pesquisa privado que desenvolve hardware, RFID, chips de identificação e sistemas embarcados."
+    }
+]

@@ -1,0 +1,7 @@
+# Dados brutos: preservar bytes exatamente como estão (sem conversão de fim de linha)
+*.csv    -text
+*.jsonl  -text
+*.json   -text
+*.xlsx   binary
+*.rar    binary
+*.png    binary

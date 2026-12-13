@@ -1,0 +1,816 @@
+﻿"Nome da empresa","link a verificar"
+"Protelec Eletrônica",
+"TCA Tecnologia em Componentes Automotivos",
+"Vega Sistemas Eletrônicos",
+"Dixe / Londrina Eletrônica",
+"Siscobra / Ingá Eletrônica",
+"Smarter / EMS Eletrônica",
+"PCI Componentes / Tecnomont",
+"Vogler / Voges (Unidade MG)",
+"Filizola (Unidade RJ)","https://www.linkedin.com/company/filizola-s.a.-pesagem-e-automa-o"
+"Leão Engenharia / Automação",
+"Cafezal / Máquinas Agrícolas (Automação)",
+"Cachoeiro Stone / Automação Industrial",
+"Altronic (Unidade ES)","https://br.linkedin.com/company/tron-controles-el-tricos"
+"Vogler / Eberle / Voges",
+"Tramonto / Brastemp / Eletrosul (Automação)",
+"Gazin (Automação Industrial)","https://www.grupogazin.com.br/empresa"
+"Sercomtel / Ligga Telecom (Engenharia)","https://www.sercomtel.com.br/institucional/a-sercomtel"
+"Hidrelétrica / Eletrosul (Unidade Londrina)","https://axia.com.br/negocios/subsidiarias/axia-sul"
+"DAF Caminhões Brasil (Engenharia Ponta Grossa)","https://www.dafcaminhoes.com.br/pt-br"
+"Tetra Pak (Automação Ponta Grossa)","https://www.tetrapak.com"
+"Cargill / Bunge (Automação Ponta Grossa)","https://www.cargill.com.br/"
+"Heineken / Ambev (Automação Ponta Grossa)","https://www.heinekenbrasil.com.br/"
+"UTFPR (Campus Ponta Grossa - Labs Automação)","https://www.utfpr.edu.br"
+"UTFPR (Campus Cornélio Procópio - Labs Embarcados)","https://www.utfpr.edu.br"
+"UTFPR (Campus Toledo / Pato Branco - Labs)","https://www.utfpr.edu.br"
+"Atlas Eletrodomésticos (Engenharia)","https://www.atlas.ind.br"
+"Viasoft / Grupo Positivo (Pato Branco)","https://viasoft.com.br/a-viasoft/"
+"TCP (Terminal de Contêineres de Paranaguá)","https://www.tcp.com.br/"
+"APPA (Portos do Paraná - Engenharia)","https://www.portosdoparana.pr.gov.br"
+"Omega7 Systems","https://www.omega7systems.com/fale-conosco/"
+"Delta Life (Aredes Equipamentos)","https://sdr.deltalife.com.br"
+"Quimis Aparelhos Científicos","https://quimis.com.br"
+"SMS Legrand","https://www.sms.com.br/"
+"TRW Automotive / ZF (Unidade Diadema)","https://www.zf.com/brazil/pt/historia_da_zf_na_america_do_sul/portal_de_fornecedores/portal_de_fornecedores.html"
+"Cliptech Tecnologia","https://www.cliptech.com.br"
+"TEX Equipamentos Eletrônicos","https://tex.com.br"
+"Phi Innovations","https://phiinnovations.com"
+"EMC Logic","https://emc-logic.com"
+"ABC Drives","https://abcdrives.com.br"
+"Sem Parar / FleetCor (Engenharia Hardware)","https://www.semparar.com.br"
+"Artebtech / Arteb","https://www.arteb.com.br"
+"Ascael Eletrônica","https://ascael.com.br/contato/"
+"EDAG do Brasil","https://www.edag.com/pt/international/brasil"
+"Thales DIS (antiga Gemalto)","https://www.thalesgroup.com"
+"Nidec Mobility (ex-Omron Automotive)","https://www.nidec.com"
+"Kryptus Segurança da Informação (Matriz)","https://www.kryptus.com"
+"Griaule Biometrics","https://griaule.com/contato/"
+"BrPhotonics","https://hwit.com.br/empresa/"
+"Wernher von Braun / ChipInventor","https://www.vonbraunlabs.com.br"
+"Cadence Design Systems Brasil","https://www.cadence.com"
+"Synopsys Brasil","https://www.synopsys.com"
+"Siemens EDA (antiga Mentor Graphics)","https://eda.sw.siemens.com"
+"NXP Semiconductors Brasil","https://www.nxp.com"
+"STMicroelectronics Brasil","https://www.st.com"
+"Texas Instruments Brasil","https://www.ti.com"
+"Microchip Technology Brasil","https://www.microchip.com"
+"Infineon Technologies Brasil","https://www.infineon.com"
+"Analog Devices Brasil","https://www.analog.com"
+"Renesas Electronics Brasil","https://www.renesas.com"
+"Qualcomm Brasil","https://www.qualcomm.com"
+"MediaTek Brasil","https://www.mediatek.com"
+"Intel Brasil","https://www.intel.com.br"
+"Comtel / Betel Telecom",
+"Foton / Zetta Eletrônica",
+"Suzano (Automação Imperatriz)","https://www.suzano.com.br"
+"Equatorial Maranhão (Labs Smart Grid)","https://www.equatorialenergia.com.br/"
+"EMAP (Porto do Itaqui - Automação Portuária)","https://www.portodoitaqui.com.br/home"
+"UESPI (Labs Eletrônica e Automação)","https://uespi.br/"
+"Agespisa (Telemetria Hídrica)","https://agespisa.com.br/"
+"Omega Energia / Casa dos Ventos (Automação Eólica)","https://casadosventos.com.br/"
+"Equinor Brasil (Automação Offshore)","https://www.equinor.com/"
+"Shell Brasil (Automação Offshore)","https://www.shell.com.br/"
+"TotalEnergies EP Brasil (Automação)","https://totalenergies.com.br/"
+"PRIO (PetroRio - Automação Campos)","https://prio3.com.br/"
+"3R Petroleum / Brava Energia (Matriz RJ)","https://bravaenergia.com/"
+"Enauta / Brava (Automação Offshore)","https://bravaenergia.com/"
+"Eneva (Matriz RJ - Automação Geração)","https://eneva.com.br/"
+"Naturgy Brasil (CEG - Telemetria Gás)","https://www.naturgy.com.br/"
+"NTS (Nova Transportadora do Sudeste)","https://www.ntsbrasil.com/"
+"TAG (Transportadora Associada de Gás)","https://ntag.com.br/"
+"Transpetro (Automação Dutos e Terminais)","https://transpetro.com.br/"
+"Petrobras (REDUC - Refinaria Duque de Caxias)","https://www.petrobras.com.br"
+"Braskem (Unidade Duque de Caxias)","https://www.braskem.com.br"
+"Ternium Brasil (Siderúrgica Santa Cruz)","https://br.ternium.com/pt"
+"Gerdau Cosigua (Automação Santa Cruz)","https://gerdau.com.br/"
+"Votorantim Cimentos (Automação Cantagalo)","https://www.votorantimcimentos.com.br"
+"LafargeHolcim / CSN Cimentos (Cantagalo)","https://www.csn.com.br/"
+"Guardian Glass (Automação Porto Real)","https://www.guardian.com/"
+"Benteler Automotive (Unidade Porto Real)","https://www.benteler.com/"
+"Marelli / Faurecia (Unidade Porto Real)","https://www.marelli.com"
+"MAN Latin America / Volkswagen (P&D Resende)","https://www.vwco.com.br"
+"INDT / UERJ (Campus Resende - Labs)","https://www.indt.org.br/"
+"INB (Indústrias Nucleares do Brasil - Resende)","https://www.inb.gov.br/"
+"Eletronuclear (Central Nuclear Angra)","https://www.eletronuclear.gov.br/"
+"Brasfels / Keppel Fels (Estaleiro Angra)","https://www.seatrium.com/brazil-pt.php"
+"Estaleiro Mauá / Vard Promar (Niterói)","https://www.vard.com/"
+"Wilson Sons Estaleiros (Unidade Niterói)","https://wilsonsons.gupy.io/"
+"OceanPact (Sistemas Submarinos e Oceanográficos)","https://oceanpact.com/"
+"Fugro Brasil (Instrumentação Subsea)","https://www.fugro.com/"
+"CGG / Viridien Brasil (Sistemas Sísmicos)","https://www.viridiengroup.com/"
+"PGS / Shearwater GeoServices (Brasil)","https://www.shearwatergeo.com/"
+"Porto do Açu Operações (Automação Portuária)","https://portodoacu.com.br/"
+"Ferroport (Automação Terminal Minério)","https://ferroport.com.br/"
+"UENF (Labs Engenharia e Instrumentação)","https://uenf.br/portal/"
+"IFF (Instituto Federal Fluminense - Labs)","https://portal1.iff.edu.br/"
+"LNCC (Laboratório Nacional de Computação Científica)","https://www.gov.br/lncc/pt-br"
+"Serratec / Parque Tecnológico Região Serrana","https://serratec.org/"
+"GE Celma (Engenharia Aviônica Petrópolis)","https://www.geaerospace.com/"
+"UERJ (Labs Engenharia Eletrônica e Telecom)","https://www.uerj.br/"
+"UFF (Labs Telecomunicações e Embarcados)","https://www.uff.br/"
+"UFRRJ (Labs Automação e Agro-IoT)","https://portal.ufrrj.br/"
+"Bionext Tecnologia Médica",
+"Bunge Alimentos (Automação Gaspar/Itajaí)","https://www.bunge.com.br/"
+"Altenburg / Buddemeyer (Automação São Bento)","https://www.altenburg.com.br/"
+"Votorantim Cimentos (Automação Vidal Ramos)","https://www.votorantimcimentos.com.br"
+"Engie Brasil (Complexo Jorge Lacerda / Eólicas)","https://www.engie.com.br/fale-conosco/"
+"Vega / Pamplona (Automação Rio do Sul)","https://www.pamplona.com.br/institucional/fale-conosco"
+"Fiasul / RenauxView (Automação Brusque)","https://www.renauxview.com.br/"
+"Fischer Eletrodomésticos (Engenharia Brusque)","https://www.fischer.com.br/"
+"Metisa Metalúrgica Timboense (Automação)","https://www.metisa.com.br/"
+"Rudolph Usinados (Automação Timbó)","https://rudolph.com.br/"
+"Berneck (Automação Curitibanos)","https://www.berneck.com.br/quem-somos"
+"WestRock / Smurfit Kappa (Automação Três Barras)","https://www.smurfitkappa.com/br/locations/brazil"
+"Vossloh / Rumo (Automação Ferroviária Mafra)","https://www.vossloh.com/"
+"Tigre (Unidade Castro / Rio Claro)","https://www.tigre.com.br"
+"Castrolanda / Frísia / Batavo (Automação)","https://www.castrolanda.com/"
+"Louis Dreyfus / Cargill (Automação Ponta Grossa)","https://www.ldc.com/br/pt/nossas-unidades/"
+"Crown Embalagens (Automação Ponta Grossa)","https://kh.linkedin.com/company/crown-embalagens-metalicas-da-amazonia-s-a"
+"Ambev (Cervejaria Adriática - Automação)","https://www.ambev.com.br/"
+"Peróxidos do Brasil / Solvay (Automação Curitiba)","https://www.solvay.com/"
+"Bunge (Automação Paranaguá)","https://www.bunge.com.br/"
+"Mosaic Fertilizantes (Automação Paranaguá)","https://mosaicco.com.br/"
+"Cattalini Terminais Marítimos (Automação)","https://www.cattaliniterminais.com.br/"
+"Roquette / Ingredion (Automação Balsa Nova)","https://www.roquette.com/"
+"Votorantim / Itambé (Automação Balsa Nova)","https://www.votorantimcimentos.com.br"
+"Trombini Embalagens (Automação Fraiburgo/Curitiba)","https://trombini.com.br/contato/"
+"Ibema Papelcartão (Automação Turvo)","https://www.ibema.com.br/certifica%C3%A7%C3%B5es"
+"Agrária Agroindustrial (Automação Guarapuava)","https://www.agraria.com.br/agraria"
+"Embraer Defesa & Segurança (Unidade Campinas)","https://www.embraer.com"
+"Atech Negócios em Tecnologias (Grupo Embraer)","https://www.atech.com.br"
+"BradAR / Embraer (Radares)","https://www.embraer.com"
+"Coesp / Kryptus (Labs Defesa)","https://www.kryptus.com"
+"V2Com (Grupo WEG - Matriz)","https://www.weg.net/"
+"SPI Integração de Sistemas","https://spi-integradora.com.br/"
+"SKA Automação de Engenharias (Unidade SP)","http://www.ska.com.br"
+"Pollux / Accenture (Unidade São Paulo)","https://www.pollux.com.br"
+"Autaza Tecnologia (Matriz)","https://www.autaza.com/"
+"Quasar Space / Pion Labs","https://quasarspace.com.br/"
+"Aydin / L3Harris Brasil","https://www.l3harris.com/"
+"Rohde & Schwarz Brasil (Matriz)","https://www.rohde-schwarz.com/br/"
+"Keysight Technologies Brasil (Matriz)","https://www.keysight.com/br/pt/home.html"
+"Tektronix / Fluke Brasil (Matriz)","https://www.tek.com/en"
+"National Instruments (NI / Emerson - Matriz SP)","https://www.ni.com/pt-br.html"
+"Atech / Embraer (Operações CINDACTA)","https://www.atech.com.br"
+"Rohde & Schwarz (Unidade DF)","https://www.rohde-schwarz.com/br/"
+"Embraer / Algar Aviation (Unidade GO)","https://www.embraer.com"
+"Atech (Unidade CINDACTA III - Recife)","https://www.atech.com.br"
+"HID Global Brasil","https://www.hidglobal.com/"
+"Boon Edam / Wolpac Sistemas de Controle","https://wolpac.com.br/"
+"Indra / Minsait / Kapsch TrafficCom Brasil","https://www.minsait.com/es"
+"Q-Free Brasil","https://www.q-free.com/"
+"Perkons / Consilux / Pumatronix (Unidade SP)","https://www.perkons.com"
+"Splice Indústria e Comércio","https://www.splice.com.br"
+"Engebras Tecnologia","https://egbsystems.com.br/"
+"Veltrac / Cittati / Empresa 1 (Unidade SP)","https://www.cittati.com.br/"
+"Geotab Brasil","https://www.geotab.com/pt-br/"
+"Mix Telematics / Powerfleet Brasil","https://www.powerfleet.com/us/"
+"Cobli Tecnologia","https://www.cobli.co/"
+"Golfleet / Trimble Transportation (SP)","https://www.trimble.com.br"
+"Marelli / Magneti Marelli (Fábrica Mauá)","https://www.marelli.com"
+"Continental (Fábrica Guarulhos / Várzea Paulista)","https://www.conti.com.br/"
+"Robert Bosch (Fábrica Campinas - Engenharia)","https://www.bosch.com.br/"
+"Denso do Brasil (Fábrica Santa Bárbara d'Oeste)","https://www.denso.com/br/"
+"Sumitomo Electric Wiring Systems (SP)","https://sumitomoelectric.com/"
+"Leoni / Kromberg & Schubert Brasil","https://www.leoni.com/"
+"Gestamp / Benteler (Automação Automotiva SP)","https://www.benteler.com/"
+"Tupy (Fábrica Mauá - Automação)","https://www.tupy.com.br/"
+"Maxion Wheels / Iochpe-Maxion (Cruzeiro)","https://www.iochpe.com.br/"
+"AmstedMaxion (Hortolândia)","https://www.amstedmaxion.com.br/"
+"Randon / Fras-le (Unidade Campinas)","https://www.randon.com.br/pt"
+"ZF do Brasil (Fábrica Araraquara)","https://www.zf.com/brazil"
+"Nexteer Automotive (Unidade SP)","https://www.nexteer.com/"
+"JTEKT / Koyo Brasil","https://www.jtekt.com.br/"
+"Hitachi Astemo Brasil","https://www.astemo.com/en/"
+"Mando / HL Mando Brasil","https://www.hlmando.com/"
+"Hyundai Mobis Brasil","https://www.mobis.com/"
+"Faurecia / Forvia (Fábrica Limeira / São Bernardo)","https://www.linkedin.com/company/forvia"
+"Autoliv do Brasil","https://www.autoliv.com/"
+"ZF Lifetec (TRW - Limeira)","https://careers.zf-lifetec.com/jobs/auditor-qualidade-73961"
+"Gentex / Magna Mirrors Brasil","https://www.gentex.com/"
+"Valeo (Fábrica Campinas - Sistemas Térmicos)","https://www.valeo.com/en/"
+"Behr / Mahle (Fábrica Arujá)","https://www.mahle.com/"
+"Garrett Motion / BorgWarner (Turbos Eletrônicos)","https://www.borgwarner.com/"
+"Delphi Technologies / Phinia Brasil","https://www.delphiautoparts.com/pt-br/noticias"
+"Eletrobras Furnas (Usinas Furnas / Mascarenhas)","https://axia.com.br/"
+"Aliança Energia / Cemig (Usina Aimorés / Funil)","https://www.cemig.com.br/"
+"Votorantim Cimentos (Automação Itaú de Minas)","https://www.votorantimcimentos.com.br"
+"InterCement Brasil (Automação Pedro Leopoldo)","https://www.intercement.com.br/onde-comprar/"
+"LafargeHolcim / CSN Cimentos (Barroso)","https://www.csn.com.br/cimento/"
+"Saint-Gobain / Brasilit (Automação Contagem)","https://www.brasilit.com.br/"
+"Usiminas Mecânica (Automação Ipatinga)","https://www.usiminas.com/"
+"Harsco Metals / Vesuvius (Automação MG)","https://www.harsco-environmental.com/contact-us/"
+"White Martins (Unidade Ouro Branco)","https://www.whitemartins.com.br/"
+"Vale S.A. (Mina Brucutu / Mariana - Automação)","https://vale.com/"
+"Vale S.A. (Complexo Itabira - Automação)","https://vale.com/"
+"Zanotti / Eberle / Mundial (Automação RS)","https://zanotti.com.br/"
+"Gedore / Tramontina Garibaldi (Automação)","https://www.gedore.com.br/"
+"Calçados Beira Rio / Ramarim / Klin (Automação Vale dos Sinos)","https://www.calcadosbeirario.com.br/"
+"Kley Hertz / Hebron (Automação Farmacêutica RS)","https://www.hertzfarma.com.br/politica-de-privacidade/"
+"Refap / Petrobras (Refinaria Alberto Pasqualini - Canoas)","https://www.petrobras.com.br"
+"Innova S.A. (Polo Petroquímico Triunfo)","https://www.innova.com.br/"
+"Yara Brasil / Bianchini (Complexo Portuário Rio Grande)","https://www.yarabrasil.com.br/"
+"Estaleiro Rio Grande / Ecovix (Automação Naval)","https://www.ecovix.com/"
+"FURG (Centro de Ciências Computacionais e Engenharia - C3)","https://www.furg.br/"
+"UFPel / IFSul (Engenharia Eletrônica e Computação)","https://portal.ufpel.edu.br/"
+"UNISINOS / ITT Chip (Instituto Tecnológico de Semicondutores)","https://www.unisinos.br/"
+"PUCRS / INSCER / Ideia (P&D Hardware e Médica)","https://portal.pucrs.br/"
+"UFRGS (PPGC / PPGEE - Sistemas Embarcados e Microeletrônica)","https://www.ufrgs.br/"
+"Instituto SENAI de Inovação em Sistemas Embarcados (ISI-SE)","https://www.isi-se.org.br"
+"Lactec / INESC P&D Brasil (Unidade Florianópolis)","https://www.lactec.com.br"
+"Sapiens Parque / Celta Incubadora (Polos Hardware SC)","https://www.sapiensparque.sc.gov.br/"
+"Intelbras S.A. (Matriz São José / Grande Florianópolis)","https://www.intelbras.com/"
+"AQTech Power Electronics (Florianópolis)","https://en.aqtech.com/"
+"Nexxto / Sensorweb (Monitoramento IoT SC)","https://www.nexxto.com"
+"Rossetti Equipamentos Rodoviários (Engenharia SC)","http://www.rossetti.com.br"
+"SCC4 Tecnologia (Florianópolis)","https://www.scc4.com.br"
+"Enersonic Ltda (Blumenau)","https://teksea.net/"
+"TekSea Tecnologia (Blumenau)","https://teksea.net"
+"Senior Sistemas / HBSIS (Labs IoT Blumenau)","https://www.senior.com.br/"
+"Altenburg / Círculo / Hemmer (Automação Blumenau)","https://www.altenburg.com.br/"
+"Malwee / Marisol / Menegotti (Automação Jaraguá do Sul)","https://grupomalwee.com.br/planeta/areas-de-preservacao/parque-malwee/"
+"Chocoleite / Duas Rodas Industrial (Automação Jaraguá)","https://www.duasrodas.com.br"
+"Nidec Global Appliance / Embraco (Matriz Joinville)","https://www.embraco.com"
+"Ciser Parafusos e Porcas (Automação Joinville)","https://www.ciser.com.br/"
+"Britânia / Philco Eletrodomésticos (Unidade Joinville)","https://www.britania.com.br"
+"Pollux Automation (Accenture Industry X - Joinville)","https://www.pollux.com.br"
+"SPI Integração de Sistemas (Unidade Joinville)","https://spi-integradora.com.br/"
+"Olsen Indústria e Comércio (Palhoça / Grande Florianópolis)","https://olsen.odo.br/"
+"Gnatus / Alliage (Operações SC)","https://www.gnatus.com.br"
+"Engie Brasil Energia (Centro Operação Florianópolis)","https://www.engie.com.br/fale-conosco/"
+"Eletrosul / CGT Eletrosul (Matriz Florianópolis)","https://axia.com.br/negocios/subsidiarias/axia-sul"
+"Porto de Itajaí / Portonave / APM Terminals (Automação)","https://www.portonave.com.br/en"
+"Oceana Estaleiro / Detroit Brasil (Itajaí)","https://www.detroitbrasil.com.br/"
+"BRF S.A. (Complexos Agroindustriais Chapecó / Videira)","https://www.mbrf.com/"
+"Unochapecó / Pollen Parque Científico e Tecnológico","https://www.unochapeco.edu.br/"
+"Eliane Revestimentos / Cecrisa / Portobello (Automação)","https://www.eliane.com/"
+"Anjo Química / Farben (Automação Criciúma/Içara)","https://www.anjo.com.br/"
+"UFSC (Labs Sistemas Embarcados, LISHA, CERTI, INEP)","https://ufsc.br/"
+"UDESC (CCT Joinville - Labs Automação e Embarcados)","https://www.udesc.br/cct"
+"Instituto SENAI de Inovação em Eletroquímica / Manufatura (PR)","https://www.senaipr.org.br/"
+"UTFPR (Campus Curitiba / Pato Branco - Labs Embarcados)","https://www.utfpr.edu.br/"
+"UFPR (Labs Engenharia Elétrica e Computação)","https://ufpr.br/"
+"Suzano S.A. (Unidade Aracruz - Automação Industrial)","https://www.suzano.com.br"
+"Estaleiro Jurong Aracruz (EJA)","https://www.seatrium.com/brazil-pt.php"
+"Garoto Chocolates / Nestlé (Vila Velha)","https://www.garoto.com.br/a-garoto"
+"Marca Ambiental / Vports (Porto de Vitória - Automação)","https://vports.com.br/"
+"Weg Linhares (Fábrica de Motores - Linhares)","https://www.weg.net/"
+"Boeing Brasil - Engenharia & Tecnologia (São José dos Campos)","https://www.boeing.com.br/"
+"Safran Electronics & Defense Brasil (São José dos Campos / SP)","https://www.safran-group.com"
+"Collins Aerospace / RTX Brasil (São José dos Campos / Jundiaí)","https://www.rtx.com/collinsaerospace/who-we-are/lang/pt/brazil/featured-solutions/commercial-and-business-aviation-solutions"
+"Parker Aerospace (Jacareí / São José dos Campos)","https://www.parker.com/br/pt/home.html"
+"Eaton Aerospace Brasil (São José dos Campos)","https://www.eaton.com/br/pt-br.html"
+"Kawasaki Heavy Industries / Yamazaki (Aeroestruturas SJC)","https://www.mazak.com/br-pt/"
+"Nauru / Skydrones / Horus Aeronaves (Operações SP)","https://www.skydrones.com.br"
+"Cronos Defesa e Segurança / Kryptus (Campinas)","https://www.kryptus.com"
+"IMBEL - Indústria de Material Bélico do Brasil (Piquete / Itajubá)","https://www.imbel.gov.br/"
+"Bradars / Embraer Defesa & Segurança (Campinas)","https://www.embraer.com"
+"Savannah / Mac Jee Tecnologia (São José dos Campos / Paraibuna)","https://www.macjee.com.br"
+"Atech / Saipher ATC (São José dos Campos)","https://www.atech.com.br"
+"IACIT Soluções Tecnológicas (São José dos Campos)","https://www.iacit.com.br/"
+"Equatorial Sistemas (São José dos Campos)","https://www.equatorialsistemas.com.br"
+"Neuron Engenharia (São José dos Campos)",
+"Alestis / Aernnova Aerospace Brasil (São José dos Campos)","https://www.aernnova.com/global-presence?2177e082_page=2"
+"Ambra Solutions / Thyssenkrupp Defesa (Operações SP)",
+"Rheinmetall Brasil / KMW do Brasil (Operações SP)","https://www.rheinmetall.com/en/career/careers-worldwide/brazil"
+"BAE Systems Brasil (São Paulo / SJC)","https://www.baesystems.com/pt-br/"
+"Leonardo do Brasil (São Paulo / Itapevi)","https://www.leonardo.com/"
+"Saab Brasil (São Bernardo do Campo / São José dos Campos)","https://www.saab.com/"
+"CPEA / IEAv - Instituto de Estudos Avançados (DCTA - SJC)","https://www.ieav.dcta.mil.br"
+"IFI - Instituto de Fomento e Coordenação Industrial (DCTA - SJC)","https://ifi.dcta.mil.br/"
+"CTMSP - Centro Tecnológico da Marinha em São Paulo (USP / Iperó)","https://www.marinha.mil.br/ctmsp/"
+"AEL Sistemas S.A. (Matriz Porto Alegre)","https://www.ael.com.br/"
+"KMW do Brasil Sistemas Militares (Santa Maria)","https://knds.com/en/subsidiaries/knds-do-brasil-sistemas-de-defesa"
+"Aeromot Aeronaves e Motores (Porto Alegre / Guaíba)","https://aeromotcorporate.com/"
+"SkyDrones Tecnologia Aviônica (Porto Alegre)","https://www.skydrones.com.br"
+"Stella Tecnologia (Operações RS / RJ)","https://www.stellatecnologia.com"
+"Embraer / Atech / Visiona (Operações Técnicas Florianópolis)","https://www.embraer.com"
+"thyssenkrupp Estaleiro Brasil Sul (Itajaí)","https://thyssenkruppebs.gupy.io/"
+"Bram Offshore / Oceana / Navship (Automação Naval Itajaí)","https://www.bramoffshore.com.br/"
+"Akaer / Equatorial / Opto (Parcerias Tecnológicas Curitiba)","https://www.akaer.com.br"
+"CINDACTA II (Centro Integrado de Defesa Aérea - Curitiba)","https://www.decea.mil.br/index.cfm?i=unidades&p=cindacta-ii"
+"Stella Tecnologia Indústria e Comércio Aeroespacial (Rio de Janeiro)","https://www.stellatecnologia.com"
+"Naval Group / Itaguaí Construções Navais - ICN (Itaguaí)","https://www.naval-group.com/"
+"Elbit Systems / Ares / Periscópios (Operações RJ)","https://ares.ind.br"
+"Emgepron - Empresa Gerencial de Projetos Navais (Rio de Janeiro)","https://www.emgepron.mar.mil.br"
+"CAEx - Centro de Avaliações do Exército (Marambaia - RJ)",
+"CDCiber - Centro de Defesa Cibernética do Exército (Brasília)",
+"CAOA Chery (Jacareí / São José dos Campos)","https://caoa.com.br/caoa-chery/"
+"Eletra Industrial (São Bernardo do Campo)","https://www.eletrabus.com.br"
+"FPT Industrial (Grupo Iveco - Piracicaba / Sete Lagoas)","https://www.fptindustrial.com/"
+"Brembo do Brasil (Betim / São Paulo)","https://www.brembo.com/"
+"Continental (Fábrica Salto - Sistemas de Injeção e Sensores)","https://www.conti.com.br/"
+"NSK / SKF / NTN Brasil (Automação Automotiva SP)","https://www.nsk.com/am-pt/company/contact-us/"
+"Inteva Products / Magna Closures (Jundiaí / Vinhedo)","https://www.intevaproducts.com/"
+"Ficosa / Ficocables do Brasil (Jandira / Barueri)","https://www.ficosa.com/"
+"Molex / Amphenol Brasil (Jaguariúna / São Paulo)","https://www.molex.com"
+"Zletric / Tupinambá / EZVolt (Hardware de Recarga EV - SP)","https://www.zletric.com/"
+"Tenneco / DRiV Automotive (Gravataí / Caxias do Sul)","https://www.tenneco.com/"
+"Maxion Wheels / Iochpe-Maxion (Canoas)","https://www.iochpe.com.br/"
+"Coelba Neoenergia / Embasa (Supervisão e Automação BA)","https://www.embasa.ba.gov.br/"
+"Fundação CERTI Amazônia / Eldorado Manaus / SIDIA (P&D PIM)","https://www.sidia.com/"
+"Cal-Comp / Foxconn / Flex / Salcomp / Digiboard (EMS Manaus)","https://www.foxconn.com.br/"
+"Honda Motos da Amazônia (Manaus)","https://www.honda.com.br/institucional/honda-no-brasil"
+"UFPA (Universidade Federal do Pará - Labs Engenharia/Elétrica)","https://www.lasse.ufpa.br/pt"
+"UnB (Universidade de Brasília - Faculdade de Tecnologia / Embarcados)","https://ft.unb.br/"
+"CEB Distribuição / Caesb (Operação e Controle DF)","https://www.caesb.df.gov.br/"
+"UFG (Universidade Federal de Goiás - Labs Engenharia/Automação)","https://ufg.br/"
+"Equatorial Goiás / Saneago (Supervisão e Operação GO)","https://www.saneago.com.br/site"
+"UFMS (Universidade Federal de Mato Grosso do Sul - Labs Engenharia)","https://www.ufms.br/"
+"Instituto Atlântico / CESAR / Eldorado (Unidades São Paulo Capital)","https://www.atlantico.com.br"
+"H&W Engenharia Eletrônica / Design House (Campinas)",
+"Phi Innovations / Design House IoT (São Paulo)","https://phiinnovations.com"
+"Wittech / Engenharia de Produtos Eletrônicos (São Paulo)",
+"McLab / McuTech Engenharia Embarcada (São Paulo)",
+"Variscite / Phytec / Digi International (Operações Técnicas SP)","https://variscite.com/"
+"FANUC South America (São Paulo)","https://www.fanucamerica.com/fanuc-brazil"
+"Universal Robots / Stäubli / Comau Brasil (Operações SP)","https://www.universal-robots.com/br/"
+"Delta Electronics Brasil (São Paulo / Curitiba)","https://deltaww.com.br/"
+"Electroimpact Brasil (Parque Tecnológico Univap - SJC)","https://www.electroimpact.com"
+"Neodrone Aeroespacial (Parque Tecnológico Univap - SJC)","https://neodrone.com.br"
+"Breng Aeroespacial (Parque Tecnológico Univap - SJC)","https://www.brengtrein.com.br"
+"CRON Sistema e Tecnologia (Parque Tecnológico Univap - SJC)","https://www.cronsistec.com.br"
+"Horuseye Tech Engenharia (Parque Tecnológico Univap - SJC)","https://horuseye.com.br/"
+"Jabil do Brasil (Unidades Contagem / Manaus / Operações SP)","https://www.jabil.com/"
+"Ventron / PCI Componentes / Placas do Brasil (Manufatura SP)",
+"Circuitos Impressos Ideal / Sulprint / Alpha-Circuit (SP)",
+"Hi-Mix Eletrônicos (Operações Comerciais/Técnicas SP)","https://hi-mix.com.br"
+"Ageon Electronic Controls (Operações SP)","https://ageon.com.br/"
+"Contemp Indústria e Comércio (São Caetano do Sul / ABC)","https://www.contemp.com.br"
+"Peccinin / JFL / HDL / AGL (Segurança Eletrônica SP)","https://www.jflalarmes.com.br/"
+"Takaoka / KTK Indústria Médico-Hospitalar (São Paulo)","https://ktk.ind.br/"
+"Olidef / Fanem (Ribeirão Preto / Guarulhos)","https://www.fanem.com.br/"
+"Gnatus / Alliage / Dabi Atlante (Ribeirão Preto)","https://www.gnatus.com.br/"
+"Digimed Instrumentação Analítica (São Paulo)","https://www.digimed.ind.br/"
+"Sagemcom / Hexing / Sanxing / Star Instrument Brasil (SP)","https://www.hexing.com.br/"
+"NHS Sistemas Eletrônicos / SMS / TS Shara / Ragtech (Energia SP)","https://www.nhs.com.br/"
+"Moura / Baterias Moura (Unidade Belo Jardim / Operações BESS SP)","https://www.moura.com.br/"
+"Freedom / Unicoba / Pioneiro (Baterias e BMS SP)","https://www.unicoba.com.br/"
+"Omnilink / Tracker / Ituran Brasil (São Paulo / Barueri)","https://www.ituran.com.br/"
+"Quatenus / Cobli / GolSat / Positron-Stoneridge (Campinas / Limeira)","https://www.cobli.co/"
+"Gimba / Grunner (Lençóis Paulista - Máquinas Autônomas)","https://grunner.com.br/"
+"USP - Escola de Engenharia de São Carlos (EESC / ICMC)","https://www.eesc.usp.br/"
+"UNIFESP - Instituto de Ciência e Tecnologia (São José dos Campos)","https://www.unifesp.br/campus/sjc/"
+"UFSCar - Universidade Federal de São Carlos (Deptos. Comp. / Elétrica)","https://www.ufscar.br/"
+"Escola SENAI Santos Dumont (São José dos Campos - Aeroespacial/Automação)","https://www.sp.senai.br/unidade/sao-jose-dos-campos/sobre-a-unidade"
+"Mezzomo e Spode Design House (São Paulo)","https://mezzomo.com.br/"
+"Genesis ITS Telemetria Avançada (São Paulo / Campinas)",
+"Grupo SPSAT Rastreamento e Telemetria (Guarulhos / Jundiaí / Campinas)",
+"Rastreall Telemetria Veicular (São Paulo)",
+"Indústrias Metalúrgicas e de Autopeças de Mauá (Polo Industrial Mauá)",
+"Centrais de Geradores, Painéis e Automação Elétrica de Mauá",
+"Metalúrgica e Fundição do Polo de Ribeirão Pires / Rio Grande da Serra",
+"Fabricantes de Chicotes e Componentes Eletroeletrônicos do ABC",
+"Laboratórios de Calibração e Ensaios Industriais do ABC Paulista",
+"CPQD - Divisão de IoT, Conectividade e Sistemas Embarcados (Campinas)","https://www.cpqd.com.br"
+"Pontifícia Universidade Católica de Campinas (PUC-Campinas - Engenharia)","https://vestibular.puc-campinas.edu.br/"
+"EMBRAPA Meio Ambiente / EMBRAPA Informática Agropecuária (Campinas)","https://www.embrapa.br/web/agricultura-digital"
+"3M / Monsanto-Bayer / Syngenta / Corteva (Unidades RMC - Paulínia/Campinas)","https://www.3m.com.br/"
+"Startups de Hardware, IoT e Semicondutores (Ecossistema Campinas)",
+"Empresas de Automação Industrial e Redes da Região de Campinas",
+"Empresas de Telecomunicações, Fibra Óptica e RF de Campinas",
+"Fabricantes de Equipamentos de Teste, Medição e Instrumentação (Campinas)",
+"Escola Politécnica da USP - Automação, Controle e Robótica (PEA/PMR-USP)","https://sites.usp.br/lac/pos-graduacao/"
+"Instituto de Pesquisas Tecnológicas (IPT - Cidade Universitária / SP)","https://www.ipt.br"
+"Centro de Tecnologia SENAI / ISI em Tecnologia da Informação e Comunicação (SP)","https://www.sp.senai.br/unidades"
+"Polos de Startups de IoT, Robótica e Hardware (Vila Olímpia / Berrini / Paulista)",
+"Design Houses e Consultorias de Engenharia Embarcada da Capital (SP)",
+"Fabricantes e Integradores de Automação Predial e BMS (Capital SP)",
+"Empresas de Mobilidade Urbana, ITS e Bilhetagem Eletrônica (Capital SP)",
+"Fabricantes de Equipamentos de Segurança Eletrônica e Controle de Acesso (Capital SP)",
+"Empresas de Energia, Nobreaks (UPS), Qualidade de Energia e Solar (Capital SP)",
+"Empresas de Instrumentação Eletrônica, Fontes e Bancadas de Teste (Capital SP)",
+"Empresas de Equipamentos Médico-Hospitalares e Engenharia Clínica (Capital SP)",
+"Instituto Hardware BR - Filial Campinas (Polo II / CPQD)","https://hardware.org.br"
+"Accore Engenharia e Sistemas (Campinas / SP)","https://accore.com.br/"
+"Unicamp - Instituto de Computação / Sistemas Embarcados e IoT (Campinas)","https://ic.unicamp.br/"
+"Empresas de Metrologia, Calibração e Ensaios de Campinas",
+"Integradores de Automação Predial, HVAC e BMS de Campinas",
+"Empresas de Segurança Eletrônica, CFTV e Controle de Acesso de Campinas",
+"Empresas de Manutenção Elétrica e Painéis Industriais de Mauá",
+"Empresas de Caldeiraria, Tubulação e Instrumentação de Mauá",
+"Empresas de Usinagem de Precisão e Automação CNC de Mauá",
+"Empresas de Logística, Pesagem e Automação Operacional de Mauá",
+"Integradores de Robótica Industrial e Células Automatizadas do ABC",
+"Fabricantes de Sistemas de Exaustão, Escapamentos e Emissões do ABC",
+"Fabricantes de Suspensão, Direção e Componentes de Chassis do ABC",
+"Empresas de Tratamento Térmico, Galvanoplastia e Superfícies do ABC",
+"Empresas de Engenharia Elétrica, Subestações e Eficiência Energética do ABC",
+"Empresas de Sistemas de Ponto, Catracas e Controle de Acesso (Capital SP)",
+"Empresas de Automação Comercial, PDV, Impressoras Fiscais e Leitores (SP)",
+"Empresas de Iluminação LED, Drivers e Controle Luminotécnico (Capital SP)",
+"Empresas de Sensores, Transdutores e Condicionamento de Sinais (Capital SP)",
+"Empresas de Sistemas Críticos, Criptografia, HSM e Segurança Digital (SP)",
+"Empresas de Telemetria de Água, Gás, Energia e Hidrometria (Capital SP)",
+"Empresas de Drones, Veículos Autônomos e Robótica de Serviço (Capital SP)",
+"Empresas de Áudio Profissional, Acústica e Sistemas de Som (Capital SP)",
+"Empresas de Equipamentos para Laboratório, Química e Biotecnologia (SP)",
+"Consultorias de Engenharia de Produto, DFM, DFA e Industrialização (SP)",
+"Empresas de Testes, Bancadas Automatizadas e Simulação Eletrônica (SP)",
+"BCM Engenharia (São Paulo)","https://bcmautomacao.com.br"
+"BMT Indústria e Comércio de Máquinas e Equipamentos Eletroeletrônicos (SP)","https://tholz.com.br/"
+"Coester Automação (Operações Técnicas SP)","https://www.coester.com.br"
+"Companytec Automação e Controle (São Paulo)","https://www.companytec.com.br"
+"Consistec Controles e Sistemas de Automação (São Paulo)","https://consistec.com.br/"
+"Contransin Indústria e Comércio (São Paulo)","https://www.contransin.com.br"
+"Dakol Instrumentos e Sistemas (São Paulo)","https://www.dakol.com.br/"
+"Elec Indústria e Comércio de Equipamentos de Medição (São Paulo)","https://www.elec.com.br/"
+"Engetron Engenharia Eletrônica (Operações Técnicas SP)","https://www.engetron.com.br"
+"Falker Automação Agrícola (Operações Técnicas SP)","https://www.falker.com.br"
+"Globus Sistemas Eletrônicos (São Paulo)","https://globuselectronics.com/"
+"Hobeco Sudamericana (São Paulo)","https://www.hobeco.net"
+"IMS - Soluções em Energia (São Paulo)","https://www.ims.ind.br"
+"Inova Sistemas Eletrônicos (São Paulo)","https://inova.ind.br/"
+"Konecty Indústria e Comércio de Instrumentação Médica e Eletrônica (SP)","https://konecty.com.br/"
+"Megabras Indústria Eletrônica (São Paulo)","https://www.megabras.com/pt-br/"
+"Montrel Controles Eletrônicos (São Paulo)","https://montrel.com.br/"
+"NBN Automação Industrial (São Paulo)","https://www.nbn.com.br/"
+"S&E Instrumentação, Testes e Medição (São Paulo)","https://seinstrumentos.com.br/"
+"SDAMED Sistemas e Dispositivos Avançados para Medicina (São Paulo)","https://br.linkedin.com/company/sdamed"
+"Serttel Soluções em Mobilidade e Segurança Urbana (Operações SP)","https://www.serttel.com.br"
+"Utili Energia - Equipamentos e Soluções (São Paulo)","https://www.utili.com.br"
+"Empresas de Automação Industrial e Instrumentação do Vale do Paraíba",
+"Empresas de Automação Portuária, Naval e Offshore da Baixada Santista","[object Object]"
+"Empresas de Automação Industrial e Robótica de Sorocaba e Itu","[object Object]"
+"Empresas de Automação Sucroenergética e Instrumentação de Ribeirão Preto e Sertãozinho","[object Object]"
+"Empresas de Tecnologia, Instrumentação e Óptica de São Carlos","[object Object]"
+"Empresas de Automação e Máquinas Industriais de Piracicaba e Limeira","[object Object]"
+"Empresas de Automação, Eletrônica e Telemetria de Jundiaí e Região","[object Object]"
+"Empresas de Automação e Equipamentos Industriais de Bauru e Marília","[object Object]"
+"Empresas de Automação, Agro-IoT e Eletrônica de São José do Rio Preto","[object Object]"
+"Empresas de Automação e Engenharia Eletrônica de Franca e Araraquara","[object Object]"
+"Empresas de Automação e Instrumentação de Presidente Prudente e Araçatuba","[object Object]"
+"Empresas de Automação e Controle de Processos de São Bernardo do Campo","[object Object]"
+"Empresas de Automação, Eletrônica e Serviços Industriais de Santo André","[object Object]"
+"Empresas de Eletrônica, Automação e Metrologia de São Caetano do Sul","[object Object]"
+"Empresas de Automação, Estamparia e Eletrônica de Diadema","[object Object]"
+"Empresas de Automação, Química e Serviços de Mauá","[object Object]"
+"Empresas de Engenharia Embarcada, IoT e Hardware de Campinas","[object Object]"
+"Empresas de Automação, Redes e Manufatura Eletrônica de Hortolândia e Sumaré","[object Object]"
+"Empresas de Instrumentação, Química e Automação de Paulínia e Americana","[object Object]"
+"Empresas de Eletrônica, Automação e Engenharia de Indaiatuba, Valinhos e Vinhedo","[object Object]"
+"Empresas de Sistemas Embarcados, IoT e Automação da Capital Paulista","[object Object]"
+"A&C / MTE / Autoliv / Takata / ZF TRW (Segurança e Eletrônica Veicular SP)","https://careerbrazil.autoliv.com/locations/brta"
+"GKN Sinter Metals / Mahle / KS Kolbenschmidt (Powertrain e Componentes SP)","https://www.mahle.com/"
+"Voith Turbo / Voith Hydro (São Paulo / Jarinu / Jundiaí)","https://www.voith.com/corp-en/about-us/markets-locations/brazil-pt.html"
+"Sulzer Brasil / Flowserve / KSB Bombas Hidráulicas (Jundiaí / Vinhedo / SP)","https://www.sulzer.com/"
+"Alfa Laval / GEA Westfalia / SPX Flow (São Paulo / Cotia / Vinhedo)","https://www.alfalaval.com.br/"
+"Norgren / Bimba / Camozzi / Aventics (Pneumática e Automação SP)","https://www.norgren.com/pt/servicos/distribuidores"
+"THK / Hiwin / Schneeberger / NSK Linear (Guias e Movimento Linear SP)","https://www.thk.com/?q=br%2Fnode%2F4646"
+"Atonus Automação / Datalogic / Honeywell Sensing (Automação e Sensores SP)","https://www.datalogic.com/"
+"SICK / Banner / Wenglor / Leuze (Polos de Sensores e Visão em SP)","https://www.sick.com/br/pt"
+"Reliance Precision / Maxon Motor / Portescap / Faulhaber (Micromotores SP)","https://www.maxongroup.com/"
+"Vicor / Mean Well / TDK-Lambda / XP Power (Fontes e Conversores SP)","https://www.vicorpower.com/"
+"Epcos / TDK / Kemet / Nichicon / Wurth Elektronik (Passivos e EMC SP)","https://www.we-online.com"
+"Samtec / Molex / TE / Amphenol (Interconexão Alta Velocidade SP)","https://www.molex.com"
+"Câmara de Comércio / ABINEE / Anpei / Assespro-SP (Ecossistema Eletrônico SP)","https://www.abinee.org.br/"
+"FATEC Zona Leste / FATEC Tatuapé / FATEC Ipiranga (Capital SP)","https://www.cps.sp.gov.br/fatecs/fatec-zona-leste/"
+"FATEC São José dos Campos / FATEC Jacareí / FATEC Taubaté (Vale do Paraíba)","http://fatecsjc-prd.azurewebsites.net/"
+"FATEC Santos / FATEC Cubatão / FATEC Praia Grande (Baixada Santista)","http://fatecrl.edu.br"
+"FATEC Sorocaba / FATEC Itu / FATEC Tatuí (Região de Sorocaba)","https://fatecsorocaba.cps.sp.gov.br/"
+"FATEC Ribeirão Preto / FATEC Sertãozinho / FATEC Jaboticabal (Nordeste Paulista)","https://fatecrp.cps.sp.gov.br/"
+"FATEC São Carlos / FATEC Araraquara / FATEC Taquaritinga (Centro Paulista)","https://fatecsaocarlos.cps.sp.gov.br/"
+"FATEC Piracicaba / FATEC Limeira / FATEC Capivari (Piracicaba e Região)","https://fatecpiracicaba.cps.sp.gov.br/"
+"FATEC Jundiaí / FATEC Bragança Paulista / FATEC Itatiba (Aglomeração Jundiaí)","http://www.fatecjd.edu.br"
+"FATEC São José do Rio Preto / FATEC Catanduva / FATEC Araçatuba (Noroeste/Oeste SP)","https://fatecriopreto.cps.sp.gov.br/"
+"Polos de Design Houses e Consultorias de Firmware/PCB em SP",
+"Fabricantes de PCBs Multicamadas, HDI e Montagem SMT/PTH em SP",
+"Integradores de Automação Industrial, CLPs e Redes OT em SP",
+"Fabricantes de Sensores, Transdutores e Instrumentação de Campo em SP",
+"Empresas de Eletrônica de Potência, Inversores, UPS e BESS em SP",
+"Empresas de Eletrônica Automotiva, Telemetria, CAN e Testes HIL em SP",
+"Empresas de Aeroespacial, Defesa, Espaço e Drones Autônomos em SP",
+"Empresas de Telecomunicações, Redes Ópticas, RF e IoT em SP",
+"Empresas de Equipamentos Médico-Hospitalares e Analíticos em SP",
+"Empresas de Automação Agrícola, GNSS e Telemetria Rural em SP",
+"Empresas de Segurança Eletrônica, Controle de Acesso e Automação Comercial em SP",
+"Universidades, Centros de Pesquisa e Rede SENAI/FATEC em SP",
+"Parques Tecnológicos e Ecossistemas de Inovação em Hardware de SP",
+"Operadoras de Energia, Saneamento, Mobilidade e Portos em SP",
+"Indústrias de Processo (Química, Sucroenergética, Metalurgia e Alimentos) em SP",
+"Empresas de Visão Computacional, Robótica e Inspeção Automatizada em SP",
+"Empresas de Automação Predial, HVAC, Refrigeração e Iluminação em SP",
+"Empresas de Calibração, Metrologia, Ensaios e Homologação em SP",
+"8CTA Tech",
+"Irriga Farm IoT","https://br.linkedin.com/in/agromining-tecnologia"
+"Invix do Brasil",
+"ITEB - Indústria e Tecnologia em Eletrônica da Bahia",
+"Novadata","https://www.novadata.com.br/"
+"RGe Technology",
+"Penta Automação Industrial",
+"Bravvatech",
+"Qualitech",
+"Song Eletrônicos",
+"Vortice Tecnologia",
+"CITIAmazon/UFPA",
+"MBM Eletrônica",
+"Memowise",
+"Neural Vision",
+"DL Eletrônica",
+"D'Avis Gerência Energética",
+"DWA Technology",
+"Hi-Tech Brazil Industry",
+"A.L.F.A Indústria de Energia Solar",
+"Insiel Tecnologia Eletrônica",
+"G-Tec Grupo de Tecnologia",
+"Sper Tecnologia",
+"Scorpius Eletro-Mecânica",
+"Yangled",
+"Hidromed",
+"Mult Soluções",
+"Safety Way",
+"BH Melo Produtos Eletrônicos",
+"HPSound",
+"Tecnosul",
+"DHM Comércio e Indústria",
+"Vent7 Inovações",
+"SEA Sensores",
+"Procope Indústria Eletrônica",
+"HeroBy",
+"Ederli da Silva Sistemas Elétricos (Edetec)",
+"Make-System",
+"Eletrônica do Foguinho",
+"Altec Industrial Automação e Serviços",
+"ABA On Tech",
+"XGrid Tech Solution",
+"Efatec Soluções Tecnológicas & Industriais",
+"NT Nordeste Transformadores Ltda",
+"Metrocal Engenharia",
+"Inteligência Artificial Tecnologia e Refrigeração Ltda",
+"Livon Indústria e Tecnologia de Eletrônicos Ltda",
+"Novadata Sistemas e Computadores S.A.",
+"Tecnosul Technology Industrial Ltda",
+"APC Produtos Eletrônicos Ltda",
+"Unisom Indústria Eletrônica Ltda",
+"Acirtele Industrial",
+"Acirtele Service",
+"CBV Indústria de Máquinas e Equipamentos",
+"DEL Engenharia e Manutenção Industrial",
+"Inspepro Engenharia de Inspeção e Projetos",
+"PJS Fabricação e Montagem Industrial",
+"Terra e Água Assessoria de Irrigação",
+"Bemtevi Tecnologias Inovadoras Ltda",
+"ITX Tech Services Ltda",
+"Master Tecnologia",
+"AFMedia",
+"Bluesensor BR",
+"FGF Automação Industrial",
+"VENT7 Automação e Inovação em Tecnologia Ltda",
+"Apogeu Inova Simples",
+"EMARF Eletrônica e Automação",
+"EMARFTEC Eletrônica e Automação",
+"F J Automações de Máquinas Equipamentos e Serviços",
+"Matrans Sistemas Inteligentes e Monitoramento em Transportes",
+"Prime Indústria e Comércio de Tecnologia e Serviços Ltda",
+"Pulsares Engenharia",
+"Schilling Energy do Brasil",
+"SIAC Ambientes Inteligentes",
+"SPPM Sistema de Proteção em Passagem Molhada",
+"Tupa Indústria",
+"Wireup Soluções",
+"PBH Solar S/A",
+"DFRAN Tecnologia em Sinalização Viária",
+"Maxicharger Carregadores Veicular",
+"Impaut Império Automação",
+"Projeto Robocta DHT",
+"DAAS Drone as a Service",
+"Nest Nucleus of Engineering Science and Technology",
+"Setup Elétrica e Automação",
+"EGS Engenharia Projetos e Montagens",
+"Eplus Engenharia",
+"FB Serviços Industriais",
+"Inovapred",
+"City LED Recuperação e Restauração de Luminárias de LED Ltda",
+"Induspower Nordeste Ltda",
+"Nova Code","https://novacode.luciansantos.com.br/"
+"PotyChip","https://potychip.com.br/"
+"SEMC Indústria e Comércio de Componentes Eletrônicos Ltda",
+"Stox Technology Ltda",
+"Dice Soluções em Tecnologia","https://br.linkedin.com/company/dicetecnologia"
+"Labsertão",
+"Gtracking System",
+"3RD Tecnologia Ltda",
+"AVX Componentes da Amazônia Ltda",
+"Cirbras Componentes Eletrônicos da Amazônia Ltda",
+"Dakar Indústria de Componentes Industriais Ltda",
+"Daten Tecnologia","https://www.daten.com.br"
+"Digioptics Brazil Ltda",
+"EBC Systems Comércio Importação e Exportação de Equipamentos para Automação Industrial",
+"Ecosolar da Amazônia Indústria e Comércio de Células Fotovoltaicas Ltda",
+"EFL Indústria de Eletrônicos do Brasil Ltda",
+"EMSA Indústria e Comércio de Componentes Eletrônicos Ltda",
+"EPS Serviços para Produtos Eletrônicos do Brasil Ltda",
+"Europlastic da Amazônia S.A.",
+"GNS Eletronics da Amazônia Ltda",
+"G S I da Amazônia Ltda",
+"Hard AI Inova Simples",
+"IASECURITY",
+"Mitec Energia",
+"Multidevices Indústria Comércio e Serviços de Componentes Ltda",
+"Mystic da Amazônia Ltda",
+"Neo Mobile Indústria e Comércio de Smartphones Ltda",
+"Neoscreen",
+"Polotech Ltda",
+"R A Componentes da Amazônia Ltda",
+"Seventronix Tecnologia",
+"SMD Ind de Comp e Equipamentos Eletrônicos Ltda",
+"Speed Engenharia",
+"SSC Displays Ltda",
+"Sunhope da Amazônia Indústria de Sistemas Inteligentes Ltda",
+"TambaQno Inova Simples",
+"Terra Indústria da Amazônia Ltda",
+"VTT Indústria e Comércio de Componentes Eletrônicos Ltda",
+"Winpack Indústria e Comércio de Componentes Eletrônicos Ltda",
+"Barratec Indústria",
+"WMS Engenharia",
+"Gold Engenharia",
+"Mantec",
+"Micropac",
+"Asteqe",
+"Voratos Tecnologia, Inovação, Consultoria e Projetos",
+"Drone Chapadão Tecnologia no Campo Placas",
+"Drone Chapadão",
+"Drone Norte Tecnologia no Campo Uruará",
+"Hummina Eletrônica Industrial",
+"FCI Indústria e Comércio",
+"DRV Desenvolvimento e Representação Virtual",
+"Senevo Engenharia Desenvolvimento Fabricação e Tecnologia Eletrônica Ltda",
+"AC EQUIPAMENTOS ELETRONICOS E COMERCIO LTDA",
+"AUCOR EQUIPAMENTOS ELETRONICOS LTDA",
+"AXGLOBAL INDUSTRIA E COMERCIO DE PRODUTOS ELETRONICOS E DE TELECOMUNICACOES LTDA",
+"BRASEMI SEMICONDUTORES S/A",
+"DBM SISTEMAS LTDA",
+"FORTETRON INDUSTRIA E COMERCIO DE ELETRONICOS E ELETRICOS LTDA",
+"HS TECNOLOGIA INDUSTRIA E COMERCIO DE PRODUTOS ELETRONICOS LTDA",
+"I-9 INOVACOES TECNOLOGICAS, INDUSTRIA DE EQUIPAMENTOS ELETRONICOS LTDA",
+"INKAN INDUSTRIAL LTDA",
+"JETECH ELETRO-ELETRONICA LTDA",
+"JL MONTAGEM ELETRONICA LTDA",
+"LC COMERCIO DE PRODUTOS ELETRONICOS LTDA","Não confirmada"
+"O2 LED ILLUMINATION COMERCIO E DESENVOLVIMENTO DE PRODUTOS LTDA","Não confirmada"
+"RGAUS INDUSTRIA E COMERCIO LTDA","Não confirmada"
+"RNS TECNOLOGIA E INDUSTRIA ELETRONICA LTDA","Não confirmada"
+"STRACTA INDUSTRIA E COMERCIO DE PRODUTOS DE TELECOMUNICACOES S.A.","Não confirmada"
+"VALE PLACK MONTAGEM E PRESTACAO DE SERVICOS LTDA","Não confirmada"
+"WAVECOM LTDA","Não confirmada"
+"CICAIMAQ INDUSTRIA, COMERCIO E SERVICOS DE SINALIZACAO LTDA","Não confirmada"
+"OMNICOM TECNOLOGIA INDUSTRIA E COMERCIO LTDA","Não confirmada"
+"SINUTA BRASIL ANTENAS PARABOLICAS LTDA","Não confirmada"
+"MEKLIN INDUSTRIAL LTDA","Não confirmada"
+"TUG-INDUSTRIA E COMERCIO DE MEDIDORES E EFICIENCIA ENERGETICA LTDA","Não confirmada"
+"Digital Dinâmica Automação","Não confirmada"
+"ABC TELECOMUNICACOES LTDA","Não confirmada"
+"BAYTEC TECNOLOGIA LTDA","Não confirmada"
+"CONTROMATION INTERNACIONAL AUTOMACAO INDUSTRIAL LTDA","Não confirmada"
+"OPTILINK BRASIL COMPONENTES ELETRONICOS LTDA.","Não confirmada"
+"SORALAB SENSORES LTDA","Não confirmada"
+"TELSEB SERVICOS DE ENGENHARIA E COMERCIO DE EQUIPAMENTOS ELETRONICOS E TELECOMUNICACOES LTDA","Não confirmada"
+"MTM Eletro Eletrônica Ltda",
+"Penta Watt Eletrônica Eireli",
+"ACTUARE AUTOMACAO, INDUSTRIA, COMERCIO E SERVICOS LTDA",
+"AN-Automação Industrial",
+"DATASPORT ANALYTICS INOVA SIMPLES (I.S.)",
+"HG2O TECNOLOGIA LTDA",
+"R. A. ELETRO SISTEMAS LTDA",
+"VW SOLUCOES COMERCIO E SERVICOS LTDA",
+"Amplificadores Guarulhos Ind e Com de Componentes Eletrônicos Ltda",
+"THEVEAR ELETRONICA LTDA",
+"Maoforte Soluções Elétricas",
+"KINGSIGNAL TECNOLOGIA DO BRASIL LTDA.",
+"Rome Equipamentos para Transporte",
+"All Teck Solutions",
+"HFC Circuitos Impressos Ltda",
+"Fekkho Indústria de Componentes e Sistemas Eletrônicos Ltda",
+"ALVTEC Indústria e Comércio de Máquinas e Painéis Elétricos Ltda",
+"GMT Automação Ltda",
+"RLN Indústria e Comércio de Equipamentos para Testes Eletrônicos Ltda",
+"Sigmaway Medições e Testes Ltda",
+"TEAM Técnica Especializada em Aparelhos de Medição e Controle Ltda","https://grupoteam.com.br/team/empresa.php"
+"Technical Instrumentos e Sistema Industrial Ltda",
+"Technik Robótica e Automação Ltda","https://br.linkedin.com/company/technik-rob-tica"
+"Trackerthings Tecnologia Inova Simples Ltda","https://br.linkedin.com/company/trackerthings"
+"Weisa Engenharia e Automação Ltda","https://weisaengenharia.com/"
+"NetVoice","https://www.netvoice.com.br"
+"B2Open Systems","https://www.b2open.com"
+"Cerebra","https://cerebra.com.br"
+"Embarcado Inova Simples",
+"Lumuware Painéis Eletrônicos Ltda",
+"ACTRON INDUSTRIA E COMERCIO DE EQUIPAMENTOS ELETRONICOS LTDA",
+"ALPHACINE","https://alphacine.com.br"
+"Altran","https://www.altran.com"
+"Angoera Sistemas Eletrônicos","https://angoera.com.br"
+"Blockbit Tecnologia","https://www.blockbit.com"
+"BYCON INDUSTRIA E COMERCIO DE ELETRO-ELETRONICOS LTDA","https://bycon.com.br/"
+"Comm Solutions","https://www.commsl.com.br"
+"Desh Tecnologia","https://www.deshtec.com.br"
+"Digicrom Analítica","https://www.digimed.ind.br"
+"Digimat","https://digimat.com.br"
+"DSS Desenvolvimento de Soluções e Sistemas",
+"Easytech Tecnologia","https://www.easytech.com.br"
+"Enablers","https://enablers.com.br"
+"Evertical Tecnologia","https://www.evertical.com.br/"
+"Excel Produtos Eletrônicos","https://excelbr.com.br"
+"Expertise Solution","https://www.expertisesolution.com.br"
+"Externa","https://www.grupoexterna.es"
+"FIP","https://www.fip.com.br"
+"Flexmedia","https://www.flexmedia.com.br"
+"GRUPO MULTILASER S.A.","https://www.multilaser.com.br"
+"IDEMIA DO BRASIL - SOLUCOES E SERVICOS DE TECNOLOGIA LTDA","https://www.idemia.com/pt/"
+"Indebrás","https://www.indebras.com.br"
+"Infolev","https://www.infolev.com.br"
+"Itech","https://grupoitech.com.br"
+"J.G Moriya","https://jgmoriya.com.br"
+"Jofen","https://jofen.com.br"
+"KTK","https://www.ktk.ind.br"
+"LAUTOM Automação e Elétrica","https://br.linkedin.com/company/lautom-automa%C3%A7%C3%A3o"
+"MACPEN Engenharia","https://macpengenharia.com.br/"
+"MSX Internacional","https://www.msxi.com"
+"NEO-TAGUS INDUSTRIAL LTDA","https://madis.com.br/"
+"OnBoard Mobility Brasil","https://www.onboardmobility.com"
+"TCT Brasil","https://www.tctbrasil.com.br"
+"TecBan","https://tecban.com.br"
+"Technicolor","https://www.technicolor.com"
+"Technics Sistemas de Automação","https://technics.com.br/index.php/pt/contato/"
+"Telemática Sistemas Inteligentes","https://www.telematica.com.br"
+"Força Total",
+"GLOBAL TECNOLOGIA LTDA",
+"HIBRIDA PROJETOS E ASSESSORIA LTDA",
+"HOBER S/A SEMICONDUTORES",
+"HOTSUL RESISTENCIAS ELETRICAS LTDA",
+"INTELLISAT DO BRASIL LTDA",
+"KARROW INDUSTRIA E COMERCIO DE EQUIPAMENTOS ELETRONICOS LTDA",
+"KON SOLLE - PROJETOS E EQUIPAMENTOS LTDA",
+"KUFFERATH DO BRASIL LTDA",
+"KW INDUSTRIA E AUTOMACAO DE EQUIPAMENTOS ELETROMECANICOS INDUSTRIAIS LTDA",
+"LABORATECH LTDA",
+"LASSICS - SISTEMAS DE CARACTERIZACAO LTDA",
+"LCS VISORES DE CHAMA E AUTOMACAO INDUSTRIAL LTDA",
+"Logos Photonics Pesquisa Desenvolvimento e Tecnologia Ltda",
+"MACEDO SISTEMAS ELETRONICOS LTDA",
+"MARVI COMERCIO DE COMPONENTES ELETRONICOS LTDA",
+"MESON AMAZONIA INDUSTRIA E COMERCIO DE PRODUTOS ELETRONICOS LTDA",
+"Miden Eletrônica e Magnéticos Ltda",
+"MOBI COMERCIO DE EQUIPAMENTOS LTDA",
+"N B B N - TECNOLOGIA EM ELETRONICA LTDA",
+"NEUMANN AUTOMACOES DIESEL LTDA",
+"Nivo Sistemas Inteligentes Ltda",
+"OMEGA-INDUSTRIA, COMERCIO, DESENVOLVIMENTO DE SISTEMA E INTELIGENCIA ARTIFICIAL LTDA","https://br.linkedin.com/company/balan%C3%A7as-omega"
+"OMEGA INFORMATICA INDUSTRIA E COMERCIO LTDA",
+"OMNITRON SOLUCOES TECNOLOGICAS LTDA",
+"PLASTFLOW IND.E COMERCIO DE EQUIP.DE MEDICAO LTDA",
+"PRIME INDUSTRIA E COMERCIO DE COMPONENTES ELETROELETRONICOS LTDA",
+"SCI BRASIL TECNOLOGIA LTDA",
+"SENSCAR TECHNOLOGIES - SERVICOS DE GESTAO E MONITORAMENTO DE AMBIENTES, PESSOAS E VEICULOS LTDA",
+"SOLRAC INDUSTRIA E COMERCIO LTDA",
+"TECHBOL LTDA",
+"TERMOPA INDUSTRIAL LTDA",
+"TESSIN INDUSTRIA E COMERCIO LTDA",
+"TIRISTRON IND COM EQUIP E COMP ELETRO ELETR LTDA",
+"Mac Inn Tecnologia em Automação","https://www.macinn.com.br/"
+"EAZ Automação e Controle","https://eaztech.com.br/"
+"Fort Automação","http://www.fortautomacao.com.br"
+"Bygrace Automação",
+"Statotech",
+"Echar Automação e Sistemas","https://www.echar.com.br/"
+"FAMESUL SISTEMAS DE MEDICOES DE ENERGIA LTDA",
+"VIGOR ENGENHARIA LTDA",
+"Virtual Automação",
+"SATEC INDUSTRIA E COMERCIO DE EQUIPAMENTOS DE PESAGEM LTDA.",
+"COPERQUANTUM RS INDUSTRIA COMERCIO E SERVICOS LTDA",
+"EQUIPAR - COMERCIO DE EQUIPAMENTOS ELETRONICOS LTDA",
+"AUTOMAX INDUSTRIA DE EQUIPAMENTOS LTDA",
+"GT TECNOLOGIA LTDA",
+"SIELETRIC SISTEMAS ELETRICOS LTDA","https://br.linkedin.com/company/sieletric-sistemas-eletricos"
+"DL PROJETOS E COMERCIO DE MATERIAL ELETRONICO LTDA",
+"KINTECHNIK SOLUCOES TECNOLOGICAS LTDA",
+"SAMRELLO AUTOMACAO INDUSTRIAL LTDA","https://br.linkedin.com/company/samrello1987"
+"MEURER EQUIPAMENTOS ELETRONICOS LTDA",
+"ZANON TECNOLOGIA LTDA",
+"DUON SA INDUSTRIA DE DISPOSITIVOS MICROELETRONICOS",
+"SOLUCOES EM TECNOLOGIA INDUSTRIAL LTDA","https://br.linkedin.com/company/sitecbr"
+"TESLA SERVICOS E TECNOLOGIA LTDA",
+"Iotrack Soluções Inova Simples",
+"ELETROHOUSE DO BRASIL LTDA",
+"POWEROPTICKS TECNOLOGIA LTDA","https://br.linkedin.com/company/poweropticks"
+"VOLCAN INDUSTRIA DE TECNOLOGIA LTDA",
+"NEWLAND TECNOLOGIA DO BRASIL COMERCIO LTDA",
+"SIE DO BRASIL PRODUTOS DE CONTROLE LTDA","https://itajai.cidades.io/pt/explorar/industria-eletroeletronica/cordeiros"
+"NK SOLUCOES LTDA",
+"TECSYSTEM BRASIL LTDA","https://casadosdados.com.br/solucao/cnpj/tecsystem-brasil-ltda-11190224000120"
+"NEOTRON COMPONENTES ELETRONICOS LTDA",
+"STR AUTOMACAO E TELECOMUNICACAO LTDA","https://viabiz.com.br/cnpj/sc/joinville/fabricacao-de-componentes-eletronicos-2610800"
+"TP-LINK INDUSTRIA DO BRASIL LTDA","https://www.tp-link.com"
+"CONNECTHINGS LTDA","https://br.linkedin.com/company/connecthings-agro"
+"NST AUTOMACAO INDUSTRIAL LTDA","https://static.dom.sc.gov.br/?AtoASolrDocument_page=10&codigoEntidade=153&q=%2A%3A%2A&r=site%2Fportal"
+"ASSU TECNOLOGIA DE MONITORAMENTO E CONTROLE LTDA","https://casadosdados.com.br/solucao/cnpj/assu-tecnologia-de-monitoramento-e-controle-ltda-25197878000190"
+"HINOR INDUSTRIA E COMERCIO LTDA","https://www.hinor.com.br/"
+"NH INDUSTRIA E COMERCIO DE EQUIPAMENTOS ELETRONICOS LTDA","https://www.frahm.com.br/"
+"YMTECHBRASIL LTDA",
+"BIOMOTION INDUSTRIA E COMERCIO DE EQUIPAMENTOS PARA REABILITACAO LTDA","https://casadosdados.com.br/solucao/cnpj/biomotion-industria-e-comercio-de-equipamentos-para-reabilitacao-ltda-29849120000140"
+"INTELBRAS S.A. INDUSTRIA DE TELECOMUNICACAO ELETRONICA BRASILEIRA","https://www.intelbras.com/"
+"Kuantun Tecnologia Ltda","https://viabiz.com.br/kuantun-tecnologia-67271396000182"
+"TGE - TECNOLOGIA EM GERACAO DE ENERGIA LTDA","https://maiscnpj.com.br/cnpj/26931181000163-tge-tecnologia-em-geracao-de-energia-ltda"
+"AUTOMAOESTE INDUSTRIA DE EQUIPAMENTOS ELETROELETRONICOS LTDA","https://cnpj.biz/39712207000124"
+"Alltech Máquinas e Equipamentos","https://www.grupoalltech.com.br/"
+"ARCBRA Robótica e Automação Industrial","https://casadosdados.com.br/solucao/cnpj/arcbra-robotica-e-automacao-industrial-ltda-35014593000120"

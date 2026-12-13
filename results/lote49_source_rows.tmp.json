@@ -1,0 +1,452 @@
+﻿[
+    {
+        "ID":  "BR-EMB-2414",
+        "Empresa":  "Dabi Atlante / Gnatus / Alliage (Unidade PR)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Equipamentos odontológicos e médicos",
+        "Descricao":  "Dabi Atlante / Gnatus / Alliage (Unidade PR) — Unidade operacional em Curitiba (PR, região Sul), atuando em aplicações, engenharia ou suporte técnico ligados a equipamentos odontológicos e médicos.",
+        "Site":  "https://www.dabiatlante.com.br"
+    },
+    {
+        "ID":  "BR-EMB-2415",
+        "Empresa":  "Fanem / Magnamed (Unidade Curitiba)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Equipamentos hospitalares de suporte à vida",
+        "Descricao":  "Fanem / Magnamed (Unidade Curitiba) — Unidade operacional em Curitiba (PR, região Sul), atuando em aplicações, engenharia ou suporte técnico ligados a equipamentos hospitalares de suporte à vida.",
+        "Site":  "https://www.fanem.com.br"
+    },
+    {
+        "ID":  "BR-EMB-2416",
+        "Empresa":  "Tata Consultancy / Bosch Engineering (Curitiba)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Engenharia de software embarcado automotivo",
+        "Descricao":  "Tata Consultancy / Bosch Engineering (Curitiba) — Unidade operacional em Curitiba (PR, região Sul), atuando em aplicações, engenharia ou suporte técnico ligados a engenharia de software embarcado automotivo.",
+        "Site":  "https://www.bosch.com.br"
+    },
+    {
+        "ID":  "BR-EMB-2417",
+        "Empresa":  "Hexagon Agriculture / Trimble (Operações PR)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Agricultura de precisão e telemetria",
+        "Descricao":  "Hexagon Agriculture / Trimble (Operações PR) — Unidade operacional em Curitiba / Londrina (PR, região Sul), atuando em aplicações, engenharia ou suporte técnico ligados a agricultura de precisão e telemetria.",
+        "Site":  "https://hexagon.com.br/"
+    },
+    {
+        "ID":  "BR-EMB-2418",
+        "Empresa":  "Jacto / Stara / John Deere (Operações Técnicas PR)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Eletrônica agrícola embarcada",
+        "Descricao":  "Jacto / Stara / John Deere (Operações Técnicas PR) — Unidade operacional em Londrina / Cascavel (PR, região Sul), atuando em aplicações, engenharia ou suporte técnico ligados a eletrônica agrícola embarcada.",
+        "Site":  "https://www.jacto.com/brasil"
+    },
+    {
+        "ID":  "BR-EMB-2419",
+        "Empresa":  "Coopavel / Lar Cooperativa / C.Vale (Automação Oeste PR)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Automação agroindustrial e controle de processos",
+        "Descricao":  "Coopavel / Lar Cooperativa / C.Vale (Automação Oeste PR) — Unidade operacional em Cascavel / Medianeira (PR, região Sul), atuando em aplicações, engenharia ou suporte técnico ligados a automação agroindustrial e controle de processos.",
+        "Site":  "https://coopavel.com.br/unidades/"
+    },
+    {
+        "ID":  "BR-EMB-2420",
+        "Empresa":  "Unioeste / UTFPR (Campus Toledo / Cascavel / Pato Branco)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Pesquisa em sistemas embarcados, eletrônica de potência e agro-IoT",
+        "Descricao":  "Unioeste / UTFPR (Campus Toledo / Cascavel / Pato Branco) — Instituição de Ciência e Tecnologia / pesquisa em Pato Branco (PR, região Sul), atuando em PD\u0026I, prototipagem e formação tecnológica com foco em pesquisa em sistemas embarcados, eletrônica de potência e agro-iot.",
+        "Site":  "https://www.unioeste.br/"
+    },
+    {
+        "ID":  "BR-EMB-2421",
+        "Empresa":  "UEL / UEM (Engenharia Elétrica e Computação)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Pesquisa em sistemas digitais, instrumentação e controle",
+        "Descricao":  "UEL / UEM (Engenharia Elétrica e Computação) — Unidade operacional em Londrina / Maringá (PR, região Sul), atuando em aplicações, engenharia ou suporte técnico ligados a pesquisa em sistemas digitais, instrumentação e controle.",
+        "Site":  "https://www.uel.br/"
+    },
+    {
+        "ID":  "BR-EMB-2422",
+        "Empresa":  "Tecal Engenharia de Sistemas Eletrônicos (São Paulo)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Concepção e desenvolvimento de hardware, software e firmware sob medida",
+        "Descricao":  "Tecal Engenharia de Sistemas Eletrônicos (São Paulo) — Unidade matriz/base principal em São Paulo (SP, região Sudeste), atuando no desenvolvimento e/ou fabricação de soluções em concepção e desenvolvimento de hardware, software e firmware sob medida.",
+        "Site":  "https://tecal.com.br/"
+    },
+    {
+        "ID":  "BR-EMB-2423",
+        "Empresa":  "Dutch Tech Engenharia Eletrônica (São Paulo / Interior)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Desenvolvimento de hardware, PCBs multicamadas, firmware STM32 e eletrônica de potência",
+        "Descricao":  "Dutch Tech Engenharia Eletrônica (São Paulo / Interior) — Unidade matriz/base principal em São Paulo (SP, região Sudeste), atuando no desenvolvimento e/ou fabricação de soluções em desenvolvimento de hardware, pcbs multicamadas, firmware stm32 e eletrônica de potência.",
+        "Site":  ""
+    },
+    {
+        "ID":  "BR-EMB-2424",
+        "Empresa":  "Delta Life / Aredes Equipamentos (São José dos Campos)",
+        "Razao":  "AREDES EQUIPAMENTOS HOSPITALARES LTDA.",
+        "CNPJ":  "09.071.385/0001-52",
+        "Segmento":  "Equipamentos médicos e veterinários eletrônicos com monitoramento multiparamétrico",
+        "Descricao":  "Delta Life / Aredes Equipamentos (São José dos Campos) — Unidade matriz/base principal em São José dos Campos (SP, região Sudeste), atuando no desenvolvimento e/ou fabricação de soluções em equipamentos médicos e veterinários eletrônicos com monitoramento multiparamétrico.",
+        "Site":  "https://sdr.deltalife.com.br"
+    },
+    {
+        "ID":  "BR-EMB-2425",
+        "Empresa":  "PPA - Conforto com Segurança (Garça)",
+        "Razao":  "MOTOPPAR INDUSTRIA E COMERCIO DE AUTOMATIZADORES LTDA.",
+        "CNPJ":  "52.605.821/0001-55",
+        "Segmento":  "Controladores eletrônicos, inversores de frequência para portões e controle de acesso",
+        "Descricao":  "PPA - Conforto com Segurança (Garça) — Operação consolidada no polo de Garça / Marília (SP, região Sudeste, raio ≤ 50 km), dedicada a soluções e engenharia em controladores eletrônicos, inversores de frequência para portões e controle de acesso.",
+        "Site":  "https://www.ppa.com.br/"
+    },
+    {
+        "ID":  "BR-EMB-2426",
+        "Empresa":  "Thales DIS / Gemalto (São Bernardo do Campo)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Smart cards, módulos seguros (HSM), eSIM e segurança embarcada",
+        "Descricao":  "Thales DIS / Gemalto (São Bernardo do Campo) — Unidade matriz/base principal em São Bernardo do Campo (SP, região Sudeste), atuando no desenvolvimento e/ou fabricação de soluções em smart cards, módulos seguros (hsm), esim e segurança embarcada.",
+        "Site":  "https://www.thalesgroup.com"
+    },
+    {
+        "ID":  "BR-EMB-2427",
+        "Empresa":  "Quantum Group / Olimpus (São Bernardo do Campo)",
+        "Razao":  "TECNOLOGIA QUANTUM INDUSTRIA ELETRONICA LTDA.",
+        "CNPJ":  "57.418.857/0001-43",
+        "Segmento":  "Alarmes automotivos, rastreadores, vidros elétricos automatizados e módulos",
+        "Descricao":  "Quantum Group / Olimpus (São Bernardo do Campo) — Unidade matriz/base principal em São Bernardo do Campo (SP, região Sudeste), atuando no desenvolvimento e/ou fabricação de soluções em alarmes automotivos, rastreadores, vidros elétricos automatizados e módulos.",
+        "Site":  "https://www.quantumgroup.com.br"
+    },
+    {
+        "ID":  "BR-EMB-2428",
+        "Empresa":  "Toledo do Brasil (São Bernardo do Campo)",
+        "Razao":  "Toledo do Brasil Indústria de Balanças Ltda",
+        "CNPJ":  "59.704.510/0001-92",
+        "Segmento":  "Balanças eletrônicas industriais, células de carga digitais e terminais de pesagem | Instrumentação; Pesagem; Automação comercial | Embarcados / eletrônica",
+        "Descricao":  "Toledo do Brasil (São Bernardo do Campo) — Unidade matriz/base principal em São Bernardo do Campo (SP, região Sudeste), atuando no desenvolvimento e/ou fabricação de soluções em balanças eletrônicas industriais, células de carga digitais e terminais de pesagem. // Projeta e fabrica balanças e sistemas de pesagem eletrônicos, com 120+ engenheiros e P\u0026D próprio. // Evidência: Indício setorial | Etapa: Levantamento inicial",
+        "Site":  "https://www.toledobrasil.com"
+    },
+    {
+        "ID":  "BR-EMB-2429",
+        "Empresa":  "Tury do Brasil (São Bernardo do Campo)",
+        "Razao":  "Tury do Brasil Ind. e Com. Ltda",
+        "CNPJ":  "62.706.981/0001-44",
+        "Segmento":  "Módulos eletrônicos automotivos plug-and-play (teto solar, vidros, retrovisores) | Módulos eletrônicos plug-and-play automotivos, interfaces CAN/LIN e sistemas de conforto/segurança | Automotivo; Segurança veicular | Embarcados / eletrônica",
+        "Descricao":  "Tury do Brasil (São Bernardo do Campo) — Unidade matriz/base principal em São Bernardo do Campo (SP, região Sudeste), atuando no desenvolvimento e/ou fabricação de soluções em módulos eletrônicos automotivos plug-and-play (teto solar, vidros, retrovisores). // Tury do Brasil (São Bernardo do Campo / ABC) — Unidade matriz/base principal em São Bernardo do Campo (SP, região Sudeste), atuando no desenvolvimento e/ou fabricação de soluções em módulos eletrônicos plug-and-play automotivos, interfaces can/lin e sistemas de conforto/segurança.",
+        "Site":  "https://www.tury.com.br"
+    },
+    {
+        "ID":  "BR-EMB-2430",
+        "Empresa":  "Nidec Mobility / ex-Omron Automotive (Vinhedo)",
+        "Razao":  "NIDEC MOBILIDADE BRASIL INDUSTRIA DE AUTOPECAS LTDA.",
+        "CNPJ":  "07.760.479/0001-03",
+        "Segmento":  "Módulos eletrônicos de controle automotivo (BCM), relés e sensores",
+        "Descricao":  "Nidec Mobility / ex-Omron Automotive (Vinhedo) — Operação consolidada no polo de Vinhedo / Campinas (SP, região Sudeste, raio ≤ 50 km), dedicada a soluções e engenharia em módulos eletrônicos de controle automotivo (bcm), relés e sensores.",
+        "Site":  "https://www.nidec.com"
+    },
+    {
+        "ID":  "BR-EMB-2431",
+        "Empresa":  "Venturus Centro de Inovação Tecnológica (Campinas)",
+        "Razao":  "VENTURUS CENTRO DE INOVACAO TECNOLOGICA",
+        "CNPJ":  "96.499.728/0001-89",
+        "Segmento":  "P\u0026D em software embarcado, IoT, conectividade e dispositivos móveis | Desenvolvimento de sistemas embarcados, firmware, testes automatizados, visão e soluções conectadas",
+        "Descricao":  "Venturus Centro de Inovação Tecnológica (Campinas) — Instituição de Ciência e Tecnologia / pesquisa em Campinas (SP, região Sudeste), atuando em PD\u0026I, prototipagem e formação tecnológica com foco em p\u0026d em software embarcado, iot, conectividade e dispositivos móveis. // Venturus - Centro de Inovação Tecnológica (Campinas) — Instituição de Ciência e Tecnologia / pesquisa em Campinas (SP, região Sudeste), atuando em PD\u0026I, prototipagem e formação tecnológica com foco em desenvolvimento de sistemas embarcados, firmware, testes automatizados, visão e soluções conectadas.",
+        "Site":  "https://www.venturus.org.br"
+    },
+    {
+        "ID":  "BR-EMB-2432",
+        "Empresa":  "FIT - Flextronics Instituto de Tecnologia (Sorocaba)",
+        "Razao":  "FLEXTRONICS INSTITUTO DE TECNOLOGIA",
+        "CNPJ":  "05.684.573/0001-03",
+        "Segmento":  "PD\u0026I em hardware, automação industrial, IoT e manufatura eletrônica",
+        "Descricao":  "FIT - Flextronics Instituto de Tecnologia (Sorocaba) — Instituição de Ciência e Tecnologia / pesquisa em Sorocaba (SP, região Sudeste), atuando em PD\u0026I, prototipagem e formação tecnológica com foco em pd\u0026i em hardware, automação industrial, iot e manufatura eletrônica.",
+        "Site":  "https://fit-tecnologia.org.br/"
+    },
+    {
+        "ID":  "BR-EMB-2433",
+        "Empresa":  "Sanmina / Celestica / Benchmark (Operações SP)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Manufatura eletrônica de alta complexidade",
+        "Descricao":  "Sanmina / Celestica / Benchmark (Operações SP) — Unidade operacional em Campinas / São Paulo (SP, região Sudeste), atuando em aplicações, engenharia ou suporte técnico ligados a manufatura eletrônica de alta complexidade.",
+        "Site":  "https://www.sanmina.com"
+    },
+    {
+        "ID":  "BR-EMB-2434",
+        "Empresa":  "Dedini Indústrias de Base (Piracicaba)",
+        "Razao":  "DEDINI S/A INDUSTRIAS DE BASE",
+        "CNPJ":  "50.109.271/0001-58",
+        "Segmento":  "Automação de plantas sucroenergéticas e destilarias | Plantas industriais sucroenergéticas com automação de processos, caldeiras e instrumentação",
+        "Descricao":  "Dedini Indústrias de Base (Piracicaba) — Unidade matriz/base principal em Piracicaba (SP, região Sudeste), atuando no desenvolvimento e/ou fabricação de soluções em automação de plantas sucroenergéticas e destilarias. // Dedini S/A Indústrias de Base (Piracicaba) — Unidade matriz/base principal em Piracicaba (SP, região Sudeste), atuando no desenvolvimento e/ou fabricação de soluções em plantas industriais sucroenergéticas com automação de processos, caldeiras e instrumentação.",
+        "Site":  "https://dedini.com.br/"
+    },
+    {
+        "ID":  "BR-EMB-2435",
+        "Empresa":  "Mausa / Sermatec (Piracicaba / Sertãozinho)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Sistemas de controle e instrumentação industrial",
+        "Descricao":  "Mausa / Sermatec (Piracicaba / Sertãozinho) — Unidade matriz/base principal em Piracicaba (SP, região Sudeste), atuando no desenvolvimento e/ou fabricação de soluções em sistemas de controle e instrumentação industrial.",
+        "Site":  "https://mausa.com.br/"
+    },
+    {
+        "ID":  "BR-EMB-2436",
+        "Empresa":  "Alliage / Gnatus / Dabi Atlante (Matriz Ribeirão Preto)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Equipamentos odontológicos e médicos de imagem digital e controle",
+        "Descricao":  "Alliage / Gnatus / Dabi Atlante (Matriz Ribeirão Preto) — Unidade matriz/base principal em Ribeirão Preto (SP, região Sudeste), atuando no desenvolvimento e/ou fabricação de soluções em equipamentos odontológicos e médicos de imagem digital e controle.",
+        "Site":  "https://www.gnatus.com.br"
+    },
+    {
+        "ID":  "BR-EMB-2437",
+        "Empresa":  "Olsen / Saevo / Kavo (Operações Ribeirão Preto)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Instrumentação médica e odontológica",
+        "Descricao":  "Olsen / Saevo / Kavo (Operações Ribeirão Preto) — Unidade operacional em Ribeirão Preto (SP, região Sudeste), atuando em aplicações, engenharia ou suporte técnico ligados a instrumentação médica e odontológica.",
+        "Site":  "https://www.saevo.com.br"
+    },
+    {
+        "ID":  "BR-EMB-2438",
+        "Empresa":  "Takaoka / KTK Indústria Médica (São Bernardo do Campo)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Aparelhos de anestesia e ventilação pulmonar microprocessados",
+        "Descricao":  "Takaoka / KTK Indústria Médica (São Bernardo do Campo) — Unidade matriz/base principal em São Bernardo do Campo (SP, região Sudeste), atuando no desenvolvimento e/ou fabricação de soluções em aparelhos de anestesia e ventilação pulmonar microprocessados.",
+        "Site":  "https://www.ktk.ind.br/"
+    },
+    {
+        "ID":  "BR-EMB-2439",
+        "Empresa":  "Nihon Kohden / Mindray / Dräger (Matriz Brasil SP)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Equipamentos médicos de monitoração e diagnóstico | Monitoração de pacientes, eletrocardiógrafos, ventilação e engenharia clínica",
+        "Descricao":  "Nihon Kohden / Mindray / Dräger (Matriz Brasil SP) — Operação consolidada no polo de São Paulo / Barueri (SP, região Sudeste, raio ≤ 50 km), dedicada a soluções e engenharia em equipamentos médicos de monitoração e diagnóstico. // Nihon Kohden / Mindray / Dräger Brasil (Barueri / São Paulo) — Operação consolidada no polo de Barueri / São Paulo (SP, região Sudeste, raio ≤ 50 km), dedicada a soluções e engenharia em monitoração de pacientes, eletrocardiógrafos, ventilação e engenharia clínica.",
+        "Site":  "https://www.mindray.com/br"
+    },
+    {
+        "ID":  "BR-EMB-2440",
+        "Empresa":  "ITA / DCTA / IAE (São José dos Campos)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Pesquisa aeroespacial, guiagem, navegação, controle (GNC) e embarcados",
+        "Descricao":  "ITA / DCTA / IAE (São José dos Campos) — Instituição de Ciência e Tecnologia / pesquisa em São José dos Campos (SP, região Sudeste), atuando em PD\u0026I, prototipagem e formação tecnológica com foco em pesquisa aeroespacial, guiagem, navegação, controle (gnc) e embarcados.",
+        "Site":  "https://www.ita.br"
+    },
+    {
+        "ID":  "BR-EMB-2441",
+        "Empresa":  "Centro de Pesquisa Avançada Wernher von Braun (Campinas)",
+        "Razao":  "CENTRO DE PESQUISAS AVANCADAS WERNHER VON BRAUN",
+        "CNPJ":  "04.783.281/0001-57",
+        "Segmento":  "PD\u0026I em microeletrônica (ASIC/FPGA), RFID, sistemas embarcados e IoT",
+        "Descricao":  "Atua em PD\u0026I de circuitos integrados digitais/analógicos (ASIC/FPGA), sistemas embarcados, RFID, IoT e arquitetura de hardware.",
+        "Site":  "https://www.vonbraunlabs.com.br/"
+    },
+    {
+        "ID":  "BR-EMB-2442",
+        "Empresa":  "Unicamp (FEEC / IC - Campinas)",
+        "Razao":  "UNIVERSIDADE ESTADUAL DE CAMPINAS",
+        "CNPJ":  "46.068.425/0001-33",
+        "Segmento":  "Pesquisa acadêmica de ponta em microeletrônica, sistemas embarcados e telecom",
+        "Descricao":  "Unicamp (FEEC / IC - Campinas) — Instituição de Ciência e Tecnologia / pesquisa em Campinas (SP, região Sudeste), atuando em PD\u0026I, prototipagem e formação tecnológica com foco em pesquisa acadêmica de ponta em microeletrônica, sistemas embarcados e telecom.",
+        "Site":  "https://www.unicamp.br/"
+    },
+    {
+        "ID":  "BR-EMB-2443",
+        "Empresa":  "USP (Poli-USP / ICMC São Carlos / EESC)",
+        "Razao":  "UNIVERSIDADE DE SAO PAULO",
+        "CNPJ":  "63.025.530/0001-04",
+        "Segmento":  "Pesquisa em engenharia eletrônica, sistemas embarcados, LSI e robótica",
+        "Descricao":  "USP (Poli-USP / ICMC São Carlos / EESC) — Instituição de Ciência e Tecnologia / pesquisa em São Paulo (SP, região Sudeste), atuando em PD\u0026I, prototipagem e formação tecnológica com foco em pesquisa em engenharia eletrônica, sistemas embarcados, lsi e robótica.",
+        "Site":  "https://www.usp.br/"
+    },
+    {
+        "ID":  "BR-EMB-2444",
+        "Empresa":  "Opto Eletrônica / Opto Space \u0026 Defense (São Carlos)",
+        "Razao":  "OPTO ELETRONICA S.A. - EM RECUPERACAO JUDICIAL",
+        "CNPJ":  "54.253.661/0001-58",
+        "Segmento":  "Sistemas optrônicos embarcados, câmeras espaciais e equipamentos médicos a laser",
+        "Descricao":  "Opto Eletrônica / Opto Space \u0026 Defense (São Carlos) — Unidade matriz/base principal em São Carlos (SP, região Sudeste), atuando no desenvolvimento e/ou fabricação de soluções em sistemas optrônicos embarcados, câmeras espaciais e equipamentos médicos a laser.",
+        "Site":  "https://www.opto.com.br"
+    },
+    {
+        "ID":  "BR-EMB-2445",
+        "Empresa":  "Baldan / Marchesan Tatu (Matão)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Implementos agrícolas com controle eletrônico e monitoramento",
+        "Descricao":  "Baldan / Marchesan Tatu (Matão) — Operação consolidada no polo de Matão / Araraquara (SP, região Sudeste, raio ≤ 50 km), dedicada a soluções e engenharia em implementos agrícolas com controle eletrônico e monitoramento.",
+        "Site":  "https://baldan.com.br/"
+    },
+    {
+        "ID":  "BR-EMB-2446",
+        "Empresa":  "General Motors / Volkswagen / Ford / Toyota / Honda (Eng. SP)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Centros de desenvolvimento veicular, arquitetura eletrônica e validação",
+        "Descricao":  "General Motors / Volkswagen / Ford / Toyota / Honda (Eng. SP) — Unidade operacional em São Caetano do Sul / Indaiatuba (SP, região Sudeste), atuando em aplicações, engenharia ou suporte técnico ligados a centros de desenvolvimento veicular, arquitetura eletrônica e validação.",
+        "Site":  "https://www.gm.com/"
+    },
+    {
+        "ID":  "BR-EMB-2447",
+        "Empresa":  "Harman do Brasil (Unidade Indaiatuba)",
+        "Razao":  "",
+        "CNPJ":  "07.703.111/0001-03",
+        "Segmento":  "Sistemas de infotainment automotivo e áudio conectado",
+        "Descricao":  "Harman do Brasil (Unidade Indaiatuba) — Operação consolidada no polo de Indaiatuba / Campinas (SP, região Sudeste, raio ≤ 50 km), dedicada a soluções e engenharia em sistemas de infotainment automotivo e áudio conectado.",
+        "Site":  "https://www.harman.com/"
+    },
+    {
+        "ID":  "BR-EMB-2448",
+        "Empresa":  "Visteon Amazonas / Sistemas Automotivos (Operações SP)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Cockpits digitais e displays automotivos",
+        "Descricao":  "Visteon Amazonas / Sistemas Automotivos (Operações SP) — Unidade operacional em São Paulo (SP, região Sudeste), atuando em aplicações, engenharia ou suporte técnico ligados a cockpits digitais e displays automotivos.",
+        "Site":  "https://www.visteon.com/"
+    },
+    {
+        "ID":  "BR-EMB-2449",
+        "Empresa":  "WEG / Treetech Sistemas Digitais (Atibaia)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "IEDs para monitoramento online de transformadores de potência e subestações",
+        "Descricao":  "WEG / Treetech Sistemas Digitais (Atibaia) — Operação consolidada no polo de Atibaia / Campinas (SP, região Sudeste, raio ≤ 50 km), dedicada a soluções e engenharia em ieds para monitoramento online de transformadores de potência e subestações.",
+        "Site":  "https://www.weg.net/"
+    },
+    {
+        "ID":  "BR-EMB-2451",
+        "Empresa":  "Arteche EDC (Curitiba / Unidade SP)",
+        "Razao":  "ARTECHE EDC EQUIPAMENTOS E SISTEMAS S/A",
+        "CNPJ":  "02.782.918/0001-65",
+        "Segmento":  "Transformadores de medição e relés auxiliares | Transformadores de instrumentação, relés auxiliares e automação de subestações",
+        "Descricao":  "Arteche EDC (Curitiba / Unidade SP) — Unidade operacional em São Paulo (SP, região Sudeste), atuando em aplicações, engenharia ou suporte técnico ligados a transformadores de medição e relés auxiliares. // Arteche EDC Equipamentos e Sistemas (Curitiba / Operações SP) — Unidade operacional em São Paulo (SP, região Sudeste), atuando em aplicações, engenharia ou suporte técnico ligados a transformadores de instrumentação, relés auxiliares e automação de subestações.",
+        "Site":  "https://www.arteche.com"
+    },
+    {
+        "ID":  "BR-EMB-2452",
+        "Empresa":  "ABB / Hitachi Energy (Guarulhos / Sorocaba)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Automação de energia, inversores e robótica industrial",
+        "Descricao":  "ABB / Hitachi Energy (Guarulhos / Sorocaba) — Operação consolidada no polo de Guarulhos / São Paulo (SP, região Sudeste, raio ≤ 50 km), dedicada a soluções e engenharia em automação de energia, inversores e robótica industrial.",
+        "Site":  "https://new.abb.com/br"
+    },
+    {
+        "ID":  "BR-EMB-2453",
+        "Empresa":  "Emerson Process Management (Sorocaba)",
+        "Razao":  "EMERSON PROCESS MANAGEMENT LTDA.",
+        "CNPJ":  "43.213.776/0001-00",
+        "Segmento":  "Válvulas de controle Fisher, transmissores Rosemount e sistemas DeltaV | Indústria eletrônica / equipamentos e automação",
+        "Descricao":  "Emerson Process Management (Sorocaba) — Unidade matriz/base principal em Sorocaba (SP, região Sudeste), atuando no desenvolvimento e/ou fabricação de soluções em válvulas de controle fisher, transmissores rosemount e sistemas deltav. // Evidência: Indício setorial | Etapa: V4 - expansão Sul/Sudeste",
+        "Site":  "https://www.emerson.com/pt/corporate"
+    },
+    {
+        "ID":  "BR-EMB-2454",
+        "Empresa":  "SICK Soluções em Sensores (São Paulo)",
+        "Razao":  "SICK SOLUCAO EM SENSORES LTDA.",
+        "CNPJ":  "00.769.222/0001-73",
+        "Segmento":  "Scanners a laser de segurança, visão 3D e sensores fotoelétricos",
+        "Descricao":  "SICK Soluções em Sensores (São Paulo) — Unidade matriz/base principal em São Paulo (SP, região Sudeste), atuando no desenvolvimento e/ou fabricação de soluções em scanners a laser de segurança, visão 3d e sensores fotoelétricos.",
+        "Site":  "https://www.sick.com/br/pt"
+    },
+    {
+        "ID":  "BR-EMB-2455",
+        "Empresa":  "Wago Eletroeletrônica (Jundiaí)",
+        "Razao":  "WAGO ELETROELETRONICOS LTDA.",
+        "CNPJ":  "07.384.827/0001-95",
+        "Segmento":  "Sistemas I/O remotos, controladores PFC200 e conectores | Controladores programáveis, I/O remoto modular e automação predial/industrial",
+        "Descricao":  "Wago Eletroeletrônica (Jundiaí) — Operação consolidada no polo de Jundiaí / Campinas (SP, região Sudeste, raio ≤ 50 km), dedicada a soluções e engenharia em sistemas i/o remotos, controladores pfc200 e conectores. // Wago Eletroeletrônica Brasil (Jundiaí / Campinas) — Operação consolidada no polo de Jundiaí / Campinas (SP, região Sudeste, raio ≤ 50 km), dedicada a soluções e engenharia em controladores programáveis, i/o remoto modular e automação predial/industrial.",
+        "Site":  "https://www.wago.com/br/"
+    },
+    {
+        "ID":  "BR-EMB-2456",
+        "Empresa":  "Beckhoff Automação Industrial (Santo André)",
+        "Razao":  "BECKHOFF AUTOMACAO INDUSTRIAL LTDA.",
+        "CNPJ":  "08.219.189/0001-10",
+        "Segmento":  "PCs industriais embarcado, terminais EtherCAT e servoacionamentos",
+        "Descricao":  "Beckhoff Automação Industrial (Santo André) — Operação consolidada no polo de Santo André / São Paulo (SP, região Sudeste, raio ≤ 50 km), dedicada a soluções e engenharia em pcs industriais embarcado, terminais ethercat e servoacionamentos.",
+        "Site":  "https://www.beckhoff.com/pt-br/"
+    },
+    {
+        "ID":  "BR-EMB-2457",
+        "Empresa":  "Cognex Brasil (São Paulo)",
+        "Razao":  "COGNEX REPRESENTACAO COMERCIAL E PARTICIPACOES LTDA.",
+        "CNPJ":  "14.292.108/0001-00",
+        "Segmento":  "Câmeras inteligentes de visão industrial e leitores de códigos",
+        "Descricao":  "Cognex Brasil (São Paulo) — Unidade matriz/base principal em São Paulo (SP, região Sudeste), atuando no desenvolvimento e/ou fabricação de soluções em câmeras inteligentes de visão industrial e leitores de códigos.",
+        "Site":  "https://investor.cognex.com/news/news-details/2026/Cognex-Launches-In-Sight-Vision-Controller-Powered-by-NVIDIA/default.aspx"
+    },
+    {
+        "ID":  "BR-EMB-2458",
+        "Empresa":  "Moxa / Westcon / Hirschmann (Operações SP)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Switches industriais gerenciáveis e conversores serial-Ethernet",
+        "Descricao":  "Moxa / Westcon / Hirschmann (Operações SP) — Unidade matriz/base principal em São Paulo (SP, região Sudeste), atuando no desenvolvimento e/ou fabricação de soluções em switches industriais gerenciáveis e conversores serial-ethernet.",
+        "Site":  "https://www.moxa.com/en/contact-us"
+    },
+    {
+        "ID":  "BR-EMB-2459",
+        "Empresa":  "Autotrac / Omnilink / Sascar (Operações SP)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Hardware de telemetria e rastreamento satelital/celular",
+        "Descricao":  "Autotrac / Omnilink / Sascar (Operações SP) — Operação consolidada no polo de Barueri / São Paulo (SP, região Sudeste, raio ≤ 50 km), dedicada a soluções e engenharia em hardware de telemetria e rastreamento satelital/celular.",
+        "Site":  "https://www.autotrac.com.br/"
+    },
+    {
+        "ID":  "BR-EMB-2460",
+        "Empresa":  "Banda Audioparts (Guarulhos)",
+        "Razao":  "BANDA AUDIOPARTS INDUSTRIA E COMERCIO LTDA.",
+        "CNPJ":  "56.738.396/0001-23",
+        "Segmento":  "Amplificadores digitais de alta potência",
+        "Descricao":  "Banda Audioparts (Guarulhos) — Operação consolidada no polo de Guarulhos / São Paulo (SP, região Sudeste, raio ≤ 50 km), dedicada a soluções e engenharia em amplificadores digitais de alta potência.",
+        "Site":  "https://bandaaudioparts.com/"
+    },
+    {
+        "ID":  "BR-EMB-2461",
+        "Empresa":  "Cia. Nitro Química / Oxiteno / Rhodia (Automação SP)",
+        "Razao":  "",
+        "CNPJ":  "",
+        "Segmento":  "Instrumentação química e controle de processos",
+        "Descricao":  "Cia. Nitro Química / Oxiteno / Rhodia (Automação SP) — Operação consolidada no polo de Paulínia / Campinas (SP, região Sudeste, raio ≤ 50 km), dedicada a soluções e engenharia em instrumentação química e controle de processos.",
+        "Site":  "https://www.solvay.com/"
+    },
+    {
+        "ID":  "BR-EMB-2462",
+        "Empresa":  "Replan / Petrobras (Refinaria de Paulínia)",
+        "Razao":  "PETROLEO BRASILEIRO S.A. - PETROBRAS",
+        "CNPJ":  "33.000.167/0643-47",
+        "Segmento":  "Instrumentação petroquímica, analisadores e sistemas ESD",
+        "Descricao":  "Replan / Petrobras (Refinaria de Paulínia) — Operação consolidada no polo de Paulínia / Campinas (SP, região Sudeste, raio ≤ 50 km), dedicada a soluções e engenharia em instrumentação petroquímica, analisadores e sistemas esd.",
+        "Site":  "https://www.petrobras.com.br"
+    },
+    {
+        "ID":  "BR-EMB-2463",
+        "Empresa":  "Revap / Petrobras (Refinaria Henrique Lage - SJC)",
+        "Razao":  "PETROLEO BRASILEIRO S.A. - PETROBRAS",
+        "CNPJ":  "33.000.167/0822-48",
+        "Segmento":  "Instrumentação e controle distribuído de refino",
+        "Descricao":  "Revap / Petrobras (Refinaria Henrique Lage - SJC) — Unidade operacional em São José dos Campos (SP, região Sudeste), atuando em aplicações, engenharia ou suporte técnico ligados a instrumentação e controle distribuído de refino.",
+        "Site":  "https://www.petrobras.com.br"
+    },
+    {
+        "ID":  "BR-EMB-2464",
+        "Empresa":  "Rpbc / Petrobras (Refinaria Presidente Bernardes - Cubatão)",
+        "Razao":  "PETROLEO BRASILEIRO S.A. - PETROBRAS",
+        "CNPJ":  "33.000.167/0147-57",
+        "Segmento":  "Automação industrial e segurança de processos",
+        "Descricao":  "Rpbc / Petrobras (Refinaria Presidente Bernardes - Cubatão) — Operação consolidada no polo de Cubatão / Santos (SP, região Sudeste, raio ≤ 50 km), dedicada a soluções e engenharia em automação industrial e segurança de processos.",
+        "Site":  "https://www.petrobras.com.br"
+    }
+]

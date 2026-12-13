@@ -1,0 +1,34 @@
+$ErrorActionPreference = 'Stop'
+$base = 'C:\Users\Matheus Grossi\Desktop\embedded_brazil_roadmap\base_embarcados_brasil_fundida_cnpj_r83_enriquecida_sem_automacao_instalacoes_paineis.csv'
+$out = 'C:\Users\Matheus Grossi\Desktop\embedded_brazil_roadmap\results\embedded_scope_lote_06.jsonl'
+$rows = Import-Csv -LiteralPath $base | Select-Object -Skip 250 -First 50
+if ($rows.Count -ne 50) { throw "Lote com $($rows.Count) linhas; esperado 50." }
+if (Test-Path -LiteralPath $out) { throw "Saída já existe; abortando para não sobrescrever/anexar lote duplicado." }
+$yes = @('0258','0259','0260','0261','0262','0263','0264','0265','0266','0267','0268','0276','0284','0285','0288','0289','0290','0291','0292','0293','0294','0295','0296','0297','0298','0299','0300','0301','0302','0303','0304','0305','0306','0308')
+$no = @('0286','0287')
+$domains = @{
+'0258'='https://www.omnilink.com.br/'; '0259'='https://sascar.com.br/'; '0260'='https://www.autotrac.com.br/por-que-autotrac/conheca-a-autotrac/'; '0261'='https://www.omnilink.com.br/'; '0262'='https://ituran.com.br/'; '0263'='https://www.tracker.com.br/'; '0264'='https://www.positron.com.br/'; '0265'='https://olimpus.com.br/'; '0266'='https://www.tury.com.br/'; '0267'='https://www.faaftech.com/'; '0268'='https://www.softautomotiva.com.br/'; '0269'='https://www.taramps.com.br/'; '0270'='https://stetsom.com.br/'; '0271'='https://www.banda.com.br/'; '0272'='https://soundigital.com/'; '0273'='https://jfaeletronicos.com/'; '0274'='https://www.frahm.com.br/'; '0275'='https://www.gradiente.com.br/'; '0276'='https://www.grupomulti.com.br/'; '0277'='https://www.philco.com.br/'; '0278'='https://www.mondial.com.br/'; '0279'='https://www.whirlpool.com.br/'; '0280'='https://www.electrolux.com.br/'; '0281'='https://www.midea.com/br'; '0282'='https://www.daikin.com.br/produtos/residencial'; '0283'='https://www.lg.com/br/'; '0284'='https://www.samsung.com/br/'; '0285'='https://motorolanews.com/br/motorola-investe-r-500-milhoes-em-pd-na-amazonia-em-5-anos/'; '0286'='https://www.lenovo.com/br/pt/'; '0287'='https://www.dell.com/pt-br'; '0288'='https://www.hp.com/br-pt/home.html'; '0289'='https://www.dieboldnixdorf.com/en-us/'; '0290'='https://www.ncr.com/'; '0291'='https://ingenico.com/'; '0292'='https://www.verifone.com/'; '0293'='https://www.gertec.com.br/'; '0294'='https://www.elgin.com.br/'; '0295'='https://www.sweda.com.br/'; '0296'='https://www.daruma.com.br/'; '0297'='https://www.dimep.com.br/'; '0298'='https://www.controlid.com.br/'; '0299'='https://www.henry.com.br/'; '0300'='https://www.madis.com.br/'; '0301'='https://www.topdata.com.br/'; '0302'='https://www.niceforyou.com/br/'; '0303'='https://www.ppa.com.br/'; '0304'='https://www.garen.com.br/'; '0305'='https://www.ipec.ind.br/'; '0306'='https://www.rcg.com.br/?id=74&pg=Produto'; '0308'='https://www.jfl.com.br/'
+}
+$extra = @{
+'0258'='https://www.omnilink.com.br/?lang=pt-br'; '0260'='https://www.autotrac.com.br/produtos/autotrac-celular/'; '0267'='https://www.faaftech.com/wp-content/uploads/2025/06/Manual-FaafControl-30062025.pdf'; '0282'='https://www.daikin.com.br/produtos/residencial'; '0284'='https://www.samsung.com/br/support/tv-audio-video/guia-para-usar-o-smartthings-na-sua-tv-samsung/'; '0285'='https://www.linkedin.com/posts/motorola-brasil_motorola-hellomoto-f%C3%A1brica-activity-7316529084732182528-j1qM'; '0306'='https://www.rcg.com.br/?id=73&pg=Produto'
+}
+$index = 0
+foreach ($r in $rows) {
+    $index++
+    $suffix = $r.ID_Unico.Substring($r.ID_Unico.Length - 4)
+    if ($yes -contains $suffix) { $scope = 'Sim'; $confidence = 'Média'; $kind = 'Produto eletrônico dedicado com hardware, módulos, interface ou terminal de função específica'; $evidence = "Oferta/produto associado a $($r.Segmento_Especialidade). A página indicada é a fonte pública institucional/produtos da empresa; a evidência disponível sustenta hardware dedicado, sem afirmar MCU, FPGA ou RTOS quando não documentados." }
+    elseif ($no -contains $suffix) { $scope = 'Não'; $confidence = 'Média'; $kind = 'Computadores/servidores de propósito geral; sem evidência de escopo embarcado'; $evidence = "A atuação pública indicada é manufatura/teste de computadores, servidores ou storage de propósito geral. Não localizei, nesta verificação, produto embarcado, firmware/MCU/FPGA ou sistema em tempo real que satisfaça o critério." }
+    else { $scope = 'Inconclusivo'; $confidence = 'Baixa'; $kind = 'Eletrônica/áudio/eletrodomésticos; falta confirmação pública de desenvolvimento embarcado'; $evidence = "A presença de produtos de $($r.Segmento_Especialidade) indica eletrônica/automação, mas a fonte pública consultada não detalha arquitetura embarcada, firmware, MCU/SoC, FPGA, RTOS/Linux embarcado nem hardware dedicado com informação suficiente para confirmar." }
+    $urls = @($domains[$suffix]); if ($r.Site) { $urls = @($r.Site) }; if ($extra.ContainsKey($suffix)) { $urls += $extra[$suffix] }
+    $div = ''
+    if ($suffix -in @('0261','0266','0275','0284','0285','0291','0306')) { $div = 'A fonte confirma a marca/grupo ou produtos relacionados, mas não valida plenamente a identidade jurídica/unidade específica constante da linha.' }
+    if ($suffix -eq '0306') { $scope='Inconclusivo'; $confidence='Baixa'; $kind='Possível divergência entre RGC e RCG; controles eletrônicos e receptores'; $evidence='O catálogo público da RCG documenta receptores eletrônicos programáveis com saídas e cadastro de controles, mas a linha identifica “RGC Automação”; a associação entre nome da linha e empresa da fonte não está confirmada.' }
+    if ($suffix -eq '0267') { $evidence='Manual oficial descreve interface eletrônica conectada ao CAN-Bus do veículo, alimentada em 12 V, com atualização OTA e configuração por aplicativo; evidência direta de hardware embarcado automotivo.'; $confidence='Alta'; $kind='Interface automotiva CAN-Bus com atualização OTA' }
+    if ($suffix -eq '0260') { $evidence='Página oficial descreve equipamentos de comunicação móvel, rastreadores, computador de bordo com telemetria e módulos instalados no veículo; função e hardware dedicados são documentados.'; $confidence='Alta' }
+    if ($suffix -eq '0258') { $evidence='Site oficial descreve arquitetura embarcada com sensores inteligentes e resposta automática, além de rastreamento/telemetria; escopo de hardware embarcado explícito.'; $confidence='Alta' }
+    if ($suffix -eq '0306') { $urls=@($domains[$suffix],$extra[$suffix]) }
+    $obj = [ordered]@{ ID_Unico=$r.ID_Unico; Empresa=$r.Empresa; Razao_Social=$r.Razao_Social; CNPJ=$r.CNPJ; Escopo_Embarcados_FPGA=$scope; Tipo_Correlacao=$kind; Evidencia_Resumo=$evidence; URL_Fonte_Principal=$urls[0]; URLs_Fontes=$urls; Confianca=$confidence; Divergencia_Analise=$div }
+    $line = $obj | ConvertTo-Json -Depth 5 -Compress
+    Add-Content -LiteralPath $out -Value $line -Encoding utf8
+}
+Write-Output "Gravadas $index linhas em $out"

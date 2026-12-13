@@ -1,0 +1,14 @@
+# Atalho (junction) para dependências do runtime local — não versionar
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Cache de downloads do pipeline de geodados (IBGE)
+tools/.cache/
+
+# Sistema
+.DS_Store
+Thumbs.db
