@@ -22,3 +22,4 @@ Cada etapa do desenvolvimento do site tem um README próprio, com objetivo, deci
 | 16 | [População mínima de 300 mil](16-populacao-minima-300-mil.md) | concluída |
 | 17 | [Nenhuma região dentro de outra](17-regiao-dentro-de-regiao.md) | concluída |
 | 18 | [Somas de empresas e cache dos dados](18-somas-de-empresas-e-cache.md) | concluída |
+| 19 | [Atualização da base (3.226 registros)](19-atualizacao-da-base-3226.md) | concluída |
