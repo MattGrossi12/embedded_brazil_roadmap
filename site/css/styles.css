@@ -10,6 +10,10 @@
   --on-bg: #eceef3;         /* texto direto sobre o fundo */
   --on-bg-muted: #b4b9c5;
   --on-bg-line: #474a52;
+  --surface: #3a3d43;       /* caixas escuras: painel, topo, busca (mais claro que o fundo) */
+  --surface-sunken: #2f3237;
+  --surface-hover: #464a51;
+  --surface-line: #4f535b;
   --card: #ffffff;
   --line: #dde3ee;
   --accent: #ff7a3d;
@@ -1051,6 +1055,124 @@ svg[data-level='country'] .signature {
   height: 34px;
   padding: 0 10px;
   font-size: 0.88rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Superfícies escuras: painel lateral, barra do topo e caixas da busca */
+/* ------------------------------------------------------------------ */
+/* Redefine as variáveis de texto/borda dentro dessas caixas; o mapa e o
+   diálogo da empresa continuam brancos. */
+.side-panel,
+.topbar,
+.filters,
+.result-card,
+.search-section .btn-outline {
+  --ink: #eceef3;
+  --ink-2: #d5d9e2;
+  --muted: #a9afbb;
+  --line: var(--surface-line);
+  --card: var(--surface);
+  --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+  color: var(--ink);
+}
+
+.topbar {
+  background: rgba(58, 61, 67, 0.94);
+}
+
+/* o logo (mesmo arquivo do favicon) é azul-escuro: ganha um selo claro */
+.brand img {
+  padding: 2px;
+  border-radius: 8px;
+  background: #eceef3;
+}
+
+.mainnav a:hover {
+  background: var(--surface-hover);
+}
+
+.lang-tab {
+  background: var(--surface-sunken);
+  box-shadow: none;
+}
+
+.lang-tab button[aria-pressed='true'] {
+  background: var(--surface-hover);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.side-panel .nav-item:hover,
+.side-panel .company-item:hover {
+  background: var(--surface-hover);
+}
+
+.side-panel .panel-kicker a {
+  border-bottom-color: rgba(236, 238, 243, 0.35);
+}
+
+.side-panel .uf-tag {
+  background: var(--surface-hover);
+}
+
+.side-panel .count {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.side-panel .count.zero {
+  background: var(--surface-hover);
+  color: var(--muted);
+}
+
+.side-panel .region-dot {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px rgba(236, 238, 243, 0.45);
+}
+
+.side-panel .unit-icon-city {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--ink);
+}
+
+.side-panel .unit-icon-group {
+  background: transparent;
+}
+
+.filters .field input,
+.filters .field select {
+  border-color: var(--surface-line);
+  background: var(--surface-sunken);
+  color: var(--ink);
+  color-scheme: dark;
+}
+
+.filters .field input::placeholder {
+  color: var(--muted);
+}
+
+.filters .btn-ghost:hover {
+  background: var(--surface-hover);
+}
+
+.result-card:hover {
+  border-color: #5d626c;
+}
+
+.result-card .chip-area {
+  background: var(--surface-hover);
+}
+
+.result-card .chip-fpga {
+  background: rgba(255, 122, 61, 0.18);
+  color: #ffb08a;
+}
+
+.search-section .btn-outline {
+  background: var(--surface);
+  border-color: var(--surface-line);
+}
+
+.search-section .btn-outline:hover {
+  background: var(--surface-hover);
 }
 
 /* ------------------------------------------------------------------ */

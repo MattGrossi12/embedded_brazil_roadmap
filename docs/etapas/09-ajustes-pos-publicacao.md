@@ -41,6 +41,22 @@ O texto que fica direto sobre o fundo ganhou cores claras próprias (`--on-bg`, 
 
 O "Sistemas embarcados · FPGA · Hardware" usa o laranja de destaque (`--accent`), que tem contraste melhor no escuro.
 
+## Caixas em cinza escuro
+
+O painel lateral do mapa passou de branco para um cinza escuro mais claro que o fundo (`--surface: #3a3d43`). A mesma cor foi aplicada à barra do topo e às caixas interativas da busca: filtros, cartões de resultado e botão "Mostrar mais".
+
+Dentro dessas caixas, as variáveis de texto e borda (`--ink`, `--ink-2`, `--muted`, `--line`, `--card`) são redefinidas para tons claros. Também ganharam versão escura:
+
+- campos e listas de seleção (`--surface-sunken`, com `color-scheme: dark`);
+- hover (`--surface-hover`);
+- chips;
+- contadores e marcadores do painel;
+- aba de idiomas.
+
+O mapa e a ficha da empresa (diálogo) continuam brancos.
+
+O logo da barra do topo é o mesmo arquivo do favicon, em azul-escuro. Por isso ganhou um selo claro, só no topo, para continuar legível.
+
 ## "Sobre o projeto" acima do mapa
 
 A seção saiu do fim da página e passou a ficar entre a abertura e o mapa, centralizada como a abertura. O menu do topo seguiu a nova ordem: Sobre · Mapa · Buscar empresas. A linha de fontes ("Fontes: malhas territoriais e Censo 2022 do IBGE…") foi removida da seção, nos três idiomas.
