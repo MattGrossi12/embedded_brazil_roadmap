@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embedded Brazil Roadmap</title>
+  <meta name="description" content="Mapa interativo das empresas e centros de pesquisa de sistemas embarcados, firmware, hardware e FPGA no Brasil.">
+  <meta name="theme-color" content="#1d2b53">
+  <meta name="author" content="Matheus Grossi">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#mapa" data-i18n="nav.map">Mapa</a>
+
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Embedded Brazil Roadmap">
+      <img src="assets/favicon.svg" alt="" width="28" height="28">
+      <span>Embedded Brazil Roadmap</span>
+    </a>
+    <nav class="mainnav" aria-label="Menu">
+      <a href="#mapa" data-scroll="mapa" data-i18n="nav.map">Mapa</a>
+      <a href="#busca" data-scroll="busca" data-i18n="nav.search">Buscar empresas</a>
+      <a href="#sobre" data-scroll="sobre" data-i18n="nav.about">Sobre</a>
+    </nav>
+    <div class="lang-tab" role="group" data-i18n-attr="aria-label:lang.group" aria-label="Idioma">
+      <button type="button" data-lang="pt" data-i18n-attr="aria-label:lang.pt;title:lang.pt" aria-label="Português (Brasil)">
+        <img src="assets/flags/br.svg" alt="" width="26" height="18"><span>PT</span>
+      </button>
+      <button type="button" data-lang="en" data-i18n-attr="aria-label:lang.en;title:lang.en" aria-label="English">
+        <img src="assets/flags/us.svg" alt="" width="26" height="18"><span>EN</span>
+      </button>
+      <button type="button" data-lang="es" data-i18n-attr="aria-label:lang.es;title:lang.es" aria-label="Español">
+        <img src="assets/flags/mx.svg" alt="" width="26" height="18"><span>ES</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker" data-i18n="hero.kicker">Sistemas embarcados · FPGA · Hardware</p>
+      <h1 class="script-title">Embedded Brazil Roadmap</h1>
+      <p class="lead" data-i18n="hero.lead"></p>
+      <p id="draft-banner" class="draft-banner" role="note" hidden data-i18n="draft.banner"></p>
+    </section>
+
+    <section id="mapa" class="map-section" aria-labelledby="map-heading">
+      <h2 id="map-heading" class="visually-hidden" data-i18n="nav.map">Mapa</h2>
+      <div class="map-card">
+        <div class="map-inner">
+          <div class="map-toolbar">
+            <button id="map-back" type="button" class="btn btn-ghost" hidden>
+              <span aria-hidden="true">←</span> <span data-i18n="map.back">Voltar</span>
+            </button>
+            <nav data-i18n-attr="aria-label:crumb.aria" aria-label="Navegação do mapa">
+              <ol id="breadcrumb" class="breadcrumb"></ol>
+            </nav>
+          </div>
+          <div class="map-stage">
+            <div class="circuit-bg" aria-hidden="true"></div>
+            <svg id="map" role="group" preserveAspectRatio="xMidYMid meet"></svg>
+            <div id="map-tooltip" class="map-tooltip" role="tooltip" hidden></div>
+            <aside id="legend" class="legend"></aside>
+            <p id="map-status" class="map-status" data-i18n="map.loading">Carregando mapa…</p>
+          </div>
+          <p id="map-hint" class="map-hint" aria-live="polite"></p>
+        </div>
+      </div>
+      <aside id="panel" class="side-panel" aria-live="polite"></aside>
+    </section>
+
+    <section id="busca" class="search-section" aria-labelledby="search-heading">
+      <h2 id="search-heading" data-i18n="search.title">Buscar empresas</h2>
+      <p class="muted" data-i18n="search.text"></p>
+      <form class="filters" role="search">
+        <label class="field field-grow">
+          <span data-i18n="search.name">Nome da empresa</span>
+          <input name="q" type="search" autocomplete="off" data-i18n-attr="placeholder:search.name.ph">
+        </label>
+        <label class="field">
+          <span data-i18n="search.state">Estado</span>
+          <select name="uf"></select>
+        </label>
+        <label class="field">
+          <span data-i18n="search.area">Área de atuação</span>
+          <select name="area"></select>
+        </label>
+        <button type="reset" class="btn btn-ghost" data-i18n="search.clear">Limpar filtros</button>
+      </form>
+      <p class="result-count" data-role="count" aria-live="polite"></p>
+      <ul class="results-grid" data-role="results"></ul>
+      <button type="button" class="btn btn-outline more" data-role="more" hidden data-i18n="search.more">Mostrar mais</button>
+    </section>
+
+    <section id="sobre" class="about" aria-labelledby="about-heading">
+      <h2 id="about-heading" data-i18n="about.title">Sobre o projeto</h2>
+      <p data-i18n="about.p1"></p>
+      <p data-i18n="about.p2"></p>
+      <p class="muted small" data-i18n="about.sources"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><span data-i18n="footer.madeBy">Feito por</span> <strong>Matheus Grossi</strong> · <span id="year"></span></p>
+    <p><a href="https://github.com/MattGrossi12/embedded_brazil_roadmap" target="_blank" rel="noopener noreferrer" data-i18n="footer.repo">Código no GitHub</a></p>
+  </footer>
+
+  <dialog id="company-dialog" class="company-dialog"></dialog>
+</body>
+</html>
