@@ -25,6 +25,7 @@ const DICT = {
     'map.hint.region': 'Clique em um estado para ver suas cidades',
     'map.hint.state': 'Clique em uma cidade ou região para listar as empresas',
     'map.hint.unit': 'Clique no nome de uma empresa para ver os detalhes',
+    'map.hint.back': 'Botão direito do mouse: voltar um nível',
     'map.loading': 'Carregando mapa…',
     'map.error': 'Não foi possível carregar o mapa. Recarregue a página.',
     'crumb.brazil': 'Brasil',
@@ -84,6 +85,18 @@ const DICT = {
     'company.site': 'Site',
     'company.viewOnMap': 'Ver no mapa',
     'company.close': 'Fechar',
+    'company.classe': 'Classificação',
+    'company.noLocation': 'Localização não informada',
+    'panel.noUnit': 'Empresas sem cidade identificada',
+    'panel.noLocation': '{n} registros sem estado definido aparecem apenas na busca.',
+    'search.state.none': 'Sem localização definida',
+    'footer.updated': 'Base atualizada em {date} · {n} registros',
+    'class.comercial': 'Empresa que desenvolve soluções para comercializar',
+    'class.fabricante': 'Fabricante de produtos com soluções próprias',
+    'class.pesquisa_publica': 'Centro de pesquisa público',
+    'class.pesquisa_privada': 'Centro de pesquisa privado',
+    'class.pdi': 'Centro ligado a PD&I (sem fins lucrativos necessariamente)',
+    'class.candidata': 'Candidata / a classificar',
     'common.yes': 'Sim',
     'common.no': 'Não',
     'common.na': 'Não informado',
@@ -125,6 +138,7 @@ const DICT = {
     'map.hint.region': 'Click a state to see its cities',
     'map.hint.state': 'Click a city or region to list its companies',
     'map.hint.unit': 'Click a company name to see its details',
+    'map.hint.back': 'Right-click: go up one level',
     'map.loading': 'Loading map…',
     'map.error': 'The map could not be loaded. Please reload the page.',
     'crumb.brazil': 'Brazil',
@@ -184,6 +198,18 @@ const DICT = {
     'company.site': 'Website',
     'company.viewOnMap': 'Show on map',
     'company.close': 'Close',
+    'company.classe': 'Classification',
+    'company.noLocation': 'Location not provided',
+    'panel.noUnit': 'Companies with no identified city',
+    'panel.noLocation': '{n} records without a state are only available in the search.',
+    'search.state.none': 'No location',
+    'footer.updated': 'Database updated on {date} · {n} records',
+    'class.comercial': 'Company developing solutions to sell',
+    'class.fabricante': 'Manufacturer using its own solutions',
+    'class.pesquisa_publica': 'Public research center',
+    'class.pesquisa_privada': 'Private research center',
+    'class.pdi': 'R&D-linked center (not necessarily for profit)',
+    'class.candidata': 'Candidate / to be classified',
     'common.yes': 'Yes',
     'common.no': 'No',
     'common.na': 'Not available',
@@ -225,6 +251,7 @@ const DICT = {
     'map.hint.region': 'Haz clic en un estado para ver sus ciudades',
     'map.hint.state': 'Haz clic en una ciudad o región para listar las empresas',
     'map.hint.unit': 'Haz clic en el nombre de una empresa para ver los detalles',
+    'map.hint.back': 'Clic derecho: volver un nivel',
     'map.loading': 'Cargando mapa…',
     'map.error': 'No se pudo cargar el mapa. Recarga la página.',
     'crumb.brazil': 'Brasil',
@@ -284,6 +311,18 @@ const DICT = {
     'company.site': 'Sitio web',
     'company.viewOnMap': 'Ver en el mapa',
     'company.close': 'Cerrar',
+    'company.classe': 'Clasificación',
+    'company.noLocation': 'Ubicación no informada',
+    'panel.noUnit': 'Empresas sin ciudad identificada',
+    'panel.noLocation': '{n} registros sin estado definido solo aparecen en la búsqueda.',
+    'search.state.none': 'Sin ubicación definida',
+    'footer.updated': 'Base actualizada el {date} · {n} registros',
+    'class.comercial': 'Empresa que desarrolla soluciones para comercializar',
+    'class.fabricante': 'Fabricante de productos con soluciones propias',
+    'class.pesquisa_publica': 'Centro de investigación público',
+    'class.pesquisa_privada': 'Centro de investigación privado',
+    'class.pdi': 'Centro vinculado a I+D+i (no necesariamente con fines de lucro)',
+    'class.candidata': 'Candidata / por clasificar',
     'common.yes': 'Sí',
     'common.no': 'No',
     'common.na': 'No disponible',
@@ -318,6 +357,16 @@ export function getLang() {
 
 export function locale() {
   return LOCALES[current];
+}
+
+/** Existe tradução para a chave (em qualquer idioma)? */
+export function has(key) {
+  return key in DICT[current] || key in DICT.pt;
+}
+
+/** Traduz se houver chave; senão usa o texto de reserva (ex.: rótulo vindo do CSV). */
+export function tOr(key, fallback) {
+  return has(key) ? t(key) : fallback ?? key;
 }
 
 export function t(key, vars) {

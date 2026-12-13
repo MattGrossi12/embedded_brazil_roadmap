@@ -3,6 +3,7 @@
 // pipeline tools/build_geo.py; aqui só desenhamos e animamos o viewBox.
 
 import { t } from './i18n.js';
+import { generatePCB, seedFrom } from './pcb.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -56,6 +57,7 @@ export class BrazilMap {
    * @param {object} opts
    * @param {(kind:string,id:string)=>string} opts.describe  texto do tooltip
    * @param {(kind:string,id:string)=>void} opts.onActivate  clique/Enter em um elemento
+   * @param {()=>void} opts.onBack  clique direito: volta um nível
    * @param {(uf:string,unitId:string)=>number} opts.unitCount  nº de empresas por unidade
    * @param {HTMLElement} opts.tooltip
    */
@@ -79,10 +81,19 @@ export class BrazilMap {
     this.statesById = new Map(geo.states.map((s) => [s.uf, s]));
     this.regionsById = new Map(geo.regions.map((r) => [r.id, r]));
 
+    // Ordem das camadas (de baixo para cima). Trilhas de PCB, bordas,
+    // contornos e rótulos não recebem eventos: os cliques atravessam até os
+    // estados/unidades interativos.
+    const defs = svgEl('defs', {}, this.svg);
     const root = svgEl('g', { class: 'map-root' }, this.svg);
     this.gStates = svgEl('g', { class: 'layer-states' }, root);
+    this.gPcbCountry = svgEl('g', { class: 'layer-pcb pcb-country', 'aria-hidden': 'true' }, root);
     this.gUnits = svgEl('g', { class: 'layer-units' }, root);
-    this.gOutline = svgEl('g', { class: 'layer-outline' }, root);
+    this.gPcbDetail = svgEl('g', { class: 'layer-pcb pcb-detail hidden', 'aria-hidden': 'true' }, root);
+    this.gBorders = svgEl('g', { class: 'layer-borders', 'aria-hidden': 'true' }, root);
+    this.gUnitBorders = svgEl('g', { class: 'layer-borders', 'aria-hidden': 'true' }, root);
+    this.gOutline = svgEl('g', { class: 'layer-outline', 'aria-hidden': 'true' }, root);
+    this.hoverPath = svgEl('path', { class: 'hover-outline', 'aria-hidden': 'true' }, root);
     this.gRegions = svgEl('g', { class: 'layer-regions' }, root);
     this.gLabels = svgEl('g', { class: 'layer-labels', 'aria-hidden': 'true' }, this.svg);
     this.gSignature = svgEl('g', { class: 'layer-signature', 'aria-hidden': 'true' }, this.svg);
@@ -99,7 +110,15 @@ export class BrazilMap {
       }, this.gStates);
       p.style.setProperty('--fill', shade(REGION_COLORS[s.region], STATE_SHADES[i % STATE_SHADES.length]));
       this.statePaths.set(s.uf, p);
+      svgEl('path', { d: s.path, class: 'border' }, this.gBorders);
     }
+
+    // PCB do país inteiro, recortada pelo contorno do Brasil
+    const clipBR = svgEl('clipPath', { id: 'clip-pcb-brasil' }, defs);
+    for (const r of geo.regions) svgEl('path', { d: r.path }, clipBR);
+    this.clipDetail = svgEl('path', {}, svgEl('clipPath', { id: 'clip-pcb-detail' }, defs));
+    this.drawPCB(this.gPcbCountry, 'clip-pcb-brasil', generatePCB([0, 0, geo.width, geo.height], 6, 20261213));
+    this.detailKey = null;
 
     this.regionPaths = new Map();
     for (const r of geo.regions) {
@@ -127,8 +146,62 @@ export class BrazilMap {
     this.refreshText();
   }
 
+  /**
+   * Desenha uma placa em dois grupos recortados: trilhas e anéis das vias
+   * mesclados em "multiply" (viram um tom escuro da cor de cada região) e os
+   * furos das vias em claro, por cima.
+   */
+  drawPCB(layer, clipId, { traces, vias }) {
+    const clip = `url(#${clipId})`;
+    const ink = svgEl('g', { class: 'pcb-ink', 'clip-path': clip });
+    svgEl('path', { d: traces, class: 'pcb-traces' }, ink);
+    svgEl('path', { d: vias, class: 'pcb-via-ring' }, ink);
+    const holes = svgEl('g', { class: 'pcb-holes', 'clip-path': clip });
+    svgEl('path', { d: vias, class: 'pcb-via-hole' }, holes);
+    layer.replaceChildren(ink, holes);
+  }
+
+  /** PCB de detalhe da região/estado em foco (densidade ajustada ao zoom). */
+  updateDetailPCB(view) {
+    const deep = view.level === 'state' || view.level === 'unit';
+    const key = deep ? `s:${view.uf}` : view.level === 'region' ? `r:${view.region}` : null;
+    if (key === this.detailKey) return false;
+    this.detailKey = key;
+    this.gPcbDetail.classList.add('hidden');
+    if (!key) {
+      this.gPcbDetail.replaceChildren();
+      return false;
+    }
+    const shape = deep ? this.statesById.get(view.uf) : this.regionsById.get(view.region);
+    const [x, y, w, h] = shape.bbox;
+    this.clipDetail.setAttribute('d', shape.path);
+    const step = Math.max(w, h) / 160;
+    this.drawPCB(this.gPcbDetail, 'clip-pcb-detail', generatePCB([x, y, w, h], step, seedFrom(key)));
+    return true;
+  }
+
+  setHover(el) {
+    if (!el || el.dataset.kind === 'region') {
+      this.hoverPath.removeAttribute('d');
+      return;
+    }
+    this.hoverPath.setAttribute('d', el.getAttribute('d'));
+  }
+
   bindEvents() {
     const target = (e) => e.target.closest?.('[data-kind].interactive');
+
+    // Clique com o botão direito volta um nível (ignorado no toque longo).
+    let lastPointer = 'mouse';
+    this.svg.addEventListener('pointerdown', (e) => {
+      lastPointer = e.pointerType;
+    });
+    this.svg.addEventListener('contextmenu', (e) => {
+      if (lastPointer === 'touch' || this.view.level === 'country') return;
+      e.preventDefault();
+      this.opts.onBack();
+    });
+
     this.svg.addEventListener('click', (e) => {
       const el = target(e);
       if (el) this.opts.onActivate(el.dataset.kind, el.dataset.id);
@@ -142,17 +215,29 @@ export class BrazilMap {
     });
     this.svg.addEventListener('pointermove', (e) => {
       const el = target(e);
+      if (el !== this.hovered) {
+        this.hovered = el;
+        this.setHover(el);
+      }
       if (!el || e.pointerType === 'touch') return this.hideTooltip();
       this.showTooltip(el, e.clientX, e.clientY);
     });
-    this.svg.addEventListener('pointerleave', () => this.hideTooltip());
+    this.svg.addEventListener('pointerleave', () => {
+      this.hovered = null;
+      this.setHover(null);
+      this.hideTooltip();
+    });
     this.svg.addEventListener('focusin', (e) => {
       const el = target(e);
       if (!el) return;
+      this.setHover(el);
       const r = el.getBoundingClientRect();
       this.showTooltip(el, r.left + r.width / 2, r.top + r.height / 2);
     });
-    this.svg.addEventListener('focusout', () => this.hideTooltip());
+    this.svg.addEventListener('focusout', () => {
+      this.setHover(null);
+      this.hideTooltip();
+    });
 
     let resizeTimer = 0;
     this.resizeObserver = new ResizeObserver(() => {
@@ -223,12 +308,15 @@ export class BrazilMap {
     if (deep) {
       svgEl('path', { d: this.statesById.get(view.uf).path, class: 'state-outline' }, this.gOutline);
     }
-    if (view.level === 'unit' && this.unitPaths) {
-      const sel = this.unitPaths.get(view.unit);
+    if (this.unitPaths) {
+      const sel = view.level === 'unit' ? this.unitPaths.get(view.unit) : null;
       for (const p of this.unitPaths.values()) p.classList.toggle('selected', p === sel);
-      if (sel) this.gUnits.appendChild(sel); // traz para frente (contorno visível)
+      if (sel) svgEl('path', { d: sel.getAttribute('d'), class: 'unit-outline' }, this.gOutline);
     }
 
+    this.updateDetailPCB(view);
+    this.hovered = null;
+    this.setHover(null);
     this.hideTooltip();
     return this.zoomTo(this.targetBox(view, stateDoc));
   }
@@ -262,11 +350,13 @@ export class BrazilMap {
       p.style.setProperty('--fill', shade(base, UNIT_SHADES[u.ci % UNIT_SHADES.length]));
       this.setInteractive(p, true);
       this.unitPaths.set(u.id, p);
+      svgEl('path', { d: u.path, class: 'border border-unit' }, this.gUnitBorders);
     }
   }
 
   clearUnits() {
     this.gUnits.replaceChildren();
+    this.gUnitBorders.replaceChildren();
     this.unitsUF = null;
     this.unitDoc = null;
     this.unitPaths = null;
@@ -312,6 +402,7 @@ export class BrazilMap {
         } else {
           this.renderLabels();
           this.gLabels.classList.remove('hidden');
+          if (this.detailKey) this.gPcbDetail.classList.remove('hidden');
           resolve();
         }
       };

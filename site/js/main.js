@@ -1,6 +1,6 @@
 // Ponto de entrada do site.
 
-import { initLang, setLang, getLang, t, tn } from './i18n.js';
+import { initLang, setLang, getLang, t, tn, locale, fmtNumber } from './i18n.js';
 import { loadGeo, loadState, loadCompanies } from './data.js';
 import { BrazilMap, REGION_COLORS, unitName } from './map.js';
 import { renderPanel } from './panel.js';
@@ -8,6 +8,7 @@ import { setupSearch } from './search.js';
 import { setupCompanyDialog, openCompany } from './company.js';
 import { parseRoute, routeFor, isRouteHash, parentRoute } from './router.js';
 import { h } from './dom.js';
+import { setLabelSources } from './labels.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -34,11 +35,15 @@ async function main() {
   }
   $('#map-status').hidden = true;
   $('#draft-banner').hidden = !companies.sample;
+  setLabelSources(companies);
+  renderUpdated();
+  document.addEventListener('langchange', renderUpdated);
 
   map = new BrazilMap($('#map'), {
     tooltip: $('#map-tooltip'),
     describe,
     onActivate,
+    onBack: goBack,
     unitCount: (uf, id) => companies.byUnit.get(`${uf}/${id}`)?.length ?? 0,
   });
   map.setup(geo);
@@ -46,9 +51,7 @@ async function main() {
   setupCompanyDialog($('#company-dialog'), { onViewOnMap, unitLabel });
   setupSearch($('#busca'), { geo, companies, openCompany });
 
-  $('#map-back').addEventListener('click', () => {
-    location.hash = routeFor(parentRoute(view));
-  });
+  $('#map-back').addEventListener('click', goBack);
   window.addEventListener('hashchange', () => {
     if (isRouteHash(location.hash)) navigate();
   });
@@ -105,7 +108,9 @@ function renderChrome() {
       : h('a', { href: c.href }, c.label))));
 
   $('#map-back').hidden = view.level === 'country';
-  $('#map-hint').textContent = t(`map.hint.${view.level}`);
+  $('#map-hint').textContent = view.level === 'country'
+    ? t('map.hint.country')
+    : `${t(`map.hint.${view.level}`)} · ${t('map.hint.back')}`;
   renderLegend();
   renderPanel($('#panel'), { view, geo, stateDoc, companies, openCompany });
 }
@@ -150,6 +155,25 @@ function describe(kind, id) {
     return `${unitName(u)} — ${tn('count.companies', companies.byUnit.get(`${stateDoc.uf}/${id}`)?.length ?? 0)}`;
   }
   return '';
+}
+
+/** Rodapé: data de geração da base e total de registros. */
+function renderUpdated() {
+  const el = $('#data-updated');
+  const when = companies.generatedAt ? new Date(companies.generatedAt) : null;
+  if (!when || Number.isNaN(when.getTime())) {
+    el.hidden = true;
+    return;
+  }
+  el.textContent = t('footer.updated', {
+    date: when.toLocaleDateString(locale(), { day: '2-digit', month: 'long', year: 'numeric' }),
+    n: fmtNumber(companies.list.length),
+  });
+  el.hidden = false;
+}
+
+function goBack() {
+  if (view.level !== 'country') location.hash = routeFor(parentRoute(view));
 }
 
 function onActivate(kind, id) {
