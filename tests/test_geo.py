@@ -22,14 +22,15 @@ class GeoTests(unittest.TestCase):
             d = json.loads(p.read_text(encoding="utf-8"))
             cls.docs[d["uf"]] = d
 
-    def test_every_capital_is_its_own_city(self):
+    def test_every_capital_has_its_own_unit(self):
         self.assertEqual(set(self.docs), set(CAPITALS))
         for uf, name in CAPITALS.items():
             caps = [u for u in self.docs[uf]["units"] if u.get("capital")]
             self.assertEqual(len(caps), 1, uf)
             self.assertEqual(caps[0]["core"], name, uf)
-            self.assertEqual(caps[0]["type"], "city", uf)
-            self.assertEqual(len(caps[0]["munis"]), 1, uf)
+            # A capital é cidade própria ou núcleo de um agrupamento (quando
+            # recebe um pedaço solto de vizinho); nunca some dentro de outro.
+            self.assertIn(name, [n for _, n in caps[0]["munis"]], uf)
 
     def test_each_municipality_in_exactly_one_unit(self):
         seen = {}

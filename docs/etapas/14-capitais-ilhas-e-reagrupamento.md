@@ -10,6 +10,7 @@ Corrigir quatro problemas do mapa por estado e tornar o agrupamento mais raciona
 2. Porto Alegre não aparecia no mapa. A forma existia, mas o rótulo e a contagem de empresas não.
 3. Divisas entre cidades e agrupamentos sumiam em alguns trechos, como entre Curitiba e a Região de Colombo.
 4. Agrupamentos enormes com quase nenhuma empresa ficavam ao lado de vizinhos fortes. O exemplo era a Região de Apucarana: 50 municípios e 1 empresa, entre Maringá (6) e Londrina (11).
+5. Agrupamentos partidos: a Região de Canoas tinha um pedaço (Guaíba, Eldorado do Sul…) que nem encostava no resto dela, separado por Porto Alegre.
 
 ## 1. Baías recortadas (Florianópolis)
 
@@ -36,7 +37,8 @@ A malha municipal do IBGE atribui a água das baías aos municípios. Na qualida
 ## 2. Capitais sempre no mapa
 
 - `CAPITALS` no `build_geo.py` lista as 27 capitais pelo código IBGE. O script confere o nome de cada uma.
-- Toda capital é uma cidade própria, mesmo abaixo de 500 mil habitantes, e nunca é absorvida por um agrupamento. Passaram a aparecer como cidade Rio Branco, Macapá, Boa Vista, Vitória e Palmas.
+- Toda capital tem unidade própria, mesmo abaixo de 500 mil habitantes, e nunca é absorvida por um agrupamento. Passaram a aparecer Rio Branco, Macapá, Boa Vista, Vitória e Palmas.
+  - Uma capital pode ser o **núcleo** de um agrupamento quando recebe um pedaço solto de vizinho (ver seção 5): é o caso de Porto Alegre, São Paulo, São Luís e Macapá. Ela continua marcada como capital e o rótulo fica sobre a própria cidade.
   - Em AC, AP e RR, o restante do estado vira um agrupamento abaixo de 500 mil: não há outro grupo com quem fundir.
 - **Rótulos:** a unidade ganhou `"capital": true` no JSON. No `map.js`, capitais vêm primeiro na fila de rótulos e são sempre desenhadas, em negrito.
   - Antes, Porto Alegre perdia o espaço para a Região de Canoas, mais populosa, e Florianópolis para a Região de São José.
@@ -87,15 +89,44 @@ Em Paraná, o resultado é o pedido: a Região de Apucarana deixou de existir, d
 
 O reagrupamento depende do `database.csv` no momento em que o `build_geo.py` roda. O GitHub Actions só regenera o `companies.json`. Quando a base mudar bastante, rode `build_geo.py` e depois `build_companies.py` à mão.
 
+## 5. Agrupamentos contínuos
+
+A região imediata do IBGE de Porto Alegre cerca a capital. Quando Porto Alegre sai dela como cidade própria, o que sobra fica partido: o pedaço a oeste (Guaíba, Eldorado do Sul, Barra do Ribeiro…) continuava na Região de Canoas sem encostar nela. A bisseção de grupos grandes também partia alguns grupos.
+
+A função `fix_contiguity()` roda depois do reagrupamento por empresas:
+
+- cada agrupamento fica só com a parte contínua que contém o seu núcleo (municípios ligados por divisa);
+- um pedaço solto com pelo menos 500 mil habitantes vira um agrupamento próprio;
+- um pedaço menor vai para a **maior vizinha direta**, a que tem a cidade-núcleo mais populosa. Pode ser uma capital.
+  - Medir pela população do grupo inteiro mandaria o pedaço de Guaíba para a Região de Novo Hamburgo (57 municípios), e não para Porto Alegre.
+- pedaços sem vizinho (ilhas: Fernando de Noronha, Ilhabela) ficam com o seu agrupamento.
+
+| UF | Pedaço solto | Foi para |
+| --- | --- | --- |
+| RS | Guaíba, Eldorado do Sul, Barra do Ribeiro e mais 4 (da Região de Canoas) | Porto Alegre ("Região de Porto Alegre") |
+| RS | São José do Norte (da Região de Pelotas) | Região de Canoas |
+| SP | Valinhos e Vinhedo (da Região de Sumaré) | Campinas ("Região de Campinas") |
+| SP | 16 municípios de Aguaí a Caconde (da Região de Rio Claro) | Região de Limeira |
+| SP | Cotia, Embu das Artes e mais 6 (da Região de Diadema) | novo agrupamento: Região de Cotia |
+| SP | São Caetano do Sul e Mairiporã (da Região de Mauá) | São Paulo ("Região de São Paulo") |
+| RJ | Angra dos Reis, Itaguaí e mais 6 (da Região de Belford Roxo) | novo agrupamento: Região de Angra dos Reis |
+| MA | Axixá, Bacabeira, Icatu e mais 5 (da Região de São José de Ribamar) | São Luís ("Região de São Luís") |
+| MA | Alcântara | Região de Pinheiro |
+| AP | Itaubal (da Região de Santana) | Macapá ("Região de Macapá") |
+
+Uma checagem sobre a malha do IBGE confirma que nenhum agrupamento ficou partido em terra.
+
+Campinas, ao receber Valinhos e Vinhedo, passou de cidade (`c3509502`) a agrupamento (`r3509502`). O e2e agora lê o id de Campinas dos dados em vez de fixá-lo.
+
 ## Verificação
 
-- `tests/test_geo.py` (novo) confere três coisas: cada estado tem exatamente uma capital, a capital é uma cidade de um município só, e cada município está em uma única unidade.
+- `tests/test_geo.py` (novo) confere três coisas: cada estado tem exatamente uma unidade de capital, com a capital como núcleo, e cada município está em uma única unidade.
 - Testes: Python 10 OK, unitários Node 4 OK, e2e 1 OK.
 - O `companies.json` foi regenerado. As 3.272 empresas com cidade continuam ligadas a uma unidade.
 - Playwright nos 27 estados: todas as capitais aparecem rotuladas e nenhum erro de console.
-  - 131 das 160 unidades com empresas mostram a contagem já no zoom do estado.
-  - As 29 restantes ficam em regiões metropolitanas densas (15 em SP) e aparecem ao aproximar o zoom.
+  - 130 das 161 unidades com empresas mostram a contagem já no zoom do estado.
+  - As 31 restantes ficam em regiões metropolitanas densas (17 em SP) e aparecem ao aproximar o zoom.
 - Capturas conferidas:
   - Florianópolis aparece como ilha, com água dos dois lados;
   - Curitiba tem divisa nítida com as regiões de Colombo e São José dos Pinhais;
-  - Porto Alegre e a Região de Canoas aparecem com rótulo e contagem.
+  - a Região de Porto Alegre (62 empresas, com Guaíba e Eldorado do Sul) e a Região de Canoas (34) aparecem contínuas, com rótulo e contagem.

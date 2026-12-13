@@ -241,7 +241,9 @@ class Unit:
 
     @property
     def capital(self) -> bool:
-        return self.standalone and self.core["code"] in CAPITALS
+        # A capital pode virar núcleo de um agrupamento (ao receber um pedaço
+        # solto de um vizinho), mas continua sendo a capital e o rótulo.
+        return self.core["code"] in CAPITALS
 
     @property
     def geom(self):
@@ -385,6 +387,77 @@ def rebalance(units: list[Unit], counts: dict[str, int], log: list[str]) -> list
     return units
 
 
+def fix_contiguity(units: list[Unit], log: list[str]) -> list[Unit]:
+    """Todo agrupamento fica contínuo.
+
+    Uma região imediata do IBGE que cerca uma cidade isolada (ex.: a de
+    Porto Alegre) fica partida quando a cidade sai dela, e a bisseção de
+    grupos grandes também pode partir um grupo. Cada agrupamento fica só
+    com a parte contínua que contém o núcleo; um pedaço solto com pelo menos
+    THRESHOLD habitantes vira um agrupamento próprio, e um menor vai para a
+    maior vizinha direta: a que tem a cidade-núcleo mais populosa, que pode
+    ser uma capital (o pedaço de Guaíba e Eldorado do Sul, separado da
+    Região de Canoas por Porto Alegre, vai para Porto Alegre).
+    Pedaços sem vizinho (ilhas) ficam onde estão."""
+    changed = True
+    while changed:
+        changed = False
+        for g in [u for u in units if not u.standalone]:
+            comps = components(g.munis)
+            if len(comps) < 2:
+                continue
+            core = g.core["code"]
+            main = next(c for c in comps if any(m["code"] == core for m in c))
+            for piece in (c for c in comps if c is not main):
+                piece_geom = unary_union([m["geom"] for m in piece])
+                pop = sum(m["pop"] for m in piece)
+                names = ", ".join(sorted(m["name"] for m in piece)[:4])
+                if pop >= THRESHOLD:
+                    target = Unit(piece, False)
+                    units.append(target)
+                    what = f"novo agrupamento ({target.core['name']})"
+                else:
+                    nbs = [h for h in units if h is not g and shares_border(piece_geom, h.geom)]
+                    if not nbs:
+                        continue  # ilha: fica com o agrupamento
+                    # maior polo vizinho: a cidade-núcleo mais populosa
+                    target = max(nbs, key=lambda h: (h.core["pop"], h.pop))
+                    target.anchor = target.anchor or target.core["code"]
+                    target.munis += piece
+                    target.standalone = False
+                    target._geom = None
+                    what = target.core["name"]
+                g.munis = [m for m in g.munis if m not in piece]
+                g._geom = None
+                log.append(f"contínuo {g.core['name']}: pedaço solto ({len(piece)} município(s): "
+                           f"{names}{'…' if len(piece) > 4 else ''}) -> {what}")
+                changed = True
+            if changed:
+                break
+    return units
+
+
+def components(munis: list[dict]) -> list[list[dict]]:
+    """Componentes conexos de municípios (vizinhos = divisa em linha)."""
+    tree = shapely.STRtree([m["geom"] for m in munis])
+    seen, out = set(), []
+    for i in range(len(munis)):
+        if i in seen:
+            continue
+        stack, comp = [i], []
+        seen.add(i)
+        while stack:
+            j = stack.pop()
+            comp.append(munis[j])
+            for k in tree.query(munis[j]["geom"]):
+                k = int(k)
+                if k not in seen and shares_border(munis[j]["geom"], munis[k]["geom"]):
+                    seen.add(k)
+                    stack.append(k)
+        out.append(comp)
+    return out
+
+
 def km(a, b) -> float:
     """Distância em linha reta entre dois pontos (lon, lat), em km."""
     lon1, lat1, lon2, lat2 = map(math.radians, (*a, *b))
@@ -507,6 +580,7 @@ def main() -> int:
         units = build_units(munis)
         log: list[str] = []
         units = rebalance(units, counts, log)
+        units = fix_contiguity(units, log)
         rebalance_log += [f"   {sigla}: {line}" for line in log]
         colors = color_units(units)
         state_geom = unary_union([u.geom for u in units])
@@ -522,7 +596,7 @@ def main() -> int:
                 "core": core["name"],
                 "pop": u.pop,
                 "ci": ci,
-                "label": label_point(u.geom),
+                "label": label_point(core["geom"] if u.capital else u.geom),
                 "bbox": bbox_of(u.geom),
                 "path": to_path(u.geom, 2),
                 "munis": sorted(([m["code"], m["name"]] for m in u.munis),

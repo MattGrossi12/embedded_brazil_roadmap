@@ -91,8 +91,10 @@ test('site navigates, searches, translates, and has no site failures', async () 
   assert.match(page.url(), /#\/r\//);
   await page.locator('#breadcrumb a').last().click();
   assert.match(page.url(), /#\/$/);
-  // Campinas is a known populated unit in the generated data.
-  await page.goto(`http://127.0.0.1:${port}/#/s/SP/c3509502`, { waitUntil: 'networkidle' });
+  // Campinas is a known populated unit; its id (c… city or r… group) comes from the data.
+  const campinas = await page.evaluate(() => fetch('data/geo/uf/SP.json').then((r) => r.json())
+    .then((d) => d.units.find((u) => u.core === 'Campinas').id));
+  await page.goto(`http://127.0.0.1:${port}/#/s/SP/${campinas}`, { waitUntil: 'networkidle' });
   await page.locator('#panel .company-item').first().waitFor();
   await page.locator('#panel .company-item').first().click();
   await page.locator('#company-dialog').waitFor({ state: 'visible' });
