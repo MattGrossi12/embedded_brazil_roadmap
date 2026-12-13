@@ -2,7 +2,7 @@
 
 import { initLang, setLang, getLang, t, tn, locale, fmtNumber } from './i18n.js';
 import { loadGeo, loadState, loadCompanies, loadNeighbors } from './data.js';
-import { BrazilMap, REGION_COLORS, unitName } from './map.js';
+import { BrazilMap, unitName } from './map.js';
 import { renderPanel } from './panel.js';
 import { setupSearch } from './search.js';
 import { setupCompanyDialog, openCompany } from './company.js';
@@ -43,6 +43,12 @@ async function main() {
     tooltip: $('#map-tooltip'),
     soon: $('#map-soon'),
     fitButton: $('#map-fit'),
+    // O painel fica sobre o lado direito do mapa (telas largas): o Brasil é
+    // enquadrado no espaço que sobra à esquerda.
+    overlayRight: () => {
+      const panel = $('#panel');
+      return getComputedStyle(panel).position === 'absolute' ? panel.offsetWidth + 24 : 0;
+    },
     describe,
     onActivate,
     onBack: goBack,
@@ -99,7 +105,7 @@ async function navigate() {
   await map.show(view, doc);
 }
 
-/** Breadcrumb, botão voltar, dica, legenda e painel (tudo que depende do nível). */
+/** Breadcrumb, botão voltar, dica e painel (tudo que depende do nível). */
 function renderChrome() {
   const crumbs = [{ label: t('crumb.brazil'), href: routeFor({ level: 'country' }) }];
   if (view.region) crumbs.push({ label: t(`region.${view.region}`), href: routeFor({ level: 'region', region: view.region }) });
@@ -117,33 +123,7 @@ function renderChrome() {
   $('#map-hint').textContent = view.level === 'country'
     ? `${t('map.hint.country')} · ${t('map.hint.zoom')}`
     : `${t(`map.hint.${view.level}`)} · ${t('map.hint.back')}`;
-  renderLegend();
   renderPanel($('#panel'), { view, geo, stateDoc, companies, openCompany });
-}
-
-/** Legenda: regiões nos níveis país/região; tipos de unidade nos níveis estado/cidade
- *  (a região continua acessível pelo breadcrumb, e a legenda menor cobre menos o mapa). */
-function renderLegend() {
-  const deep = view.level === 'state' || view.level === 'unit';
-  const legend = $('#legend');
-  legend.classList.toggle('legend-compact', deep);
-  if (deep) {
-    legend.replaceChildren(h('ul', { class: 'legend-units' },
-      h('li', {}, h('span', { class: 'unit-icon unit-icon-city', 'aria-hidden': 'true' }), t('legend.city')),
-      h('li', {}, h('span', { class: 'unit-icon unit-icon-group', 'aria-hidden': 'true' }), t('legend.group'))));
-    return;
-  }
-  legend.replaceChildren(
-    h('p', { class: 'legend-title' }, t('legend.title')),
-    h('ul', {}, geo.regions.map((r) => h('li', {},
-      h('a', {
-        href: routeFor({ level: 'region', region: r.id }),
-        class: r.id === view.region ? 'active' : null,
-        'aria-current': r.id === view.region ? 'true' : null,
-      },
-      h('span', { class: 'region-dot', style: `--dot:${REGION_COLORS[r.id]}`, 'aria-hidden': 'true' }),
-      t(`region.${r.id}`))))),
-  );
 }
 
 function describe(kind, id) {

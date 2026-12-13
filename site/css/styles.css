@@ -233,13 +233,9 @@ select {
 /* Mapa                                                                */
 /* ------------------------------------------------------------------ */
 .map-section {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 20px;
-  align-items: start;
-  max-width: 1380px;
+  max-width: 1800px;
   margin: 0 auto;
-  padding: 8px clamp(12px, 2.5vw, 28px) 40px;
+  padding: 8px clamp(10px, 2vw, 28px) 40px;
 }
 
 /* moldura quadriculada, como a do pôster original */
@@ -305,7 +301,6 @@ select {
 
 .map-stage {
   position: relative;
-  height: clamp(420px, 74vh, 780px);
   overflow: hidden;
   background: radial-gradient(circle at 50% 50%, #ffffff 0%, #f1f4fb 52%, #e4e9f4 100%);
 }
@@ -338,7 +333,7 @@ select {
   position: relative;
   display: block;
   width: 100%;
-  height: 100%;
+  height: clamp(420px, 74vh, 780px);
   /* um dedo rola a página; a pinça e o arraste com dois dedos ficam com o mapa */
   touch-action: pan-x pan-y;
   cursor: grab;
@@ -675,62 +670,6 @@ svg[data-level='country'] .signature {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
 }
 
-.legend {
-  position: absolute;
-  right: 12px;
-  top: 12px;
-  z-index: 3;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(6px);
-  font-size: 0.84rem;
-  box-shadow: 0 4px 14px rgba(29, 43, 83, 0.08);
-}
-
-.legend-title {
-  margin: 0 0 4px;
-  font-weight: 800;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.legend ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.legend a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 2px 4px;
-  border-radius: 6px;
-  text-decoration: none;
-}
-
-.legend a:hover,
-.legend a.active {
-  background: #eef1f8;
-  font-weight: 700;
-}
-
-.legend-compact {
-  padding: 8px 10px;
-  font-size: 0.8rem;
-}
-
-.legend-units li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 1px 4px;
-  color: var(--muted);
-}
-
 .map-status {
   position: absolute;
   inset: 0;
@@ -785,11 +724,16 @@ svg[data-level='country'] .signature {
 /* ------------------------------------------------------------------ */
 /* Painel lateral                                                      */
 /* ------------------------------------------------------------------ */
+/* painel por cima do lado direito do mapa (abaixo dele em telas estreitas) */
 .side-panel {
-  position: sticky;
-  top: 76px;
-  max-height: calc(100vh - 96px);
+  position: absolute;
+  z-index: 4;
+  top: 12px;
+  right: 12px;
+  width: 340px;
+  max-height: calc(100% - 24px);
   overflow: auto;
+  overscroll-behavior: contain;
   padding: 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -1428,14 +1372,14 @@ svg[data-level='country'] .signature {
 /* ------------------------------------------------------------------ */
 /* Responsivo                                                          */
 /* ------------------------------------------------------------------ */
-@media (max-width: 1020px) {
-  .map-section {
-    grid-template-columns: 1fr;
-  }
-
+@media (max-width: 900px) {
   .side-panel {
-    position: static;
+    position: relative;
+    top: auto;
+    right: auto;
+    width: auto;
     max-height: none;
+    margin: 0 12px 12px;
   }
 }
 
@@ -1463,17 +1407,9 @@ svg[data-level='country'] .signature {
     display: none;
   }
 
-  .map-stage {
+  #map {
     height: 62vh;
     min-height: 380px;
-  }
-
-  .legend {
-    top: auto;
-    bottom: 8px;
-    right: 8px;
-    font-size: 0.76rem;
-    padding: 8px 10px;
   }
 
   .field {

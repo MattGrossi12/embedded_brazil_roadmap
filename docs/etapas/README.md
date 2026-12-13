@@ -15,3 +15,4 @@ Cada etapa do desenvolvimento do site tem um README próprio, com objetivo, deci
 | 09 | [Ajustes pós-publicação](09-ajustes-pos-publicacao.md) | concluída |
 | 10 | [Países da América do Sul em volta do Brasil](10-paises-vizinhos.md) | concluída |
 | 11 | [Zoom livre e arraste no mapa](11-zoom-e-arraste.md) | concluída |
+| 12 | [Painel dentro do mapa e mapa mais largo](12-painel-dentro-do-mapa.md) | concluída |

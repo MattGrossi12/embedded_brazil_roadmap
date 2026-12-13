@@ -62,6 +62,7 @@ export class BrazilMap {
    * @param {HTMLElement} opts.tooltip
    * @param {HTMLElement} opts.soon  balão "Em breve" dos países vizinhos
    * @param {HTMLElement} opts.fitButton  botão "Centralizar" (volta ao enquadramento do nível)
+   * @param {()=>number} opts.overlayRight  px cobertos pelo painel no lado direito do mapa
    */
   constructor(svg, opts) {
     this.svg = svg;
@@ -325,7 +326,15 @@ export class BrazilMap {
     let resizeTimer = 0;
     this.resizeObserver = new ResizeObserver(() => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => this.renderLabels(), 120);
+      resizeTimer = setTimeout(() => {
+        // sem zoom manual, o enquadramento acompanha o novo tamanho da tela
+        if (this.levelTarget && !this.userMoved && !this.animating) {
+          this.levelBox = this.frame(this.levelTarget);
+          this.vb = [...this.levelBox];
+          this.applyViewBox();
+        }
+        this.renderLabels();
+      }, 120);
     });
     this.resizeObserver.observe(this.svg);
   }
@@ -403,7 +412,8 @@ export class BrazilMap {
     this.setHover(null);
     this.hideTooltip();
     this.hideSoon();
-    this.levelBox = this.targetBox(view, stateDoc);
+    this.levelTarget = this.targetBox(view, stateDoc);
+    this.levelBox = this.frame(this.levelTarget);
     this.setUserMoved(false);
     return this.zoomTo(this.levelBox);
   }
@@ -531,11 +541,30 @@ export class BrazilMap {
     return [p.x, p.y];
   }
 
-  /** Mantém o viewBox dentro da área do mundo (centraliza se for maior que ela). */
+  /**
+   * Converte a caixa de conteúdo de um nível no viewBox a usar: mesma
+   * proporção da tela, com o conteúdo centralizado na parte do mapa que o
+   * painel lateral não cobre.
+   */
+  frame(box) {
+    const r = this.svg.getBoundingClientRect();
+    if (!r.width || !r.height) return box;
+    const cover = this.opts.overlayRight?.() ?? 0;
+    const free = Math.max(r.width - cover, r.width * 0.45);
+    const s = Math.min(free / box[2], r.height / box[3]);
+    const w = r.width / s;
+    const h = r.height / s;
+    return [box[0] - (free / s - box[2]) / 2, box[1] - (h - box[3]) / 2, w, h];
+  }
+
+  /**
+   * Limita o deslocamento à área do mundo. Se a vista for menor que ela, não
+   * sai da área; se for maior, a área inteira continua sempre visível.
+   */
   clampView([x, y, w, h]) {
     const [wx, wy, ww, wh] = this.worldBox();
     const fit = (v, size, start, span) => (size >= span
-      ? start + (span - size) / 2
+      ? Math.min(Math.max(v, start + span - size), start)
       : Math.min(Math.max(v, start), start + span - size));
     return [fit(x, w, wx, ww), fit(y, h, wy, wh), w, h];
   }
@@ -556,9 +585,10 @@ export class BrazilMap {
 
   /** Volta ao enquadramento do nível atual (botão "Centralizar"). */
   resetView() {
-    if (!this.levelBox || this.animating) return;
+    if (!this.levelTarget || this.animating) return;
     this.setUserMoved(false);
     this.hideSoon();
+    this.levelBox = this.frame(this.levelTarget);
     this.zoomTo(this.levelBox);
   }
 

@@ -19,9 +19,9 @@ site/
 ├── index.html            esqueleto da página (textos estáticos com data-i18n)
 ├── css/styles.css        estilos (identidade do Brazil Silicon Roadmap)
 ├── js/
-│   ├── main.js           ponto de entrada: carrega dados, rotas, painel, legenda
+│   ├── main.js           ponto de entrada: carrega dados, rotas, painel
 │   ├── map.js            mapa SVG: camadas, zoom animado, tooltip, rótulos
-│   ├── panel.js          painel lateral (lista do nível atual)
+│   ├── panel.js          painel do nível atual (sobre o lado direito do mapa)
 │   ├── search.js         busca por nome / estado / área de atuação
 │   ├── company.js        diálogo com os detalhes da empresa
 │   ├── router.js         rotas no hash (#/r/SE, #/s/SP, #/s/SP/c3509502)
