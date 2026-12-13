@@ -20,3 +20,4 @@ Cada etapa do desenvolvimento do site tem um README próprio, com objetivo, deci
 | 14 | [Capitais, ilhas, divisas e reagrupamento por empresas e área](14-capitais-ilhas-e-reagrupamento.md) | concluída |
 | 15 | [Tela cheia no mapa](15-tela-cheia.md) | concluída |
 | 16 | [População mínima de 300 mil](16-populacao-minima-300-mil.md) | concluída |
+| 17 | [Nenhuma região dentro de outra](17-regiao-dentro-de-regiao.md) | concluída |

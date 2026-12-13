@@ -24,7 +24,7 @@ O mínimo de população de cada região (`THRESHOLD` no `tools/build_geo.py`) c
 - **Por que o total quase não mudou:** o limite de área já dividia boa parte do interior.
 - **Por que mais grupos foram desfeitos:** com grupos menores, mais deles têm menos de 2 empresas ao lado de um vizinho forte.
 
-### Caso a revisar: Baixada Santista
+### Caso a revisar: Baixada Santista (resolvido na [etapa 17](17-regiao-dentro-de-regiao.md))
 
 Santos tem exatamente 4 empresas, e a regra exige **mais de 4** para um vizinho receber municípios. São Vicente e Praia Grande viraram cidades próprias. Com isso, o grupo de Guarujá (8 municípios, 1 empresa) foi dividido entre regiões do planalto:
 

@@ -40,6 +40,8 @@ Estados e regiões **não** usam a malha estadual do IBGE. São obtidos dissolve
 
 **Etapa 14:** depois destes passos, agrupamentos com poucas empresas ao lado de vizinhos fortes são redistribuídos, e baías são recortadas da malha. Ver [14-capitais-ilhas-e-reagrupamento.md](14-capitais-ilhas-e-reagrupamento.md).
 
+**Etapa 17:** nenhuma região pode ficar dentro de outra; a de fora é repartida ou a de dentro é absorvida. Ver [17-regiao-dentro-de-regiao.md](17-regiao-dentro-de-regiao.md).
+
 ## Resultado
 
 - 27 estados, 5 regiões e **204 unidades**: cidades isoladas + agrupamentos entre 500 mil e 1,97 milhão de habitantes (o maior).

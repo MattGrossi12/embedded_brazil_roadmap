@@ -336,9 +336,23 @@ def rebalance(units: list[Unit], counts: dict[str, int], log: list[str]) -> list
     for g in units:
         if g.standalone or n_companies(g) >= FEW_COMPANIES:
             continue
+        # Só vizinhos fortes da mesma região intermediária do IBGE (o polo
+        # regional): evita, por exemplo, mandar o litoral da Baixada
+        # Santista para regiões do planalto.
+        inter = g.core["intermediaria"]
         strong = [h for h in units if h is not g and not h.capital
+                  and h.core["intermediaria"] == inter
                   and n_companies(h) > MANY_COMPANIES and shares_border(g.geom, h.geom)]
         if strong:
+            # Se o grupo faz divisa com o polo da sua própria região imediata
+            # do IBGE (cidade maior que o núcleo dele), vai inteiro para esse
+            # polo, mesmo com poucas empresas: Guarujá e Bertioga vão para
+            # Santos, não para o planalto.
+            polo = [h for h in units if h is not g and not h.capital
+                    and h.core["imediata"] == g.core["imediata"]
+                    and h.core["pop"] > g.core["pop"] and shares_border(g.geom, h.geom)]
+            if polo:
+                strong = [max(polo, key=lambda h: h.core["pop"])]
             weak.append((n_companies(g), g.pop, g, strong))
     for _, _, g, strong in sorted(weak, key=lambda w: (w[0], w[1])):
 
@@ -391,6 +405,113 @@ def rebalance(units: list[Unit], counts: dict[str, int], log: list[str]) -> list
     return units
 
 
+# Uma região está "dentro" de outra quando a vizinha cobre ao menos esta
+# fração da sua borda em terra (divisas com outras regiões e com outros
+# estados; mar e fronteira com outros países não contam) e ao menos
+# ENCLAVE_TOTAL da borda inteira.
+ENCLAVE_LAND = 0.6
+ENCLAVE_TOTAL = 0.5
+
+
+def find_enclave(units: list[Unit], others):
+    """A região mais "cercada" por uma única vizinha, ou None."""
+    worst = None
+    for a in units:
+        bd = a.geom.boundary
+        total = bd.length
+        shares = {id(b): (b, bd.intersection(b.geom).length) for b in units
+                  if b is not a and a.geom.intersects(b.geom)}
+        if not shares or not total:
+            continue
+        land = sum(x for _, x in shares.values())
+        if others is not None:
+            land += bd.intersection(others).length
+        b, shared = max(shares.values(), key=lambda x: x[1])
+        if land and shared / land >= ENCLAVE_LAND and shared / total >= ENCLAVE_TOTAL:
+            if worst is None or shared / land > worst[2]:
+                worst = (a, b, shared / land)
+    return worst
+
+
+def fix_enclaves(units: list[Unit], others, log: list[str]) -> list[Unit]:
+    """Nenhuma região fica dentro de outra (ex.: Palmas dentro da Região de
+    Gurupi, Sorocaba dentro da Região de Itu).
+
+    Se a região de dentro é capital, tem a cidade-núcleo maior ou é uma
+    cidade com THRESHOLD habitantes, a de fora é redividida entre os dois
+    núcleos: cada município vai para o mais perto por um caminho contínuo.
+    Se a sobra da de fora ficar abaixo de THRESHOLD (e o núcleo dela for o
+    menor), a de dentro fica com tudo. Nos outros casos, a de dentro é
+    absorvida pela de fora."""
+    for _ in range(60):
+        hit = find_enclave(units, others)
+        if not hit:
+            break
+        inner, outer, frac = hit
+        before = f"{inner.core['name']} dentro de {outer.core['name']} ({frac:.0%} da divisa)"
+        # A de dentro mantém sua região se for capital, a maior cidade das
+        # duas ou uma cidade que sozinha já tem THRESHOLD habitantes.
+        inner_wins = inner.capital or (not outer.capital and (
+            inner.core["pop"] >= outer.core["pop"] or inner.core["pop"] >= THRESHOLD))
+        if not inner_wins:
+            outer.anchor = outer.anchor or outer.core["code"]
+            outer.munis += inner.munis
+            outer.standalone = False
+            outer._geom = None
+            units.remove(inner)
+            log.append(f"enclave  {before} -> absorvida por {outer.core['name']}")
+            continue
+        inner.anchor = inner.core["code"]
+        take = split_between(inner, outer)
+        rest = [m for m in outer.munis if m not in take]
+        # Sobra pequena vai toda para a de dentro, a não ser que a de fora
+        # tenha o núcleo maior (aí a sobra já tem o seu polo e fica).
+        if not rest or (sum(m["pop"] for m in rest) < THRESHOLD
+                        and outer.core["pop"] <= inner.core["pop"]):
+            take, rest = outer.munis, []
+        inner.munis += take
+        inner.standalone = False
+        inner._geom = None
+        if rest:
+            outer.munis = rest
+            outer.anchor = outer.anchor if any(m["code"] == outer.anchor for m in rest) else None
+            outer._geom = None
+            what = f"{inner.core['name']} +{len(take)}, {outer.core['name']} fica com {len(rest)}"
+        else:
+            units.remove(outer)
+            what = f"{inner.core['name']} fica com tudo (+{len(take)})"
+        log.append(f"enclave  {before} -> {what}")
+    return units
+
+
+def split_between(inner: Unit, outer: Unit) -> list[dict]:
+    """Municípios de `outer` mais perto (por caminho contínuo) do núcleo de
+    `inner` do que do núcleo de `outer`."""
+    import heapq
+    ms = inner.munis + outer.munis
+    tree = shapely.STRtree([m["geom"] for m in ms])
+    adj = {i: [int(j) for j in tree.query(m["geom"])
+               if int(j) != i and shares_border(m["geom"], ms[int(j)]["geom"])]
+           for i, m in enumerate(ms)}
+    n_in = len(inner.munis)
+    c_in, c_out = inner.core["ll"], outer.core["ll"]
+    heap = [(km(c_in, ms[i]["ll"]), i, 0) for i in range(n_in)]
+    core_out = next(i for i in range(n_in, len(ms)) if ms[i]["code"] == outer.core["code"])
+    heap.append((0.0, core_out, 1))
+    heapq.heapify(heap)
+    label: dict[int, int] = {}
+    while heap:
+        d, i, side = heapq.heappop(heap)
+        if i in label:
+            continue
+        label[i] = side
+        for j in adj[i]:
+            if j not in label and (j >= n_in or side == 0):
+                heapq.heappush(heap, (d + km(ms[i]["ll"], ms[j]["ll"]), j, side))
+    return [ms[i] for i in range(n_in, len(ms))
+            if label.get(i, 0 if km(c_in, ms[i]["ll"]) < km(c_out, ms[i]["ll"]) else 1) == 0]
+
+
 def fix_contiguity(units: list[Unit], log: list[str]) -> list[Unit]:
     """Todo agrupamento fica contínuo.
 
@@ -424,8 +545,16 @@ def fix_contiguity(units: list[Unit], log: list[str]) -> list[Unit]:
                     nbs = [h for h in units if h is not g and shares_border(piece_geom, h.geom)]
                     if not nbs:
                         continue  # ilha: fica com o agrupamento
-                    # maior polo vizinho: a cidade-núcleo mais populosa
-                    target = max(nbs, key=lambda h: (h.core["pop"], h.pop))
+                    # Primeiro um vizinho da mesma região imediata do IBGE do
+                    # pedaço (Itanhaém e Peruíbe vão para Praia Grande, não
+                    # para São Paulo); entre eles, o maior polo: a
+                    # cidade-núcleo mais populosa.
+                    imed = Counter()
+                    for m in piece:
+                        imed[m["imediata"]] += m["pop"]
+                    home = imed.most_common(1)[0][0]
+                    same = [h for h in nbs if h.core["imediata"] == home]
+                    target = max(same or nbs, key=lambda h: (h.core["pop"], h.pop))
                     target.anchor = target.anchor or target.core["code"]
                     target.munis += piece
                     target.standalone = False
@@ -469,8 +598,13 @@ def limit_area(units: list[Unit], counts: dict[str, int], log: list[str]) -> lis
                 continue
             seed_a = next((m for m in ms if m["code"] == u.core["code"]), None) \
                 or max(ms, key=lambda m: m["pop"])
-            seed_b = max(ms, key=lambda m: km(seed_a["ll"], m["ll"]))
-            parts += bisect_balanced(ms, seed_a, seed_b)
+            # Testa como segunda semente os 6 municípios mais distantes do
+            # núcleo e fica com a divisão em que nenhuma parte "embrulha" a
+            # outra (menor fração da borda de uma parte encostada na outra).
+            far = sorted((m for m in ms if m is not seed_a),
+                         key=lambda m: -km(seed_a["ll"], m["ll"]))[:6]
+            options = [bisect_balanced(ms, seed_a, b) for b in far]
+            parts += min(options, key=wrap_score)
         done = merge_small_parts(done, area)
         first = True
         pieces = []
@@ -507,6 +641,15 @@ def merge_small_parts(parts: list[list[dict]], area) -> list[list[dict]]:
         i, j = best
         parts[j] += parts[i]
         del parts[i]
+
+
+def wrap_score(halves: list[list[dict]]) -> float:
+    """Maior fração da borda de uma metade que encosta na outra metade."""
+    if not all(halves):
+        return math.inf
+    g = [unary_union([m["geom"] for m in h]) for h in halves]
+    shared = g[0].boundary.intersection(g[1]).length
+    return max(shared / x.boundary.length for x in g if x.boundary.length)
 
 
 def bisect_balanced(ms: list[dict], seed_a: dict, seed_b: dict) -> list[list[dict]]:
@@ -678,7 +821,13 @@ def main() -> int:
     (OUT / "uf").mkdir(parents=True, exist_ok=True)
     state_geoms: dict[str, object] = {}
     summary = []
+    # Contorno de cada estado (lon/lat), para saber que parte da borda de uma
+    # região faz divisa com outro estado (e não com o mar ou outro país).
+    state_raw = {s: unary_union([shapely.make_valid(g) for _, g in raw_geoms[s]]) for s in ufs}
     for sigla in sorted(ufs):
+        near = [state_raw[o] for o in ufs
+                if o != sigla and state_raw[o].intersects(state_raw[sigla].buffer(0.05))]
+        others = shapely.make_valid(shapely.transform(unary_union(near), proj)) if near else None
         munis = []
         for code, g in raw_geoms[sigla]:
             info = dict(muni_meta[code])
@@ -700,7 +849,15 @@ def main() -> int:
         log: list[str] = []
         units = rebalance(units, counts, log)
         units = fix_contiguity(units, log)
-        units = limit_area(units, counts, log)
+        for _ in range(4):  # enclaves e limite de área até estabilizar
+            units = fix_enclaves(units, others, log)
+            units = limit_area(units, counts, log)
+            if not find_enclave(units, others):
+                break
+        left = find_enclave(units, others)
+        if left:
+            log.append(f"AVISO    enclave restante: {left[0].core['name']} dentro de "
+                       f"{left[1].core['name']} ({left[2]:.0%} da divisa em terra)")
         rebalance_log += [f"   {sigla}: {line}" for line in log]
         colors = color_units(units)
         state_geom = unary_union([u.geom for u in units])
