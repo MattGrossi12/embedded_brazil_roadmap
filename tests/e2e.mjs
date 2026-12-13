@@ -51,6 +51,22 @@ test('site navigates, searches, translates, and has no site failures', async () 
   page.on('requestfailed', (r) => { if (new URL(r.url()).hostname === '127.0.0.1') failed.push(r.url()); });
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle' });
   await page.locator('#map-status').waitFor({ state: 'hidden' });
+  // Neighbouring countries are decoration only: a click shows "Em breve" and does not navigate.
+  await page.locator('#map .neighbor').first().waitFor();
+  assert.equal(await page.locator('#map .neighbor').count(), 12);
+  await page.evaluate(() => document.querySelector('#map').scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const argPoint = await page.evaluate(() => {
+    const m = document.querySelector('#map').getBoundingClientRect();
+    for (let y = m.top + 5; y < m.bottom; y += 15) for (let x = m.left + 5; x < m.right; x += 15) {
+      if (document.elementFromPoint(x, y)?.dataset?.id === 'ARG') return [x, y];
+    }
+    return null;
+  });
+  assert.ok(argPoint, 'Argentina should be visible at country level');
+  await page.mouse.click(argPoint[0], argPoint[1]);
+  await page.locator('#map-soon').waitFor({ state: 'visible' });
+  assert.match(await page.locator('#map-soon').innerText(), /Argentina[\s\S]*Em breve/i);
+  assert.match(page.url(), /\/(#\/?)?$/);
   const region = page.locator('#map [data-kind="region"].interactive').first();
   await region.click();
   assert.match(page.url(), /#\/r\//);

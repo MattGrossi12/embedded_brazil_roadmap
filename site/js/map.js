@@ -2,7 +2,7 @@
 // Toda a geometria já vem projetada (Mercator) em unidades SVG pelo
 // pipeline tools/build_geo.py; aqui só desenhamos e animamos o viewBox.
 
-import { t } from './i18n.js';
+import { t, getLang } from './i18n.js';
 import { generatePCB, seedFrom } from './pcb.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -60,6 +60,7 @@ export class BrazilMap {
    * @param {()=>void} opts.onBack  clique direito: volta um nível
    * @param {(uf:string,unitId:string)=>number} opts.unitCount  nº de empresas por unidade
    * @param {HTMLElement} opts.tooltip
+   * @param {HTMLElement} opts.soon  balão "Em breve" dos países vizinhos
    */
   constructor(svg, opts) {
     this.svg = svg;
@@ -85,6 +86,9 @@ export class BrazilMap {
     // contornos e rótulos não recebem eventos: os cliques atravessam até os
     // estados/unidades interativos.
     const defs = svgEl('defs', {}, this.svg);
+    // Países vizinhos: só adorno, abaixo do Brasil (ver setNeighbors)
+    this.gNeighbors = svgEl('g', { class: 'layer-neighbors' }, this.svg);
+    this.neighborPaths = new Map();
     const root = svgEl('g', { class: 'map-root' }, this.svg);
     this.gStates = svgEl('g', { class: 'layer-states' }, root);
     this.gPcbCountry = svgEl('g', { class: 'layer-pcb pcb-country', 'aria-hidden': 'true' }, root);
@@ -180,8 +184,72 @@ export class BrazilMap {
     return true;
   }
 
+  /**
+   * Desenha os países da América do Sul em volta do Brasil (data/geo/america-do-sul.json).
+   * São só um adorno: ao clicar, mostram o balão "Em breve".
+   */
+  setNeighbors(doc) {
+    this.neighbors = new Map(doc.countries.map((c) => [c.id, c]));
+    this.gNeighbors.replaceChildren();
+    this.neighborPaths.clear();
+    for (const c of doc.countries) {
+      const p = svgEl('path', {
+        d: c.path,
+        class: 'neighbor interactive',
+        'data-kind': 'country',
+        'data-id': c.id,
+        tabindex: '0',
+        role: 'button',
+      }, this.gNeighbors);
+      this.neighborPaths.set(c.id, p);
+    }
+    this.refreshNeighborText();
+  }
+
+  neighborName(id) {
+    const c = this.neighbors?.get(id);
+    return c ? (c.name[getLang()] ?? c.name.pt) : '';
+  }
+
+  refreshNeighborText() {
+    for (const [id, p] of this.neighborPaths) {
+      p.setAttribute('aria-label', `${this.neighborName(id)} — ${t('map.soon')}`);
+    }
+  }
+
+  /** Balão "Em breve" sobre o país clicado, no ponto do clique. */
+  showSoon(el, clientX, clientY) {
+    const bubble = this.opts.soon;
+    if (!bubble) return;
+    this.hideTooltip();
+    clearTimeout(this.soonTimer);
+    bubble.replaceChildren();
+    const name = document.createElement('strong');
+    name.textContent = this.neighborName(el.dataset.id);
+    const msg = document.createElement('span');
+    msg.textContent = t('map.soon');
+    bubble.append(name, msg);
+    bubble.hidden = false;
+    const host = bubble.offsetParent?.getBoundingClientRect() ?? { left: 0, top: 0, width: innerWidth };
+    const half = bubble.offsetWidth / 2;
+    const x = Math.min(Math.max(clientX - host.left, half + 6), host.width - half - 6);
+    const y = Math.max(clientY - host.top, bubble.offsetHeight + 12);
+    bubble.style.left = `${x}px`;
+    bubble.style.top = `${y}px`;
+    bubble.classList.remove('pop');
+    void bubble.offsetWidth; // reinicia a animação
+    bubble.classList.add('pop');
+    this.soonTimer = setTimeout(() => this.hideSoon(), 2200);
+  }
+
+  hideSoon() {
+    clearTimeout(this.soonTimer);
+    if (this.opts.soon) this.opts.soon.hidden = true;
+  }
+
   setHover(el) {
-    if (!el || el.dataset.kind === 'region') {
+    // regiões e países vizinhos não ganham contorno de destaque
+    if (!el || el.dataset.kind === 'region' || el.dataset.kind === 'country') {
       this.hoverPath.removeAttribute('d');
       return;
     }
@@ -204,13 +272,20 @@ export class BrazilMap {
 
     this.svg.addEventListener('click', (e) => {
       const el = target(e);
-      if (el) this.opts.onActivate(el.dataset.kind, el.dataset.id);
+      if (!el) return this.hideSoon();
+      if (el.dataset.kind === 'country') return this.showSoon(el, e.clientX, e.clientY);
+      this.hideSoon();
+      this.opts.onActivate(el.dataset.kind, el.dataset.id);
     });
     this.svg.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       const el = target(e);
       if (!el) return;
       e.preventDefault();
+      if (el.dataset.kind === 'country') {
+        const r = el.getBoundingClientRect();
+        return this.showSoon(el, r.left + r.width / 2, r.top + r.height / 2);
+      }
       this.opts.onActivate(el.dataset.kind, el.dataset.id);
     });
     this.svg.addEventListener('pointermove', (e) => {
@@ -272,6 +347,7 @@ export class BrazilMap {
     if (this.unitDoc) {
       for (const u of this.unitDoc.units) this.unitPaths.get(u.id)?.setAttribute('aria-label', unitName(u));
     }
+    this.refreshNeighborText();
     this.signature.textContent = t('signature');
     this.svg.setAttribute('aria-label', t('map.aria'));
     this.renderLabels();
@@ -318,6 +394,7 @@ export class BrazilMap {
     this.hovered = null;
     this.setHover(null);
     this.hideTooltip();
+    this.hideSoon();
     return this.zoomTo(this.targetBox(view, stateDoc));
   }
 

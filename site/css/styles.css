@@ -575,6 +575,79 @@ svg[data-level='country'] .signature {
   opacity: 0.9;
 }
 
+/* Países vizinhos: adorno em cinza claro, abaixo do Brasil */
+.neighbor {
+  fill: #e2e5eb;
+  stroke: #ffffff;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  transition: fill 0.15s;
+}
+
+.neighbor:hover,
+.neighbor:focus-visible {
+  fill: #d2d6de;
+  outline: none;
+}
+
+/* Balão "Em breve" ao clicar em um país vizinho */
+.map-soon {
+  position: absolute;
+  z-index: 6;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 12px));
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.map-soon strong {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.map-soon::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.map-soon.pop {
+  animation: soon-pop 0.18s ease-out;
+}
+
+@keyframes soon-pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% - 4px)) scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-soon.pop {
+    animation: none;
+  }
+}
+
 .map-tooltip {
   position: absolute;
   left: 0;

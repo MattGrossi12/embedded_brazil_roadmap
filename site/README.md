@@ -33,6 +33,7 @@ site/
 ├── data/
 │   ├── geo/brasil.json   regiões e estados (gerado por tools/build_geo.py)
 │   ├── geo/uf/<UF>.json  cidades e agrupamentos de cada estado (idem)
+│   ├── geo/america-do-sul.json  países vizinhos, só adorno (tools/build_south_america.py)
 │   └── companies.json    empresas (gerado do database.csv por tools/build_companies.py)
 └── assets/               fundo de circuito, bandeiras e favicon (SVG)
 ```

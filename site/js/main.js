@@ -1,7 +1,7 @@
 // Ponto de entrada do site.
 
 import { initLang, setLang, getLang, t, tn, locale, fmtNumber } from './i18n.js';
-import { loadGeo, loadState, loadCompanies } from './data.js';
+import { loadGeo, loadState, loadCompanies, loadNeighbors } from './data.js';
 import { BrazilMap, REGION_COLORS, unitName } from './map.js';
 import { renderPanel } from './panel.js';
 import { setupSearch } from './search.js';
@@ -41,12 +41,17 @@ async function main() {
 
   map = new BrazilMap($('#map'), {
     tooltip: $('#map-tooltip'),
+    soon: $('#map-soon'),
     describe,
     onActivate,
     onBack: goBack,
     unitCount: (uf, id) => companies.byUnit.get(`${uf}/${id}`)?.length ?? 0,
   });
   map.setup(geo);
+  // Vizinhos são só adorno: se o arquivo faltar, o mapa funciona igual.
+  loadNeighbors()
+    .then((doc) => map.setNeighbors(doc))
+    .catch((err) => console.warn('Países vizinhos não carregados:', err));
 
   setupCompanyDialog($('#company-dialog'), { onViewOnMap, unitLabel });
   setupSearch($('#busca'), { geo, companies, openCompany });
@@ -141,6 +146,7 @@ function renderLegend() {
 }
 
 function describe(kind, id) {
+  if (kind === 'country') return `${map.neighborName(id)} — ${t('map.soon')}`;
   if (kind === 'region') {
     const r = map.regionsById.get(id);
     return `${t(`region.${id}`)} — ${tn('count.states', r.states.length)} · ${tn('count.companies', companies.byRegion.get(id)?.length ?? 0)}`;

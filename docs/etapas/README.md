@@ -13,3 +13,4 @@ Cada etapa do desenvolvimento do site tem um README próprio, com objetivo, deci
 | 07 | [Testes e conferência (agente Codex, GPT Luna 5.6)](07-testes-codex.md) | concluída |
 | 08 | [Publicação no GitHub Pages](08-publicacao.md) | concluída |
 | 09 | [Ajustes pós-publicação](09-ajustes-pos-publicacao.md) | concluída |
+| 10 | [Países da América do Sul em volta do Brasil](10-paises-vizinhos.md) | concluída |

@@ -15,6 +15,8 @@ function getJSON(url) {
 }
 
 export const loadGeo = () => getJSON('data/geo/brasil.json');
+/** Países da América do Sul em volta do Brasil (adorno do mapa). */
+export const loadNeighbors = () => getJSON('data/geo/america-do-sul.json');
 
 const UF_RE = /^[A-Z]{2}$/;
 export function loadState(uf) {
