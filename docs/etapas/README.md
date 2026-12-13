@@ -24,3 +24,4 @@ Cada etapa do desenvolvimento do site tem um README próprio, com objetivo, deci
 | 18 | [Somas de empresas e cache dos dados](18-somas-de-empresas-e-cache.md) | concluída |
 | 19 | [Atualização da base (3.226 registros)](19-atualizacao-da-base-3226.md) | concluída |
 | 20 | [Ampliação EMBRAPII (3.237 registros)](20-ampliacao-embrapii.md) | concluída |
+| 21 | [Botão de tela cheia no alto e moldura cinza](21-botao-no-alto-e-moldura-cinza.md) | concluída |

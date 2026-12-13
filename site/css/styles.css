@@ -239,17 +239,18 @@ select {
   padding: 8px clamp(10px, 2vw, 28px) 40px;
 }
 
-/* moldura quadriculada, como a do pôster original */
+/* moldura quadriculada, como a do pôster original; as casas claras usam o
+   mesmo cinza do painel lateral */
 .map-card {
-  --dash: repeating-linear-gradient(90deg, #1b1f2e 0 14px, #fff 14px 28px);
-  --dash-v: repeating-linear-gradient(180deg, #1b1f2e 0 14px, #fff 14px 28px);
+  --dash: repeating-linear-gradient(90deg, #1b1f2e 0 14px, var(--surface) 14px 28px);
+  --dash-v: repeating-linear-gradient(180deg, #1b1f2e 0 14px, var(--surface) 14px 28px);
   padding: var(--frame);
   background:
     var(--dash) top / 100% var(--frame) no-repeat,
     var(--dash) bottom / 100% var(--frame) no-repeat,
     var(--dash-v) left / var(--frame) 100% no-repeat,
     var(--dash-v) right / var(--frame) 100% no-repeat,
-    #fff;
+    var(--surface);
   outline: 2px solid #1b1f2e;
   outline-offset: 0;
   box-shadow: var(--shadow);
@@ -445,12 +446,13 @@ svg[data-level='unit'] .region {
   filter: brightness(1.12) saturate(1.2);
 }
 
-/* tela cheia do mapa: botão no canto inferior direito e título no alto */
+/* tela cheia do mapa: botão no canto superior direito (o painel começa
+   logo abaixo dele) e título no alto */
 .map-fs-btn {
   position: absolute;
   z-index: 5;
+  top: 12px;
   right: 12px;
-  bottom: 12px;
   display: grid;
   place-items: center;
   width: 42px;
@@ -820,10 +822,10 @@ svg[data-level='country'] .signature {
 .side-panel {
   position: absolute;
   z-index: 4;
-  top: 12px;
+  top: 66px; /* abaixo do botão de tela cheia (12 + 42 + 12) */
   right: 12px;
   width: 340px;
-  max-height: calc(100% - 78px); /* deixa o canto inferior direito para o botão de tela cheia */
+  max-height: calc(100% - 78px);
   overflow: auto;
   overscroll-behavior: contain;
   padding: 18px;
@@ -1476,12 +1478,6 @@ svg[data-level='country'] .signature {
     width: auto;
     max-height: none;
     margin: 0 12px 12px;
-  }
-
-  /* o painel desce para baixo do mapa: o botão fica no canto do mapa */
-  .map-fs-btn {
-    top: calc(var(--map-h) - 54px);
-    bottom: auto;
   }
 
   .map-card.is-fullscreen .map-stage {

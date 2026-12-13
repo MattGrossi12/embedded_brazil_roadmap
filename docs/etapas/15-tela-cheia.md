@@ -4,14 +4,14 @@
 
 ## Objetivo
 
-Botão de tela cheia no canto inferior direito do mapa. Em tela cheia, o título "Embedded Brazil Roadmap" aparece centralizado no alto, na fonte Dancing Script do título da abertura.
+Botão de tela cheia no canto superior direito do mapa (até a etapa 21 ele ficava no canto inferior direito). Em tela cheia, o título "Embedded Brazil Roadmap" aparece centralizado no alto, na fonte Dancing Script do título da abertura.
 
 ## Como funciona
 
-- **Botão:** `#map-fullscreen` fica no canto inferior direito do mapa, com ícone de expandir ou recolher.
+- **Botão:** `#map-fullscreen` fica no canto superior direito do mapa, com ícone de expandir ou recolher.
   - O rótulo acessível é "Tela cheia" ou "Sair da tela cheia" nos seis idiomas (`map.fullscreen`, `map.fullscreen.exit`).
-  - O painel deixa esse canto livre: altura máxima de `100% - 78px`.
-  - No celular o painel fica embaixo do mapa, e o botão se posiciona pela altura do mapa (`--map-h`) para continuar no canto dele.
+  - O painel começa logo abaixo do botão (`top: 66px`), com altura máxima de `100% - 78px`.
+  - No celular o painel fica embaixo do mapa, e o botão continua no canto superior direito do mapa.
 - **O que vai para a tela cheia:** o cartão inteiro (`#map-card`), com navegação, mapa, painel e dica.
   - O mapa ocupa todo o espaço que sobra, e o enquadramento se ajusta sozinho (ResizeObserver).
   - Na tela cheia do celular, a área do mapa rola para dar acesso ao painel.
