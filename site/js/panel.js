@@ -85,7 +85,14 @@ function statePanel({ view, geo, stateDoc, companies, openCompany }) {
           h('strong', {}, unitName(u)),
           h('small', {}, u.type === 'city' ? t('panel.inhabitants', { n: fmtNumber(u.pop) }) : tn('count.munis', u.munis.length))),
         countBadge(companies.byUnit.get(`${st.uf}/${u.id}`)?.length ?? 0))))),
-    noUnitSection(companies.noUnitByUF.get(st.uf), openCompany));
+    noUnitSection(unplaced(st.uf, stateDoc, companies), openCompany));
+}
+
+/** Empresas do estado fora de qualquer região do mapa: sem cidade
+ *  identificada ou (por segurança) com uma região que o mapa não tem. */
+function unplaced(uf, stateDoc, companies) {
+  const ids = new Set(stateDoc.units.map((u) => u.id));
+  return (companies.byUF.get(uf) ?? []).filter((c) => !c.unit || !ids.has(c.unit));
 }
 
 function noUnitSection(list, openCompany) {

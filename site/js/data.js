@@ -4,7 +4,11 @@ const cache = new Map();
 
 function getJSON(url) {
   if (!cache.has(url)) {
-    const p = fetch(url).then((r) => {
+    // no-cache: o navegador sempre confere com o servidor (304 se nada mudou).
+    // Sem isso, logo após uma publicação ele podia juntar o companies.json novo
+    // com mapas antigos em cache, cujos ids de região já não existem, e a soma
+    // das regiões ficava menor que o total do estado.
+    const p = fetch(url, { cache: 'no-cache' }).then((r) => {
       if (!r.ok) throw new Error(`${r.status} ao carregar ${url}`);
       return r.json();
     });
@@ -62,7 +66,6 @@ export async function loadCompanies(geo) {
   const byUF = new Map();
   const byUnit = new Map(); // chave: `${uf}/${unitId}`
   const byRegion = new Map();
-  const noUnitByUF = new Map(); // empresas com UF mas sem cidade identificada
   const noLocation = []; // empresas sem UF
   for (const c of list) {
     byId.set(c.id, c);
@@ -73,7 +76,6 @@ export async function loadCompanies(geo) {
     push(byUF, c.uf, c);
     push(byRegion, c.region, c);
     if (c.unit) push(byUnit, `${c.uf}/${c.unit}`, c);
-    else push(noUnitByUF, c.uf, c);
   }
   return {
     sample: Boolean(doc.sample),
@@ -85,7 +87,6 @@ export async function loadCompanies(geo) {
     byUF,
     byUnit,
     byRegion,
-    noUnitByUF,
     noLocation,
   };
 }
