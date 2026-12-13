@@ -12,3 +12,6 @@ tools/.cache/
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Saídas do Alibaba Open Code Review (modo delegado)
+.ocr-delegate/

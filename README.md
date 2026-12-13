@@ -4,7 +4,7 @@ This is the embedded brazil roadmap, a place to find companies in the field and 
 
 Mapa interativo das empresas e centros de pesquisa que desenvolvem **sistemas embarcados, firmware, hardware e FPGA no Brasil**. A navegação é hierárquica (país → região → estado → cidade), há busca por nome, estado e área de atuação, e o site está em português, inglês e espanhol.
 
-> **Status:** site integrado ao `database.csv` (3.405 registros). Próximos passos: revisão de código, testes e publicação.
+> **Status:** site integrado ao `database.csv` (3.405 registros), revisado (Alibaba OCR) e testado (13 testes em `tests/`). Próximo passo: publicação no GitHub Pages.
 > Acompanhe em [docs/etapas/](docs/etapas/README.md).
 
 ## Atualizar a base de empresas

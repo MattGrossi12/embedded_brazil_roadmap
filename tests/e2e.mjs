@@ -1,0 +1,104 @@
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import net from 'node:net';
+import assert from 'node:assert/strict';
+import { test, before, after } from 'node:test';
+import { chromium } from '../node_modules/playwright-core/index.mjs';
+
+const requestedPort = Number(process.env.E2E_PORT ?? 0);
+let port;
+let server;
+let browser;
+let page;
+
+async function findFreePort() {
+  if (requestedPort > 0) return requestedPort;
+  const probe = net.createServer();
+  await new Promise((resolve, reject) => {
+    probe.once('error', reject);
+    probe.listen(0, '127.0.0.1', resolve);
+  });
+  const address = probe.address();
+  port = address.port;
+  await new Promise((resolve, reject) => {
+    probe.close((err) => (err ? reject(err) : resolve()));
+  });
+  return port;
+}
+
+before(async () => {
+  port = await findFreePort();
+  server = spawn(process.platform === 'win32' ? 'python' : 'python3', ['-m', 'http.server', String(port), '--bind', '127.0.0.1', '--directory', 'site'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  const deadline = Date.now() + 5000;
+  while (Date.now() < deadline) {
+    try {
+      const response = await fetch(`http://127.0.0.1:${port}/`);
+      if (response.ok) break;
+    } catch { /* processo ainda iniciando */ }
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  if (Date.now() >= deadline) throw new Error('servidor HTTP não iniciou em 5s');
+  browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+  page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+});
+
+after(async () => { await browser?.close(); server?.kill(); });
+
+test('site navigates, searches, translates, and has no site failures', async () => {
+  const consoleErrors = [];
+  const failed = [];
+  page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
+  page.on('requestfailed', (r) => { if (new URL(r.url()).hostname === '127.0.0.1') failed.push(r.url()); });
+  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle' });
+  await page.locator('#map-status').waitFor({ state: 'hidden' });
+  const region = page.locator('#map [data-kind="region"].interactive').first();
+  await region.click();
+  assert.match(page.url(), /#\/r\//);
+  await page.locator('#map [data-kind="state"].interactive').first().click();
+  assert.match(page.url(), /#\/s\/[A-Z]{2}$/);
+  await page.locator('#map [data-kind="unit"].interactive').first().click();
+  assert.match(page.url(), /#\/s\/[A-Z]{2}\/[cr]\d{7}$/);
+  await page.locator('#map').click({ button: 'right' });
+  assert.match(page.url(), /#\/s\/[A-Z]{2}$/);
+  await page.getByRole('button', { name: /Voltar|Back/ }).click();
+  assert.match(page.url(), /#\/r\//);
+  await page.locator('#breadcrumb a').last().click();
+  assert.match(page.url(), /#\/$/);
+  // Campinas is a known populated unit in the generated data.
+  await page.goto(`http://127.0.0.1:${port}/#/s/SP/c3509502`, { waitUntil: 'networkidle' });
+  await page.locator('#panel .company-item').first().waitFor();
+  await page.locator('#panel .company-item').first().click();
+  await page.locator('#company-dialog').waitFor({ state: 'visible' });
+  await page.getByRole('button', { name: /Ver no mapa|Show on map/ }).click();
+  assert.match(page.url(), /#\/s\/[A-Z]{2}\/[cr]\d{7}$/);
+  const allCount = Number((await page.locator('[data-role=count]').textContent()).replace(/\D/g, ''));
+  const search = page.locator('input[name=q]');
+  await search.fill('novus');
+  await page.waitForTimeout(250);
+  const novusCards = page.locator('.result-card');
+  assert.ok(await novusCards.count() > 0);
+  for (const name of await novusCards.locator('.result-name').allTextContents()) {
+    assert.match(name, /novus/i);
+  }
+
+  await page.locator('select[name=uf]').selectOption('SP');
+  const spCards = page.locator('.result-card');
+  assert.ok(await spCards.count() > 0);
+  for (const location of await spCards.locator('.result-loc').allTextContents()) {
+    assert.match(location, /\bSP\b/);
+  }
+
+  await page.getByRole('button', { name: /Limpar filtros|Clear filters/ }).click();
+  await page.waitForTimeout(50);
+  assert.equal(await search.inputValue(), '');
+  assert.equal(await page.locator('select[name=uf]').inputValue(), '');
+  const restoredCount = Number((await page.locator('[data-role=count]').textContent()).replace(/\D/g, ''));
+  assert.equal(restoredCount, allCount);
+  await page.locator('[data-lang="en"]').click();
+  assert.equal(await page.locator('html').getAttribute('lang'), 'en-US');
+  assert.match(await page.locator('body').innerText(), /Map|Find companies/);
+  await page.locator('[data-lang="es"]').click();
+  assert.equal(await page.locator('html').getAttribute('lang'), 'es-MX');
+  assert.equal(consoleErrors.length, 0, consoleErrors.join('\n'));
+  assert.equal(failed.length, 0, failed.join('\n'));
+});
