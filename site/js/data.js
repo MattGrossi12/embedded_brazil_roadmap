@@ -42,22 +42,50 @@ export const compareText = (a, b) => collator.compare(a, b);
 export async function loadCompanies(geo) {
   const doc = await getJSON('data/companies.json');
   const regionOf = new Map(geo.states.map((s) => [s.uf, s.region]));
-  const list = doc.companies
+  const list = (Array.isArray(doc.companies) ? doc.companies : [])
     .filter((c) => c && c.id && c.name)
-    .map((c) => ({ ...c, region: regionOf.get(c.uf) ?? null, _q: normalize(`${c.name} ${c.legalName ?? ''} ${c.city ?? ''}`) }))
+    .map((c) => {
+      const uf = regionOf.has(c.uf) ? c.uf : null;
+      return {
+        ...c,
+        uf,
+        areas: Array.isArray(c.areas) ? c.areas : c.area ? [c.area] : [],
+        region: uf ? regionOf.get(uf) : null,
+        _q: normalize(`${c.name} ${c.legalName ?? ''} ${c.city ?? ''}`),
+      };
+    })
     .sort(byName);
 
   const byId = new Map();
   const byUF = new Map();
   const byUnit = new Map(); // chave: `${uf}/${unitId}`
   const byRegion = new Map();
+  const noUnitByUF = new Map(); // empresas com UF mas sem cidade identificada
+  const noLocation = []; // empresas sem UF
   for (const c of list) {
     byId.set(c.id, c);
+    if (!c.uf) {
+      noLocation.push(c);
+      continue;
+    }
     push(byUF, c.uf, c);
+    push(byRegion, c.region, c);
     if (c.unit) push(byUnit, `${c.uf}/${c.unit}`, c);
-    if (c.region) push(byRegion, c.region, c);
+    else push(noUnitByUF, c.uf, c);
   }
-  return { sample: Boolean(doc.sample), list, byId, byUF, byUnit, byRegion };
+  return {
+    sample: Boolean(doc.sample),
+    generatedAt: doc.generatedAt ?? null,
+    areaLabels: doc.areas ?? {},
+    classLabels: doc.classes ?? {},
+    list,
+    byId,
+    byUF,
+    byUnit,
+    byRegion,
+    noUnitByUF,
+    noLocation,
+  };
 }
 
 function push(map, key, value) {

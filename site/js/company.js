@@ -3,6 +3,7 @@
 import { h, safeUrl, displayHost } from './dom.js';
 import { t } from './i18n.js';
 import { REGION_COLORS } from './map.js';
+import { areaLabel, classLabel } from './labels.js';
 
 let dialog;
 let current = null;
@@ -56,11 +57,12 @@ function render(c) {
         c.legalName && c.legalName !== c.name ? h('p', { class: 'muted' }, c.legalName) : null),
       h('button', { class: 'dialog-close', type: 'button', 'aria-label': t('company.close'), onclick: () => dialog.close() }, '×')),
     h('div', { class: 'chips' },
-      c.area ? h('span', { class: 'chip chip-area' }, t(`area.${c.area}`)) : null,
+      c.areas.map((a) => h('span', { class: 'chip chip-area' }, areaLabel(a))),
       c.fpga === true ? h('span', { class: 'chip chip-fpga' }, 'FPGA') : null),
     c.description ? h('p', { class: 'company-desc' }, c.description) : null,
     h('dl', { class: 'company-fields' },
-      field('company.location', location),
+      field('company.location', location || t('company.noLocation')),
+      field('company.classe', c.classe ? classLabel(c.classe) : null),
       field('company.mapUnit', mapUnit),
       field('company.segment', c.segment),
       field('company.unitType', c.siteType),

@@ -6,6 +6,7 @@ import { t, tn, fmtNumber } from './i18n.js';
 import { REGION_COLORS, unitName } from './map.js';
 import { compareText } from './data.js';
 import { routeFor } from './router.js';
+import { areaLabel } from './labels.js';
 
 const dot = (region) => h('span', { class: 'region-dot', style: `--dot:${REGION_COLORS[region] ?? '#999'}`, 'aria-hidden': 'true' });
 
@@ -25,6 +26,13 @@ export function renderPanel(root, ctx) {
   root.replaceChildren(content);
 }
 
+function companyList(list, openCompany) {
+  return h('ul', { class: 'company-list' }, list.map((c) => h('li', {},
+    h('button', { type: 'button', class: 'company-item', onclick: () => openCompany(c) },
+      h('strong', {}, c.name),
+      h('small', {}, [c.city, ...c.areas.map(areaLabel)].filter(Boolean).join(' · '))))));
+}
+
 function countryPanel({ geo, companies }) {
   return h('div', { class: 'panel-body' },
     h('h2', { class: 'panel-title' }, t('panel.country.title')),
@@ -39,7 +47,10 @@ function countryPanel({ geo, companies }) {
           h('strong', {}, t(`region.${r.id}`)),
           h('small', {}, tn('count.states', r.states.length))),
         countBadge(n)));
-    })));
+    })),
+    companies.noLocation.length
+      ? h('p', { class: 'muted small panel-note' }, t('panel.noLocation', { n: fmtNumber(companies.noLocation.length) }))
+      : null);
 }
 
 function regionPanel({ view, geo, companies }) {
@@ -57,7 +68,7 @@ function regionPanel({ view, geo, companies }) {
         countBadge(companies.byUF.get(s.uf)?.length ?? 0))))));
 }
 
-function statePanel({ view, geo, stateDoc, companies }) {
+function statePanel({ view, geo, stateDoc, companies, openCompany }) {
   const st = geo.states.find((s) => s.uf === view.uf);
   const units = [...stateDoc.units].sort((a, b) => compareText(a.core, b.core));
   const pop = units.reduce((acc, u) => acc + u.pop, 0);
@@ -73,7 +84,15 @@ function statePanel({ view, geo, stateDoc, companies }) {
         h('span', { class: 'nav-text' },
           h('strong', {}, unitName(u)),
           h('small', {}, u.type === 'city' ? t('panel.inhabitants', { n: fmtNumber(u.pop) }) : tn('count.munis', u.munis.length))),
-        countBadge(companies.byUnit.get(`${st.uf}/${u.id}`)?.length ?? 0))))));
+        countBadge(companies.byUnit.get(`${st.uf}/${u.id}`)?.length ?? 0))))),
+    noUnitSection(companies.noUnitByUF.get(st.uf), openCompany));
+}
+
+function noUnitSection(list, openCompany) {
+  if (!list?.length) return null;
+  return h('details', { class: 'no-unit' },
+    h('summary', {}, `${t('panel.noUnit')} (${fmtNumber(list.length)})`),
+    companyList(list, openCompany));
 }
 
 function unitPanel({ view, geo, stateDoc, companies, openCompany }) {
@@ -95,10 +114,5 @@ function unitPanel({ view, geo, stateDoc, companies, openCompany }) {
         h('p', {}, munis.join(', ')))
       : null,
     h('h3', { class: 'panel-sub' }, t('panel.companies')),
-    list.length
-      ? h('ul', { class: 'company-list' }, list.map((c) => h('li', {},
-        h('button', { type: 'button', class: 'company-item', onclick: () => openCompany(c) },
-          h('strong', {}, c.name),
-          h('small', {}, [c.city, c.area ? t(`area.${c.area}`) : null].filter(Boolean).join(' · '))))))
-      : h('p', { class: 'empty' }, t('panel.empty')));
+    list.length ? companyList(list, openCompany) : h('p', { class: 'empty' }, t('panel.empty')));
 }

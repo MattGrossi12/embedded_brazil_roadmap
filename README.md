@@ -4,8 +4,16 @@ This is the embedded brazil roadmap, a place to find companies in the field and 
 
 Mapa interativo das empresas e centros de pesquisa que desenvolvem **sistemas embarcados, firmware, hardware e FPGA no Brasil**. A navegação é hierárquica (país → região → estado → cidade), há busca por nome, estado e área de atuação, e o site está em português, inglês e espanhol.
 
-> **Status:** rascunho do front-end pronto, com dados fictícios. Próximo passo: integração com o `database.csv`.
+> **Status:** site integrado ao `database.csv` (3.405 registros). Próximos passos: revisão de código, testes e publicação.
 > Acompanhe em [docs/etapas/](docs/etapas/README.md).
+
+## Atualizar a base de empresas
+
+1. Substitua o `database.csv`.
+2. Opcional: `python tools/build_companies.py` para conferir o relatório e ver o resultado localmente.
+3. Faça commit e push. Na `main`, o GitHub Actions regenera os dados e publica o site.
+
+Detalhes: [docs/etapas/05-integracao-database.md](docs/etapas/05-integracao-database.md).
 
 ## Ver o site localmente
 
@@ -19,10 +27,10 @@ python -m http.server 8000 --directory site
 | Caminho | Conteúdo |
 | --- | --- |
 | [`site/`](site/README.md) | O site (HTML/CSS/JS estático), publicado no GitHub Pages |
-| [`tools/`](tools/README.md) | Scripts que geram os dados e assets do site (geodados do IBGE, fundo de circuito, dados de exemplo) |
+| [`tools/`](tools/README.md) | Scripts que geram os dados e assets do site (empresas a partir do CSV, geodados do IBGE, fundo de circuito) |
 | [`docs/etapas/`](docs/etapas/README.md) | Diário de desenvolvimento: um README por etapa |
 | `database.csv` | **Base de referência** das empresas (fonte única dos dados do site) |
-| `.github/workflows/pages.yml` | Deploy automático de `site/` no GitHub Pages a cada push na `main` |
+| `.github/workflows/pages.yml` | Regenera os dados a partir do `database.csv` e publica `site/` no GitHub Pages a cada push na `main` |
 | `MCP-tools.md` | Referência de ferramentas externas (assets 2D/3D, revisão de código) |
 | demais arquivos e pastas | Rascunhos da pesquisa que originou a base: bases intermediárias, scripts de consolidação, lotes de validação e relatórios |
 

@@ -1,5 +1,10 @@
-# Publica a pasta site/ no GitHub Pages.
-# Roda em push na main (apenas quando site/ ou este arquivo mudam) ou manualmente.
+# Publica o site no GitHub Pages.
+#
+# Antes de publicar, regenera site/data/companies.json a partir do
+# database.csv: para atualizar o site com uma base nova basta substituir o
+# database.csv e dar push na main.
+#
+# Roda em push na main (quando o CSV, o site ou os scripts mudam) ou manualmente.
 # Pré-requisito único: Settings > Pages > Source = "GitHub Actions".
 name: Deploy do site (GitHub Pages)
 
@@ -7,7 +12,9 @@ on:
   push:
     branches: [main]
     paths:
+      - 'database.csv'
       - 'site/**'
+      - 'tools/build_companies.py'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -28,6 +35,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - name: Gerar companies.json a partir do database.csv
+        run: python3 tools/build_companies.py database.csv
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

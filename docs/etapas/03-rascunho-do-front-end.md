@@ -1,6 +1,6 @@
 # Etapa 03 — Rascunho do front-end
 
-**Data:** 2026-12-13 · **Pasta:** [`site/`](../../site/) · **Status:** aguardando aprovação visual antes de integrar o `database.csv`
+**Data:** 2026-12-13 · **Pasta:** [`site/`](../../site/) · **Status:** aprovado pelo usuário, com ajustes (ver etapas 04 e 05)
 
 ## Objetivo
 

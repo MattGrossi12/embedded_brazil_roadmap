@@ -27,11 +27,13 @@ site/
 │   ├── router.js         rotas no hash (#/r/SE, #/s/SP, #/s/SP/c3509502)
 │   ├── i18n.js           dicionários PT / EN / ES e formatação por localidade
 │   ├── data.js           carregamento e índices (por UF, região e unidade)
+│   ├── labels.js         rótulos de área/classe (tradução ou texto original do CSV)
+│   ├── pcb.js            gerador procedural das trilhas de PCB dentro do mapa
 │   └── dom.js            helper h() sem innerHTML + validação de URLs
 ├── data/
 │   ├── geo/brasil.json   regiões e estados (gerado por tools/build_geo.py)
 │   ├── geo/uf/<UF>.json  cidades e agrupamentos de cada estado (idem)
-│   └── companies.json    empresas (no rascunho: fictícias, "sample": true)
+│   └── companies.json    empresas (gerado do database.csv por tools/build_companies.py)
 └── assets/               fundo de circuito, bandeiras e favicon (SVG)
 ```
 
@@ -48,9 +50,14 @@ Ids de unidade: `c` + código IBGE para cidade isolada; `r` + código IBGE da ma
 
 ## Contrato de dados: `data/companies.json`
 
+Gerado por `tools/build_companies.py`; não edite à mão. Campos vazios são omitidos.
+
 ```json
 {
   "sample": false,
+  "generatedAt": "2026-12-13T12:00:00Z",
+  "areas": { "produto_proprio": "Produto próprio" },
+  "classes": { "comercial": "Empresas que produzem suas soluções para comercializar livremente" },
   "companies": [
     {
       "id": "string única",
@@ -59,7 +66,8 @@ Ids de unidade: `c` + código IBGE para cidade isolada; `r` + código IBGE da ma
       "cnpj": "00.000.000/0000-00",
       "uf": "SP", "city": "Campinas", "muni": "3509502",
       "unit": "c3509502", "unitCore": "Campinas", "unitKind": "city | group",
-      "area": "produto_proprio | desenvolvimento | fabricacao_ems | ict | design_house | candidata",
+      "areas": ["produto_proprio"],
+      "classe": "comercial",
       "segment": "texto livre", "fpga": true, "size": "micro | pequena | media | grande | multinacional | desconhecido",
       "siteType": "Matriz | Filial | …", "description": "texto",
       "site": "https://…", "linkedin": "https://…", "instagram": "https://…"
@@ -68,7 +76,12 @@ Ids de unidade: `c` + código IBGE para cidade isolada; `r` + código IBGE da ma
 }
 ```
 
-Com `"sample": true`, o site exibe o aviso de dados fictícios.
+Com `"sample": true`, o site exibe o aviso de dados fictícios. Empresas sem `unit` ficam na seção "sem cidade identificada" do estado; sem `uf`, aparecem só na busca.
+
+## Interação
+
+- Clique esquerdo: desce um nível. **Clique direito: volta um nível.** O botão "Voltar" e o breadcrumb fazem o mesmo.
+- Teclado: Tab percorre as áreas clicáveis do mapa; Enter/Espaço ativam.
 
 ## Decisões
 
