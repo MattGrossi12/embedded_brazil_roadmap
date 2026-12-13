@@ -26,7 +26,7 @@ O rodapé ganhou uma linha com o LinkedIn do autor e o perfil do GitHub, que exi
 - https://www.linkedin.com/in/matheus-grossi/
 - https://github.com/MattGrossi12
 
-O texto "Perfil no GitHub" é traduzido (`footer.profile`).
+Os textos dos links são fixos nos três idiomas: "LinkedIn" e "Github profile".
 
 ## Verificação
 

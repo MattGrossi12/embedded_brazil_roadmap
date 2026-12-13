@@ -118,7 +118,6 @@ const DICT = {
     'about.sources': 'Fontes: malhas territoriais e Censo 2022 do IBGE; base de empresas compilada pelo projeto.',
     'footer.madeBy': 'Feito por',
     'footer.repo': 'Código no GitHub',
-    'footer.profile': 'Perfil no GitHub',
     'signature': 'Feito por: Matheus Grossi',
   },
   en: {
@@ -232,7 +231,6 @@ const DICT = {
     'about.sources': 'Sources: IBGE territorial meshes and 2022 Census; company database compiled by the project.',
     'footer.madeBy': 'Made by',
     'footer.repo': 'Code on GitHub',
-    'footer.profile': 'GitHub profile',
     'signature': 'Made by: Matheus Grossi',
   },
   es: {
@@ -346,7 +344,6 @@ const DICT = {
     'about.sources': 'Fuentes: mallas territoriales y Censo 2022 del IBGE; base de empresas compilada por el proyecto.',
     'footer.madeBy': 'Hecho por',
     'footer.repo': 'Código en GitHub',
-    'footer.profile': 'Perfil en GitHub',
     'signature': 'Hecho por: Matheus Grossi',
   },
 };
