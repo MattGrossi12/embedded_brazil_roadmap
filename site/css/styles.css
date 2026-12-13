@@ -258,7 +258,7 @@ select {
 
 .map-inner {
   border: 2px solid #1b1f2e;
-  background: #fff;
+  background: var(--surface);
 }
 
 .map-toolbar {
@@ -306,7 +306,8 @@ select {
   --map-h: clamp(420px, 74vh, 780px);
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 50%, #ffffff 0%, #f1f4fb 52%, #e4e9f4 100%);
+  /* a "água" em volta do mapa usa o mesmo cinza do painel lateral */
+  background: var(--surface);
 }
 
 .circuit-bg {
@@ -771,7 +772,7 @@ svg[data-level='country'] .signature {
   place-items: center;
   margin: 0;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--on-bg-muted);
 }
 
 .map-status[hidden] {
@@ -1186,10 +1187,12 @@ svg[data-level='country'] .signature {
 /* ------------------------------------------------------------------ */
 /* Superfícies escuras: painel lateral, barra do topo e caixas da busca */
 /* ------------------------------------------------------------------ */
-/* Redefine as variáveis de texto/borda dentro dessas caixas; o mapa e o
-   diálogo da empresa continuam brancos. */
+/* Redefine as variáveis de texto/borda dentro dessas caixas; o diálogo da
+   empresa continua branco. */
 .side-panel,
 .topbar,
+.map-toolbar,
+.map-hint,
 .filters,
 .result-card,
 .search-section .btn-outline {
@@ -1204,6 +1207,19 @@ svg[data-level='country'] .signature {
 
 .topbar {
   background: rgba(58, 61, 67, 0.94);
+}
+
+/* barras de cima (navegação) e de baixo (dica) do mapa */
+.map-toolbar .btn-ghost:hover {
+  background: var(--surface-hover);
+}
+
+.map-toolbar .breadcrumb a {
+  border-bottom-color: rgba(236, 238, 243, 0.35);
+}
+
+.map-toolbar .breadcrumb a:hover {
+  color: var(--accent);
 }
 
 /* o logo (mesmo arquivo do favicon) é azul-escuro: ganha um selo claro */
@@ -1485,10 +1501,10 @@ svg[data-level='country'] .signature {
   }
 }
 
-/* Seis idiomas: abaixo de 1180px a aba mostra só as bandeiras (o nome
+/* Sete idiomas: abaixo de 1240px a aba mostra só as bandeiras (o nome
    completo continua no title/aria-label) e abaixo de 1040px o menu
    desce para uma segunda linha. */
-@media (max-width: 1180px) {
+@media (max-width: 1240px) {
   .lang-tab button {
     padding: 5px 7px;
   }

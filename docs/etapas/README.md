@@ -25,3 +25,6 @@ Cada etapa do desenvolvimento do site tem um README próprio, com objetivo, deci
 | 19 | [Atualização da base (3.226 registros)](19-atualizacao-da-base-3226.md) | concluída |
 | 20 | [Ampliação EMBRAPII (3.237 registros)](20-ampliacao-embrapii.md) | concluída |
 | 21 | [Botão de tela cheia no alto e moldura cinza](21-botao-no-alto-e-moldura-cinza.md) | concluída |
+| 22 | [Quéchua e bandeira da Argentina para o espanhol](22-quechua.md) | concluída |
+| 23 | [Padronização dos nomes na base](23-padronizacao-de-nomes.md) | concluída |
+| 24 | [Água e barras do mapa em cinza](24-agua-e-barras-cinza.md) | concluída |

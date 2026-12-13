@@ -106,8 +106,9 @@ class Board:
             f'width="{SIZE}" height="{SIZE}" fill="none" stroke="#5f7db3" '
             f'stroke-linecap="round" stroke-linejoin="round">'
             f'<g stroke-width="2.4">{traces}</g>'
-            f'<g stroke-width="2.2" fill="#ffffff">{vias}{pads}</g>'
-            f'<g stroke-width="2.6" fill="#eef2fa">{"".join(self.chips)}</g>'
+            # preenchimento no cinza do fundo do mapa (--surface): só o contorno aparece
+            f'<g stroke-width="2.2" fill="#3a3d43">{vias}{pads}</g>'
+            f'<g stroke-width="2.6" fill="#3a3d43">{"".join(self.chips)}</g>'
             f"</svg>"
         )
 
