@@ -1,6 +1,6 @@
 // Ponto de entrada do site.
 
-import { initLang, setLang, getLang, t, tn, locale, fmtNumber } from './i18n.js';
+import { initLang, setLang, getLang, t, tn, fmtDate, fmtNumber } from './i18n.js';
 import { loadGeo, loadState, loadCompanies, loadNeighbors } from './data.js';
 import { BrazilMap, unitName } from './map.js';
 import { renderPanel } from './panel.js';
@@ -153,7 +153,7 @@ function renderUpdated() {
     return;
   }
   el.textContent = t('footer.updated', {
-    date: when.toLocaleDateString(locale(), { day: '2-digit', month: 'long', year: 'numeric' }),
+    date: fmtDate(when),
     n: fmtNumber(companies.list.length),
   });
   el.hidden = false;

@@ -130,6 +130,7 @@ select {
 
 .mainnav a {
   padding: 6px 12px;
+  white-space: nowrap;
   border-radius: 999px;
   text-decoration: none;
   font-weight: 500;
@@ -936,7 +937,8 @@ svg[data-level='country'] .signature {
 .field {
   display: grid;
   gap: 4px;
-  min-width: 200px;
+  min-width: min(200px, 100%);
+  max-width: 100%;
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--ink-2);
@@ -948,6 +950,9 @@ svg[data-level='country'] .signature {
 
 .field input,
 .field select {
+  /* opções longas (ex.: em guarani) não alargam a página no celular */
+  min-width: 0;
+  max-width: 100%;
   height: 42px;
   padding: 0 12px;
   border: 1px solid #cfd6e4;
@@ -1383,14 +1388,23 @@ svg[data-level='country'] .signature {
   }
 }
 
-@media (max-width: 720px) {
+/* Seis idiomas: abaixo de 1180px a aba mostra só as bandeiras (o nome
+   completo continua no title/aria-label) e abaixo de 1040px o menu
+   desce para uma segunda linha. */
+@media (max-width: 1180px) {
+  .lang-tab button {
+    padding: 5px 7px;
+  }
+
+  .lang-tab button span {
+    display: none;
+  }
+}
+
+@media (max-width: 1040px) {
   .topbar {
     flex-wrap: wrap;
     gap: 8px 12px;
-  }
-
-  .brand span {
-    font-size: 0.95rem;
   }
 
   .mainnav {
@@ -1402,9 +1416,11 @@ svg[data-level='country'] .signature {
   .lang-tab {
     margin-left: auto;
   }
+}
 
-  .lang-tab button span {
-    display: none;
+@media (max-width: 720px) {
+  .brand span {
+    font-size: 0.95rem;
   }
 
   #map {

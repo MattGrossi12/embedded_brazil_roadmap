@@ -89,4 +89,4 @@ Com `"sample": true`, o site exibe o aviso de dados fictícios. Empresas sem `un
 - **Segurança:** todo texto vindo dos dados entra no DOM via `textContent` (helper `h()`); links passam por `safeUrl()`, que só aceita `http(s)`.
 - **Acessibilidade:** elementos clicáveis do SVG recebem `tabindex`, `role="button"` e `aria-label`; Enter/Espaço ativam. O painel lateral oferece a mesma navegação em lista. `prefers-reduced-motion` desliga as animações.
 - **Rótulos:** o tamanho da fonte é recalculado após cada zoom para ficar constante na tela, e um algoritmo guloso esconde rótulos que se sobrepõem (as unidades com empresas têm prioridade).
-- **Idioma:** é escolhido pela aba de bandeiras (canto superior direito), fica salvo em `localStorage` e, na primeira visita, segue o idioma do navegador.
+- **Idioma:** português, inglês, espanhol, francês, neerlandês ou guarani. É escolhido pela aba de bandeiras (canto superior direito), fica salvo em `localStorage` e, na primeira visita, segue o idioma do navegador.

@@ -126,6 +126,11 @@ test('site navigates, searches, translates, and has no site failures', async () 
   assert.match(await page.locator('body').innerText(), /Map|Find companies/);
   await page.locator('[data-lang="es"]').click();
   assert.equal(await page.locator('html').getAttribute('lang'), 'es-MX');
+  for (const [code, htmlLang, word] of [['fr', 'fr-GF', /Carte/], ['nl', 'nl-SR', /Kaart/], ['gn', 'gn', /Yvy ra'ãnga/]]) {
+    await page.locator(`[data-lang="${code}"]`).evaluate((b) => b.click());
+    assert.equal(await page.locator('html').getAttribute('lang'), htmlLang);
+    assert.match(await page.locator('.mainnav').innerText(), word);
+  }
   assert.equal(consoleErrors.length, 0, consoleErrors.join('\n'));
   assert.equal(failed.length, 0, failed.join('\n'));
 });

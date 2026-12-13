@@ -18,7 +18,7 @@ Entregar o front-end completo com **dados fictícios**, para validar layout, nav
 | Busca com filtros | Nome (sem acento, vários termos), estado, área de atuação; resultados em cartões com "Mostrar mais" |
 | Fundo de circuitos integrados | `assets/circuit-bg.svg` gerado proceduralmente, com esmaecimento circular atrás do mapa (como no pôster) |
 | Nome do autor | "Feito por: Matheus Grossi" na diagonal sobre o centro-norte do mapa, na mesma posição e estilo (laranja com contorno escuro) do Brazil Silicon Roadmap; traduzido nos 3 idiomas |
-| Idiomas PT / EN / ES | Aba com as bandeiras do Brasil, dos EUA e do México no canto superior direito (o México foi trocado pelo Peru na etapa 12); escolha salva no navegador |
+| Idiomas PT / EN / ES | Aba com as bandeiras do Brasil, dos EUA e do México no canto superior direito (o México foi trocado pelo Peru na etapa 12; na etapa 13 os EUA deram lugar à Guiana e entraram francês, neerlandês e guarani); escolha salva no navegador |
 | Identidade visual | Cores das regiões, título em fonte cursiva (Dancing Script) e moldura quadriculada preta e branca, como no pôster original |
 
 ## Assets 2D e ferramentas externas
