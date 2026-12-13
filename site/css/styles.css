@@ -310,28 +310,28 @@ select {
   background: var(--surface);
 }
 
-.circuit-bg {
-  position: absolute;
-  inset: 0;
-  background: url('../assets/circuit-bg.svg') center / 760px repeat;
-  opacity: 0.55;
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0 34%, rgba(0, 0, 0, 0.35) 52%, transparent 70%);
-  mask-image: radial-gradient(circle at 50% 50%, #000 0 34%, rgba(0, 0, 0, 0.35) 52%, transparent 70%);
+/* Esfera do planeta atrás da América do Sul (desenhada em js/map.js, nas
+   coordenadas do mapa: acompanha o zoom e o arraste). O fundo de circuito
+   fica na superfície dela; fora da esfera, só o cinza do painel. */
+.layer-globe {
   pointer-events: none;
 }
 
-/* halo circular atrás do mapa */
-.map-stage::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(92%, 760px);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.0) 55%, rgba(163, 135, 232, 0.10) 70%, rgba(79, 195, 247, 0.0) 72%);
-  pointer-events: none;
+.globe-base {
+  fill: var(--surface);
+  stroke: rgba(163, 135, 232, 0.28);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.globe-circuit {
+  opacity: 0.55;
+  transition: opacity 0.35s;
+}
+
+/* fora do nível do país o zoom engrossaria demais as trilhas do circuito */
+svg:not([data-level='country']) .globe-circuit {
+  opacity: 0;
 }
 
 #map {

@@ -16,7 +16,7 @@ Entregar o front-end completo com **dados fictícios**, para validar layout, nav
 | Lista alfabética de empresas ao clicar na cidade | Painel lateral, ordenado com `Intl.Collator('pt-BR')` |
 | Detalhes ao clicar no nome | Diálogo modal com localização, área, segmento, porte, FPGA, CNPJ, links e "Ver no mapa" |
 | Busca com filtros | Nome (sem acento, vários termos), estado, área de atuação; resultados em cartões com "Mostrar mais" |
-| Fundo de circuitos integrados | `assets/circuit-bg.svg` gerado proceduralmente, com esmaecimento circular atrás do mapa (como no pôster) |
+| Fundo de circuitos integrados | `assets/circuit-bg.svg` gerado proceduralmente, com esmaecimento circular atrás do mapa (como no pôster). Desde a etapa 25, o circuito fica na superfície de uma esfera presa ao continente |
 | Nome do autor | "Feito por: Matheus Grossi" na diagonal sobre o centro-norte do mapa, na mesma posição e estilo (laranja com contorno escuro) do Brazil Silicon Roadmap; traduzido nos 3 idiomas |
 | Idiomas PT / EN / ES | Aba com as bandeiras do Brasil, dos EUA e do México no canto superior direito (o México foi trocado pelo Peru na etapa 12; na etapa 13 os EUA deram lugar à Guiana e entraram francês, neerlandês e guarani); escolha salva no navegador |
 | Identidade visual | Cores das regiões, título em fonte cursiva (Dancing Script) e moldura quadriculada preta e branca, como no pôster original |

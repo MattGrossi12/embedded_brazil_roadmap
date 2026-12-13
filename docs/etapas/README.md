@@ -28,3 +28,4 @@ Cada etapa do desenvolvimento do site tem um README próprio, com objetivo, deci
 | 22 | [Quéchua e bandeira da Argentina para o espanhol](22-quechua.md) | concluída |
 | 23 | [Padronização dos nomes na base](23-padronizacao-de-nomes.md) | concluída |
 | 24 | [Água e barras do mapa em cinza](24-agua-e-barras-cinza.md) | concluída |
+| 25 | [Esfera do planeta presa ao continente](25-esfera-do-planeta.md) | concluída |

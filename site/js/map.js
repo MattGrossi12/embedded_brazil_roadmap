@@ -88,6 +88,11 @@ export class BrazilMap {
     // contornos e rótulos não recebem eventos: os cliques atravessam até os
     // estados/unidades interativos.
     const defs = svgEl('defs', {}, this.svg);
+    this.defs = defs;
+    // Esfera do planeta atrás do continente (ver drawGlobe): fica nas
+    // coordenadas do mapa, então acompanha o zoom e o arraste.
+    this.gGlobe = svgEl('g', { class: 'layer-globe', 'aria-hidden': 'true' }, this.svg);
+    this.drawGlobe();
     // Países vizinhos: só adorno, abaixo do Brasil (ver setNeighbors)
     this.gNeighbors = svgEl('g', { class: 'layer-neighbors' }, this.svg);
     this.neighborPaths = new Map();
@@ -207,6 +212,51 @@ export class BrazilMap {
       this.neighborPaths.set(c.id, p);
     }
     this.refreshNeighborText();
+    this.drawGlobe();
+  }
+
+  /**
+   * Esfera atrás da América do Sul, como numa vista em corte do planeta:
+   * centrada no continente e com raio que o contém inteiro (Brasil e
+   * vizinhos), com o fundo de circuito na superfície.
+   */
+  drawGlobe() {
+    const pts = [[0, 0], [this.geo.width, 0], [0, this.geo.height], [this.geo.width, this.geo.height]];
+    if (this.neighborPaths?.size) {
+      pts.length = 0;
+      const paths = [...this.neighborPaths.values(), ...this.statePaths.values()];
+      for (const path of paths) {
+        const len = path.getTotalLength();
+        const n = Math.max(8, Math.ceil(len / 6));
+        for (let i = 0; i < n; i++) {
+          const q = path.getPointAtLength((i / n) * len);
+          pts.push([q.x, q.y]);
+        }
+      }
+    }
+    const xs = pts.map((q) => q[0]);
+    const ys = pts.map((q) => q[1]);
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+    const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    const r = 1.04 * Math.max(...pts.map(([x, y]) => Math.hypot(x - cx, y - cy)));
+
+    this.defs.querySelector('#globe-shade')?.remove();
+    this.defs.querySelector('#globe-circuit')?.remove();
+    const grad = svgEl('radialGradient', { id: 'globe-shade', cx: '42%', cy: '38%', r: '62%' }, this.defs);
+    for (const [offset, color, op] of [
+      [0, '#ffffff', 0.05], [0.7, '#ffffff', 0], [0.92, '#a387e8', 0.08], [1, '#a387e8', 0.16],
+    ]) svgEl('stop', { offset, 'stop-color': color, 'stop-opacity': op }, grad);
+    const tile = 900;
+    const pattern = svgEl('pattern', {
+      id: 'globe-circuit', patternUnits: 'userSpaceOnUse', width: tile, height: tile, x: cx, y: cy,
+    }, this.defs);
+    svgEl('image', { href: 'assets/circuit-bg.svg', width: tile, height: tile }, pattern);
+
+    this.world = null; // o limite do zoom passa a incluir a esfera inteira
+    this.gGlobe.replaceChildren();
+    svgEl('circle', { class: 'globe-base', cx, cy, r }, this.gGlobe);
+    svgEl('circle', { class: 'globe-circuit', cx, cy, r, fill: 'url(#globe-circuit)' }, this.gGlobe);
+    svgEl('circle', { class: 'globe-shade', cx, cy, r, fill: 'url(#globe-shade)' }, this.gGlobe);
   }
 
   neighborName(id) {
@@ -518,12 +568,12 @@ export class BrazilMap {
   // Zoom e arraste livres (roda do mouse, arraste, pinça no celular)  //
   // ---------------------------------------------------------------- //
 
-  /** Área máxima visível: Brasil + países vizinhos, com margem. */
+  /** Área máxima visível: Brasil, países vizinhos e a esfera, com margem. */
   worldBox() {
     if (!this.world) {
       let [x0, y0, x1, y1] = [0, 0, this.geo.width, this.geo.height];
       if (this.neighborPaths.size) {
-        const b = this.gNeighbors.getBBox();
+        const b = this.gGlobe.getBBox(); // a esfera já contém o continente inteiro
         if (b.width && b.height) {
           x0 = Math.min(x0, b.x);
           y0 = Math.min(y0, b.y);
