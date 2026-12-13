@@ -35,6 +35,9 @@ OUT_FILE = bg.OUT / "america-do-sul.json"
 # Guiana Francesa faz parte da França no Natural Earth: recorta só a parte sul-americana.
 FRENCH_GUIANA_BOX = box(-55.0, 1.5, -51.0, 6.5)
 FRENCH_GUIANA_NAMES = {"pt": "Guiana Francesa", "en": "French Guiana", "es": "Guayana Francesa"}
+# Só o continente: corta ilhas distantes (Galápagos, Ilha de Páscoa, Juan Fernández),
+# que esticariam o limite do zoom para o meio do Pacífico.
+CONTINENT_BOX = box(-82.0, -56.5, -34.0, 13.5)
 SKIP = {"BRA", "FLK"}          # Brasil vem do IBGE; Malvinas ficam fora da área visível
 FIT_DEG = 0.12                 # quanto um vizinho pode crescer para encostar no Brasil (graus)
 SIMPLIFY = 0.35                # tolerância de simplificação, em unidades SVG
@@ -81,7 +84,7 @@ def main() -> int:
         elif p.get("CONTINENT") == "South America" and iso not in SKIP:
             names = {"pt": p.get("NAME_PT") or p["NAME"], "en": p.get("NAME_EN") or p["NAME"],
                      "es": p.get("NAME_ES") or p["NAME"]}
-            picked.append((iso, names, shape(f["geometry"])))
+            picked.append((iso, names, shape(f["geometry"]).intersection(CONTINENT_BOX)))
     if ne_brazil is None:
         raise RuntimeError("Brasil não encontrado no Natural Earth")
 

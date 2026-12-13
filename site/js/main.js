@@ -42,6 +42,7 @@ async function main() {
   map = new BrazilMap($('#map'), {
     tooltip: $('#map-tooltip'),
     soon: $('#map-soon'),
+    fitButton: $('#map-fit'),
     describe,
     onActivate,
     onBack: goBack,
@@ -114,7 +115,7 @@ function renderChrome() {
 
   $('#map-back').hidden = view.level === 'country';
   $('#map-hint').textContent = view.level === 'country'
-    ? t('map.hint.country')
+    ? `${t('map.hint.country')} · ${t('map.hint.zoom')}`
     : `${t(`map.hint.${view.level}`)} · ${t('map.hint.back')}`;
   renderLegend();
   renderPanel($('#panel'), { view, geo, stateDoc, companies, openCompany });

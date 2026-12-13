@@ -14,3 +14,4 @@ Cada etapa do desenvolvimento do site tem um README próprio, com objetivo, deci
 | 08 | [Publicação no GitHub Pages](08-publicacao.md) | concluída |
 | 09 | [Ajustes pós-publicação](09-ajustes-pos-publicacao.md) | concluída |
 | 10 | [Países da América do Sul em volta do Brasil](10-paises-vizinhos.md) | concluída |
+| 11 | [Zoom livre e arraste no mapa](11-zoom-e-arraste.md) | concluída |

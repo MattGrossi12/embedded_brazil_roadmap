@@ -12,6 +12,7 @@ Completar as laterais do mapa com o traçado dos países da América do Sul. Ele
 - **Países:** 12 — Argentina, Bolívia, Chile, Colômbia, Equador, Guiana, Guiana Francesa, Paraguai, Peru, Suriname, Uruguai e Venezuela.
   - A Guiana Francesa é recortada do polígono da França.
   - As Malvinas ficam de fora, porque estão fora da área visível.
+  - Ilhas distantes do continente (Galápagos, Páscoa, Juan Fernández) são recortadas. Ver a [etapa 11](11-zoom-e-arraste.md).
 - **Nomes:** em PT/EN/ES, vindos do próprio Natural Earth (`NAME_PT`, `NAME_EN`, `NAME_ES`).
 - **Projeção:** a mesma do `brasil.json` (Mercator, largura 1000). O script recalcula os limites a partir do cache do IBGE criado pelo `build_geo.py`.
 - **Fronteira com o Brasil:** o Brasil continua sendo o do IBGE.

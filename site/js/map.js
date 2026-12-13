@@ -61,6 +61,7 @@ export class BrazilMap {
    * @param {(uf:string,unitId:string)=>number} opts.unitCount  nº de empresas por unidade
    * @param {HTMLElement} opts.tooltip
    * @param {HTMLElement} opts.soon  balão "Em breve" dos países vizinhos
+   * @param {HTMLElement} opts.fitButton  botão "Centralizar" (volta ao enquadramento do nível)
    */
   constructor(svg, opts) {
     this.svg = svg;
@@ -190,6 +191,7 @@ export class BrazilMap {
    */
   setNeighbors(doc) {
     this.neighbors = new Map(doc.countries.map((c) => [c.id, c]));
+    this.world = null; // limites do zoom passam a incluir a América do Sul
     this.gNeighbors.replaceChildren();
     this.neighborPaths.clear();
     for (const c of doc.countries) {
@@ -257,6 +259,7 @@ export class BrazilMap {
   }
 
   bindEvents() {
+    this.bindGestures();
     const target = (e) => e.target.closest?.('[data-kind].interactive');
 
     // Clique com o botão direito volta um nível (ignorado no toque longo).
@@ -271,6 +274,10 @@ export class BrazilMap {
     });
 
     this.svg.addEventListener('click', (e) => {
+      if (this.suppressClick) {
+        this.suppressClick = false;
+        return;
+      }
       const el = target(e);
       if (!el) return this.hideSoon();
       if (el.dataset.kind === 'country') return this.showSoon(el, e.clientX, e.clientY);
@@ -289,6 +296,7 @@ export class BrazilMap {
       this.opts.onActivate(el.dataset.kind, el.dataset.id);
     });
     this.svg.addEventListener('pointermove', (e) => {
+      if (this.svg.classList.contains('dragging')) return;
       const el = target(e);
       if (el !== this.hovered) {
         this.hovered = el;
@@ -395,7 +403,9 @@ export class BrazilMap {
     this.setHover(null);
     this.hideTooltip();
     this.hideSoon();
-    return this.zoomTo(this.targetBox(view, stateDoc));
+    this.levelBox = this.targetBox(view, stateDoc);
+    this.setUserMoved(false);
+    return this.zoomTo(this.levelBox);
   }
 
   setInteractive(p, on) {
@@ -464,6 +474,8 @@ export class BrazilMap {
 
   zoomTo(target) {
     cancelAnimationFrame(this.raf);
+    clearTimeout(this.labelTimer);
+    this.animating = true;
     this.gLabels.classList.add('hidden');
     const from = [...this.vb];
     const duration = this.reduceMotion ? 0 : 650;
@@ -477,6 +489,7 @@ export class BrazilMap {
         if (k < 1) {
           this.raf = requestAnimationFrame(step);
         } else {
+          this.animating = false;
           this.renderLabels();
           this.gLabels.classList.remove('hidden');
           if (this.detailKey) this.gPcbDetail.classList.remove('hidden');
@@ -485,6 +498,176 @@ export class BrazilMap {
       };
       this.raf = requestAnimationFrame(step);
     });
+  }
+
+  // ---------------------------------------------------------------- //
+  // Zoom e arraste livres (roda do mouse, arraste, pinça no celular)  //
+  // ---------------------------------------------------------------- //
+
+  /** Área máxima visível: Brasil + países vizinhos, com margem. */
+  worldBox() {
+    if (!this.world) {
+      let [x0, y0, x1, y1] = [0, 0, this.geo.width, this.geo.height];
+      if (this.neighborPaths.size) {
+        const b = this.gNeighbors.getBBox();
+        if (b.width && b.height) {
+          x0 = Math.min(x0, b.x);
+          y0 = Math.min(y0, b.y);
+          x1 = Math.max(x1, b.x + b.width);
+          y1 = Math.max(y1, b.y + b.height);
+        }
+      }
+      const pad = 0.03 * Math.max(x1 - x0, y1 - y0);
+      this.world = [x0 - pad, y0 - pad, x1 - x0 + 2 * pad, y1 - y0 + 2 * pad];
+    }
+    return this.world;
+  }
+
+  /** Converte um ponto da tela para coordenadas do SVG. */
+  clientToSvg(clientX, clientY) {
+    const ctm = this.svg.getScreenCTM();
+    if (!ctm) return null;
+    const p = new DOMPoint(clientX, clientY).matrixTransform(ctm.inverse());
+    return [p.x, p.y];
+  }
+
+  /** Mantém o viewBox dentro da área do mundo (centraliza se for maior que ela). */
+  clampView([x, y, w, h]) {
+    const [wx, wy, ww, wh] = this.worldBox();
+    const fit = (v, size, start, span) => (size >= span
+      ? start + (span - size) / 2
+      : Math.min(Math.max(v, start), start + span - size));
+    return [fit(x, w, wx, ww), fit(y, h, wy, wh), w, h];
+  }
+
+  setUserView(vb) {
+    this.vb = this.clampView(vb);
+    this.applyViewBox();
+    this.setUserMoved(true);
+    // rótulos têm tamanho em pixels: refaz quando o gesto para
+    clearTimeout(this.labelTimer);
+    this.labelTimer = setTimeout(() => this.renderLabels(), 140);
+  }
+
+  setUserMoved(moved) {
+    this.userMoved = moved;
+    if (this.opts.fitButton) this.opts.fitButton.hidden = !moved;
+  }
+
+  /** Volta ao enquadramento do nível atual (botão "Centralizar"). */
+  resetView() {
+    if (!this.levelBox || this.animating) return;
+    this.setUserMoved(false);
+    this.hideSoon();
+    this.zoomTo(this.levelBox);
+  }
+
+  /**
+   * Zoom em torno de um ponto da tela. factor > 1 afasta, < 1 aproxima.
+   * Afastar vai até mostrar a América do Sul inteira; aproximar, até 2,5x
+   * além do enquadramento do nível. Devolve false se já estava no limite.
+   */
+  zoomAt(clientX, clientY, factor) {
+    if (this.animating || !this.geo) return false;
+    const pt = this.clientToSvg(clientX, clientY);
+    if (!pt) return false;
+    const [x, y, w, h] = this.vb;
+    const [, , ww, wh] = this.worldBox();
+    const maxW = Math.max(w, ww, (wh * w) / h);
+    const minW = Math.min(w, (this.levelBox?.[2] ?? w) / 2.5);
+    const nw = Math.min(maxW, Math.max(minW, w * factor));
+    if (Math.abs(nw - w) < w * 1e-4) return false;
+    const k = nw / w;
+    this.setUserView([pt[0] - (pt[0] - x) * k, pt[1] - (pt[1] - y) * k, nw, h * k]);
+    return true;
+  }
+
+  /** Desloca o mapa em pixels de tela. */
+  panBy(dxPx, dyPx) {
+    if (this.animating) return;
+    const s = this.scale();
+    const [x, y, w, h] = this.vb;
+    this.setUserView([x - dxPx / s, y - dyPx / s, w, h]);
+  }
+
+  bindGestures() {
+    const svg = this.svg;
+
+    // Roda do mouse (e pinça do touchpad, que chega como wheel + ctrlKey).
+    // No limite do zoom o evento segue adiante e a página rola normalmente.
+    svg.addEventListener('wheel', (e) => {
+      if (this.animating) return e.preventDefault();
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
+      const delta = Math.max(-200, Math.min(200, e.deltaY * unit));
+      if (this.zoomAt(e.clientX, e.clientY, Math.exp(delta * (e.ctrlKey ? 0.01 : 0.0018)))) {
+        e.preventDefault();
+        this.hideTooltip();
+        this.hideSoon();
+      }
+    }, { passive: false });
+
+    // Arraste com o botão esquerdo. Um clique curto continua sendo clique.
+    let drag = null;
+    svg.addEventListener('pointerdown', (e) => {
+      this.suppressClick = false;
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    });
+    svg.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!(e.buttons & 1)) { drag = null; return; }
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      if (!drag.moved) {
+        if (Math.hypot(dx, dy) < 5) return;
+        drag.moved = true;
+        svg.setPointerCapture(e.pointerId);
+        svg.classList.add('dragging');
+        this.hideTooltip();
+        this.hideSoon();
+      }
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+      this.panBy(dx, dy);
+    });
+    const endDrag = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (drag.moved) this.suppressClick = true; // o clique que segue o arraste não seleciona nada
+      drag = null;
+      svg.classList.remove('dragging');
+    };
+    svg.addEventListener('pointerup', endDrag);
+    svg.addEventListener('pointercancel', endDrag);
+
+    // Pinça e arraste com dois dedos no celular. Um dedo continua rolando a página.
+    let pinch = null;
+    const two = (e) => {
+      const [a, b] = e.touches;
+      return { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1,
+        x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 };
+    };
+    svg.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 2) return;
+      e.preventDefault();
+      pinch = two(e);
+      this.hideTooltip();
+      this.hideSoon();
+    }, { passive: false });
+    svg.addEventListener('touchmove', (e) => {
+      if (!pinch || e.touches.length !== 2) return;
+      e.preventDefault();
+      const now = two(e);
+      this.panBy(now.x - pinch.x, now.y - pinch.y);
+      this.zoomAt(now.x, now.y, pinch.d / now.d);
+      pinch = now;
+    }, { passive: false });
+    const endPinch = (e) => {
+      if (e.touches.length < 2) pinch = null;
+    };
+    svg.addEventListener('touchend', endPinch);
+    svg.addEventListener('touchcancel', endPinch);
+
+    this.opts.fitButton?.addEventListener('click', () => this.resetView());
   }
 
   /** Escala atual: pixels de tela por unidade SVG. */
@@ -497,7 +680,11 @@ export class BrazilMap {
   renderLabels() {
     if (!this.geo) return;
     this.gLabels.replaceChildren();
-    const px = 1 / this.scale();
+    // Rótulos têm tamanho fixo na tela: ao afastar com o zoom livre eles
+    // diminuem um pouco e, na vista do continente, somem para não poluir.
+    const ratio = this.levelBox ? this.vb[2] / this.levelBox[2] : 1;
+    if (ratio > 1.5) return;
+    const px = Math.max(0.7, Math.min(1, 1 / ratio)) / this.scale();
     const placed = [];
     const { level } = this.view;
 

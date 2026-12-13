@@ -67,6 +67,17 @@ test('site navigates, searches, translates, and has no site failures', async () 
   await page.locator('#map-soon').waitFor({ state: 'visible' });
   assert.match(await page.locator('#map-soon').innerText(), /Argentina[\s\S]*Em breve/i);
   assert.match(page.url(), /\/(#\/?)?$/);
+  // Mouse wheel zooms out to the whole of South America; "Centralizar" restores the framing.
+  const homeViewBox = await page.locator('#map').getAttribute('viewBox');
+  const mapBox = await page.locator('#map').boundingBox();
+  await page.mouse.move(mapBox.x + mapBox.width / 2, mapBox.y + mapBox.height / 2);
+  for (let i = 0; i < 3; i++) await page.mouse.wheel(0, 120);
+  await page.locator('#map-fit').waitFor({ state: 'visible' });
+  const zoomedWidth = Number((await page.locator('#map').getAttribute('viewBox')).split(' ')[2]);
+  assert.ok(zoomedWidth > Number(homeViewBox.split(' ')[2]) * 1.3, 'wheel should zoom out');
+  await page.locator('#map-fit').click();
+  await page.locator('#map-fit').waitFor({ state: 'hidden' });
+  await page.waitForFunction((vb) => document.querySelector('#map').getAttribute('viewBox') === vb, homeViewBox);
   const region = page.locator('#map [data-kind="region"].interactive').first();
   await region.click();
   assert.match(page.url(), /#\/r\//);

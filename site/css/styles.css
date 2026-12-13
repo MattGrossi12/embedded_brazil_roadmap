@@ -339,7 +339,18 @@ select {
   display: block;
   width: 100%;
   height: 100%;
-  touch-action: manipulation;
+  /* um dedo rola a página; a pinça e o arraste com dois dedos ficam com o mapa */
+  touch-action: pan-x pan-y;
+  cursor: grab;
+}
+
+#map.dragging,
+#map.dragging * {
+  cursor: grabbing !important;
+}
+
+.map-fit {
+  margin-left: auto;
 }
 
 #map path {
