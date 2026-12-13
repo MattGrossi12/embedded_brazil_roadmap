@@ -22,6 +22,8 @@ Estados e regiões **não** usam a malha estadual do IBGE. São obtidos dissolve
 
 ## Algoritmo de agrupamento (por estado)
 
+> **Etapa 16:** o mínimo passou de 500 mil para **300 mil** habitantes. Os números abaixo descrevem a regra original; o limite de divisão de grupos grandes continua em 2 milhões.
+
 1. **Cidades isoladas:** todo município com **≥ 500.000** habitantes vira uma unidade própria (ex.: Campinas, Guarulhos, Uberlândia). Desde a etapa 14, as **capitais** também, qualquer que seja a população.
 2. **Sementes:** os demais municípios começam agrupados pela **região geográfica imediata** do IBGE, que já representa a área de influência de uma cidade-polo.
 3. **Fusão:** enquanto existir grupo com menos de 500 mil habitantes, o menor deles é fundido com um vizinho, escolhido nesta ordem:

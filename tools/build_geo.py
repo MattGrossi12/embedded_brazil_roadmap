@@ -40,8 +40,8 @@ CACHE = ROOT / "tools" / ".cache" / "ibge"
 OUT = ROOT / "site" / "data" / "geo"
 
 USER_AGENT = "embedded-brazil-roadmap-build"
-THRESHOLD = 500_000          # população mínima de um agrupamento
-SPLIT_ABOVE = 4 * THRESHOLD  # agrupamentos acima disso são subdivididos
+THRESHOLD = 300_000          # população mínima de um agrupamento (era 500 mil até a etapa 16)
+SPLIT_ABOVE = 2_000_000      # agrupamentos acima disso são subdivididos
 MAP_WIDTH = 1000.0           # largura do mapa do Brasil em unidades SVG
 
 API_MALHA_UF = ("https://servicodados.ibge.gov.br/api/v3/malhas/estados/{uf}"

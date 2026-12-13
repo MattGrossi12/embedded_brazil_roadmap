@@ -44,7 +44,7 @@ site/
 | --- | --- | --- | --- |
 | País | `#/` | 27 estados coloridos pelas 5 regiões, assinatura do autor | região |
 | Região | `#/r/SE` | estados da região com nome | estado |
-| Estado | `#/s/SP` | cidades com 500 mil+ habitantes e agrupamentos ("Região de X") | cidade/agrupamento |
+| Estado | `#/s/SP` | cidades com 300 mil+ habitantes, capitais e agrupamentos ("Região de X") | cidade/agrupamento |
 | Cidade/agrupamento | `#/s/SP/c3509502` | lista alfabética de empresas no painel | detalhes da empresa |
 
 Ids de unidade: `c` + código IBGE para cidade isolada; `r` + código IBGE da maior cidade para agrupamento.
