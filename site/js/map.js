@@ -142,16 +142,10 @@ export class BrazilMap {
       this.regionPaths.set(r.id, p);
     }
 
-    // Assinatura do autor, na posição equivalente à do Brazil Silicon Roadmap
-    const sx = geo.width * 0.455;
-    const sy = geo.height * 0.35;
-    this.signature = svgEl('text', {
-      x: sx,
-      y: sy,
-      class: 'signature',
-      'text-anchor': 'middle',
-      transform: `rotate(-18 ${sx} ${sy})`,
-    }, this.gSignature);
+    // Assinatura do autor (posição em placeSignature)
+    this.signature = svgEl('text', { class: 'signature', 'text-anchor': 'middle' }, this.gSignature);
+    // forma em foco (invisível), só para testar se a assinatura cabe dentro dela
+    this.signShape = svgEl('path', { class: 'signature-shape' }, this.gSignature);
 
     this.bindEvents();
     this.refreshText();
@@ -416,8 +410,66 @@ export class BrazilMap {
     }
     this.refreshNeighborText();
     this.signature.textContent = t('signature');
+    this.placeSignature();
     this.svg.setAttribute('aria-label', t('map.aria'));
     this.renderLabels();
+  }
+
+  /**
+   * Assinatura "Feito por": no país, na posição equivalente à do pôster do
+   * Brazil Silicon Roadmap; numa região, num estado ou numa cidade, dentro
+   * da região/estado em foco, no maior espaço livre longe dos rótulos
+   * principais do nível (estados da região; capital e cidades com empresas).
+   */
+  placeSignature() {
+    const sig = this.signature;
+    if (!sig) return;
+    const { level, region, uf } = this.view;
+    const put = (x, y, size) => {
+      sig.setAttribute('x', fmt(x));
+      sig.setAttribute('y', fmt(y));
+      sig.setAttribute('transform', `rotate(${SIGN_ANGLE} ${fmt(x)} ${fmt(y)})`);
+      sig.style.fontSize = size ? `${fmt(size)}px` : '';
+      sig.style.strokeWidth = size ? `${fmt((size * SIGN_STROKE) / SIGN_SIZE)}px` : '';
+    };
+    const deep = level === 'state' || level === 'unit';
+    const shape = level === 'region' ? this.regionsById.get(region) : deep ? this.statesById.get(uf) : null;
+    if (!shape) {
+      sig.removeAttribute('dy');
+      put(this.geo.width * 0.455, this.geo.height * 0.35, 0);
+      return;
+    }
+    this.signShape.setAttribute('d', shape.path);
+    // Área de busca: a região/o estado (na cidade, a parte dele em foco)
+    let area = shape.bbox;
+    if (level === 'unit') {
+      const [ax, ay, aw, ah] = this.targetBox(this.view, this.unitDoc);
+      const [sx, sy, sw, sh] = shape.bbox;
+      const x0 = Math.max(ax, sx);
+      const y0 = Math.max(ay, sy);
+      const x1 = Math.min(ax + aw, sx + sw);
+      const y1 = Math.min(ay + ah, sy + sh);
+      if (x1 > x0 && y1 > y0) area = [x0, y0, x1 - x0, y1 - y0];
+    }
+    const k = Math.max(area[2], area[3]) / 1000; // mesma escala do país na tela
+    // rótulos principais do nível (estados da região; capital e cidades com
+    // empresas), com pontos ao longo da largura do texto
+    const avoid = [];
+    const label = ([x, y], text, px) => {
+      const hw = text.length * px * 0.28 * k;
+      for (const tt of [-1, -0.5, 0, 0.5, 1]) avoid.push([x + tt * hw, y]);
+    };
+    if (level === 'region') {
+      for (const s of this.geo.states) if (s.region === region) label(s.label, s.name, 13);
+    } else {
+      for (const u of this.unitDoc?.units ?? []) {
+        if (u.capital || this.opts.unitCount(this.unitDoc.uf, u.id) > 0) label(u.label, unitName(u), 11.5);
+      }
+    }
+    const best = fitSignature(sig, this.signShape, area, avoid, k);
+    const [bx, by, bw, bh] = shape.bbox;
+    if (best) put(best.cx, best.cy, best.size);
+    else put(shape.label?.[0] ?? bx + bw / 2, shape.label?.[1] ?? by + bh / 2, 0.4 * SIGN_SIZE * k);
   }
 
   /**
@@ -462,10 +514,12 @@ export class BrazilMap {
     this.setHover(null);
     this.hideTooltip();
     this.hideSoon();
+    this.placeSignature();
     this.levelTarget = this.targetBox(view, stateDoc);
     this.levelBox = this.frame(this.levelTarget);
     this.setUserMoved(false);
-    return this.zoomTo(this.levelBox);
+    // a assinatura muda de lugar a cada nível: entra só no fim do zoom
+    return this.zoomTo(this.levelBox, true);
   }
 
   setInteractive(p, on) {
@@ -536,11 +590,13 @@ export class BrazilMap {
     this.svg.setAttribute('viewBox', this.vb.map((v) => v.toFixed(2)).join(' '));
   }
 
-  zoomTo(target) {
+  /** Anima o viewBox até `target`; com `fadeSignature`, a assinatura aparece só no fim. */
+  zoomTo(target, fadeSignature = false) {
     cancelAnimationFrame(this.raf);
     clearTimeout(this.labelTimer);
     this.animating = true;
     this.gLabels.classList.add('hidden');
+    if (fadeSignature) this.gSignature.classList.add('hidden');
     const from = [...this.vb];
     const duration = this.reduceMotion ? 0 : 650;
     return new Promise((resolve) => {
@@ -556,6 +612,7 @@ export class BrazilMap {
           this.animating = false;
           this.renderLabels();
           this.gLabels.classList.remove('hidden');
+          this.gSignature.classList.remove('hidden');
           if (this.detailKey) this.gPcbDetail.classList.remove('hidden');
           resolve();
         }
@@ -848,6 +905,60 @@ export class BrazilMap {
     g.remove();
     return false;
   }
+}
+
+const SIGN_ANGLE = -18; // inclinação da assinatura, em graus
+const SIGN_SIZE = 50; // fonte e contorno da assinatura no país (iguais a .signature no CSS)
+const SIGN_STROKE = 1.6;
+const fmt = (v) => Math.round(v * 100) / 100;
+
+/**
+ * Procura onde a assinatura cabe inteira dentro de `path` (região/estado),
+ * numa grade sobre `area`, começando no tamanho do país (escala `k`) e
+ * diminuindo até ter folga dos pontos `avoid`, no mínimo até a metade (para
+ * continuar legível). Se nenhum tamanho tiver essa folga, fica o maior que
+ * cabe, no ponto mais livre. Devolve {cx, cy, size} ou null.
+ */
+function fitSignature(sig, path, [ax, ay, aw, ah], avoid, k) {
+  sig.setAttribute('dy', '0.35em'); // y no meio da altura do texto
+  sig.style.fontSize = '100px';
+  const len100 = sig.getComputedTextLength() || 1;
+  const rad = (SIGN_ANGLE * Math.PI) / 180;
+  const [ux, uy] = [Math.cos(rad), Math.sin(rad)];
+  const [px, py] = [-uy, ux];
+  const mid = [ax + aw / 2, ay + ah / 2];
+  const N = 12;
+  let first = null;
+  for (let size = SIGN_SIZE * k; size >= (SIGN_SIZE * k) / 2; size *= 0.9) {
+    const half = (len100 * size) / 200;
+    let found = null;
+    for (let i = 0; i < N; i++) {
+      for (let j = 0; j < N; j++) {
+        const cx = ax + (aw * (i + 0.5)) / N;
+        const cy = ay + (ah * (j + 0.5)) / N;
+        if (!isInside(path, cx, cy)) continue;
+        let fits = true;
+        for (const tt of [-1, -0.5, 0.5, 1]) {
+          for (const o of [-0.4, 0.4]) {
+            if (!isInside(path, cx + ux * tt * half + px * o * size, cy + uy * tt * half + py * o * size)) fits = false;
+          }
+          if (!fits) break;
+        }
+        if (!fits) continue;
+        // folga até o ponto a evitar mais próximo da linha do texto
+        let clear = Infinity;
+        for (const [qx, qy] of avoid) {
+          const tq = Math.max(-half, Math.min(half, (qx - cx) * ux + (qy - cy) * uy));
+          clear = Math.min(clear, Math.hypot(qx - (cx + ux * tq), qy - (cy + uy * tq)));
+        }
+        const score = Math.min(clear, 4 * size) - 0.2 * Math.hypot(cx - mid[0], cy - mid[1]);
+        if (!found || score > found.score) found = { cx, cy, size, clear, score };
+      }
+    }
+    if (found && found.clear >= 0.8 * size) return found;
+    first ??= found;
+  }
+  return first;
 }
 
 function isInside(path, x, y) {

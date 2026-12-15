@@ -654,9 +654,20 @@ svg:not([data-level='country']) .pcb-country {
   font-weight: 700;
 }
 
-/* assinatura do autor (visível no nível país) */
+/* assinatura do autor (em todos os níveis; ver placeSignature) */
 .layer-signature {
   pointer-events: none;
+  transition: opacity 0.35s;
+}
+
+.layer-signature.hidden {
+  opacity: 0;
+  transition: none;
+}
+
+.signature-shape {
+  fill: none;
+  stroke: none;
 }
 
 .signature {
@@ -672,7 +683,7 @@ svg:not([data-level='country']) .pcb-country {
   transition: opacity 0.4s;
 }
 
-svg[data-level='country'] .signature {
+svg[data-level] .signature {
   opacity: 0.9;
 }
 
